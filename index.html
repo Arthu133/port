@@ -16,7 +16,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offs
 [hidden]{display:none!important}
 svg{display:block}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.body{font-family:Arial,Helvetica,sans-serif}
+h1,h2,h3,.body{font-family:var(--mono)}
 h1{font-weight:600;font-size:clamp(2.35rem,4.7vw,4.65rem);line-height:1.05;letter-spacing:-.061em;margin:17px 0 12px}
 h2{font-size:clamp(1.6rem,3.3vw,3.25rem);line-height:1.14;letter-spacing:-.045em;margin:14px 0}
 h3{font-size:1.24rem;letter-spacing:-.02em;margin-bottom:7px}
@@ -25,7 +25,7 @@ h3{font-size:1.24rem;letter-spacing:-.02em;margin-bottom:7px}
 #bios:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#06101c0b 3px 4px);z-index:3}
 header,.brand,.status,nav,nav button,footer,.hints,.tag,.rail,.readout,.switch,.back,.crumb,.line,.tagline{display:flex;align-items:center}
 header,footer,.rail,.readout,.line{justify-content:space-between}
-header{padding:19px 2.45%;background:linear-gradient(#17283a,#101e2e);gap:10px}
+header{padding:19px 2.45%;background:var(--base);gap:10px}
 .brand{gap:15px;font-weight:700;font-size:1.15rem;letter-spacing:.035em}
 .brand svg{width:48px;color:var(--cyan)}
 .ver,.meta,.tag,.rail,.readout,.status,.crumb,.tagline{font: .81rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
@@ -52,7 +52,7 @@ main{min-height:clamp(510px,65svh,780px);display:grid}
 .row{display:grid;width:100%;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 12px;color:#dde6ee;border-bottom:1px solid #24394d;font-size:clamp(.91rem,1.18vw,1.08rem);transition:background .14s}
 .row:before{content:'';border:5px solid transparent;border-left:7px solid currentColor;margin-right:-5px;opacity:.45}
 .row .value{color:var(--cyan);font-size:.92em;text-align:right}
-.row.sel{background:#173949;box-shadow:inset 3px 0 var(--cyan);color:#fff}
+.row.sel{background:var(--select);color:#fff}
 .row.sel:before{color:var(--cyan);opacity:1}
 .row.sel .value{color:var(--cyan)}
 .figure{border-left:1px solid var(--line);position:relative;display:flex;flex-direction:column;background:#0b1828;min-width:0}
@@ -88,7 +88,7 @@ kbd{font:inherit;color:var(--amber);font-weight:700}
 #sys{letter-spacing:.055em}
 .pane{border-right:1px solid var(--line)}
 .explorer{grid-template-columns:minmax(0,.94fr) minmax(0,1.16fr)}
-.detail,.case{background:linear-gradient(140deg,#102135,transparent 70%)}
+.detail,.case{background:var(--paper)}
 .detail{display:flex;flex-direction:column;justify-content:center}
 .detail .body+p,.case .body+p{margin-top:18px}
 .detail .body{max-width:54ch}
@@ -145,7 +145,7 @@ summary:focus-visible{outline:2px solid var(--amber)}
 .meter i{background:var(--cyan);width:4px;display:block;transform-origin:bottom;animation:pulse .45s ease-out both}
 @keyframes pulse{from{transform:scaleY(.12)}65%{transform:scaleY(1.25)}}
 .row{position:relative}
-.row.sel:after{content:'';position:absolute;left:0;top:0;width:3px;background:var(--cyan);height:100%;animation:extend .23s ease-out}
+.row.sel:after{content:none}
 @keyframes extend{from{transform:scaleY(.05)}}
 .row.sel:before{transition:transform .23s;transform:translateX(3px)}
 .detail{min-width:0;justify-content:flex-start}
@@ -158,9 +158,9 @@ summary:focus-visible{outline:2px solid var(--amber)}
 .probes{margin-top:20px}
 .probe,.stages button,.path button{color:#bfd3e2;border:1px solid #385871;font-size:.88rem}
 .probe[aria-pressed=true],.stages button[aria-pressed=true],.path button[aria-pressed=true]{background:#173949;border-color:var(--cyan);color:#b3f5ee}
-.inspector{border-left:2px solid var(--amber);background:#142332;margin-top:14px;padding:14px 16px}
+.inspector{margin-top:14px;padding:14px 16px}
 .inspector b{display:block;color:var(--amber);font-size:.84rem;margin-bottom:6px;letter-spacing:.04em}
-.inspector p{font:1rem/1.5 Arial,sans-serif;color:#d3dfeb}
+.inspector p{font:1rem/1.5 var(--copy);color:#d3dfeb}
 .path{margin:20px 0 15px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
 .path:before,.path:after{content:'';position:absolute;height:1px;top:18px;left:10%;background:#456279;width:80%}
 .path:after{width:var(--fill);background:var(--cyan);animation:draw .48s ease-out;transform-origin:left}
@@ -243,7 +243,7 @@ details[open] .body{padding-bottom:16px;animation:reveal .22s}
 .events{position:relative;margin:15px 0 12px;background:repeating-linear-gradient(90deg,#577f9a30 0 1px,transparent 1px 10%);border-block:1px solid #354f69}
 .event{display:grid;grid-template-columns:minmax(85px,1fr) 1.3fr auto;position:relative;align-items:center;width:100%;gap:8px;padding:9px 6px;font-size:.83rem;color:#b2c7dc;min-height:41px}
 .event:hover,.event[aria-pressed=true]{background:#254458;color:white}
-.event[aria-pressed=true]{box-shadow:inset 2px 0 var(--cyan)}
+.event[aria-pressed=true]{box-shadow:none}
 .event time{color:var(--cyan);font-size:.8rem}
 .event i{position:relative;height:1px;background:#54728c}
 .event i:after{content:"";width:8px;height:8px;border:1px solid var(--cyan);background:#15293d;transform:rotate(45deg);position:absolute;left:var(--pos);top:-5px}
@@ -325,7 +325,7 @@ main .figure :is(.rail,.readout){padding:10px 5%}
 main .figure #signal{bottom:3px;font-size:.78rem}
 main h1{font-size:clamp(2rem,min(4vw,7dvh),4.35rem);margin:0}
 main h2,main .detail h2{font-size:clamp(1.36rem,min(2.5vw,4.3dvh),2.65rem);margin:0;line-height:1.1}
-main .body,main .detail .body,main .case .body{font:clamp(1rem,1.03vw,1.14rem)/1.4 Arial,sans-serif}
+main .body,main .detail .body,main .case .body{font:clamp(1rem,1.03vw,1.14rem)/1.4 var(--copy)}
 main #role{margin:0;font-size:clamp(1rem,1.35vw,1.28rem)}
 main .row{min-height:clamp(38px,5.4dvh,60px);font-size:clamp(.9rem,1.12vw,1.12rem);padding-block:7px}
 main .row+.row{margin-top:calc(-1 * var(--gap))}
@@ -335,7 +335,7 @@ main .action,main .detail a{align-self:flex-start}
 main .scope{padding:12px 15px}
 main .sample{margin-top:6px}
 main .sample>*{padding-block:6px}
-main .scope .body,main .inspector p{font: .96rem/1.35 Arial,sans-serif}
+main .scope .body,main .inspector p{font: .96rem/1.35 var(--copy)}
 main .scope .body{margin-top:5px}
 main .scope .events,main .bank{margin:9px 0}
 main .scope .event{min-height:36px;padding:6px}
@@ -535,17 +535,203 @@ main .history .row:after{display:none}
  main .map{height:104px}
  main .case .line button{padding:2px}
 }
+
+/* AH Raster — original 8 x 16 character cell, embedded for offline use. */
+@font-face{font-family:"AH Raster";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMlleU+oAAACsAAAATmNtYXAADACxAAAA/AAAACxnbHlmdYRGxAAAASgAADb8aGVhZCXUDv4AADgkAAAANmhoZWEFAgHhAAA4XAAAACRobXR4wAAFAAAAOIAAAAGAbG9jYQAKXdgAADoAAAABhG1heHAAjgC1AAA7hAAAACBuYW1lFsgwZgAAO6QAAAE0cG9zdP+jAEEAADzYAAAAIAAAAgABkAAFAAACigJYAAAASwKKAlgAAAFeAEABAAAAAgsGCQICAgICBAAAAAEAAAAAAAAAAAAAAABBSEZCAEAAIAB+A0D/QAAAA0AAwAAAAAAAAQADAAEAAAAMAAQAIAAAAAQABAABAAAAfv//AAAAIP///+EAAQAAAAAABAAAAAABwAKAAAMABwALAA8AAAEBAQEBAQEBAQEBAQEBAQEAAAAAAcAAAP5AAAAAQAAAAUAAAABAAAD+QAAAAcAAAAJAAEAAAP/A/gACAAAA/gAAAAIAAAD+AP/AAEAAAP/AAAIAgAAAAQACgAADAAcAAAEBAQEBAQEBAIAAAACAAAD/gAAAAIAAAADAAcAAAP5A/0AAgAAA/4AAAgBAAcABgAKAAAMABwAAAQEBAQEBAQEAQAAAAIAAAABAAAAAgAAAAcAAwAAA/0AAAADAAAD/QAAIAAAAQAHAAkAAAwAHAAsADwATABcAGwAfAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAAAgAAAAEAAAACAAAD+gAAAAcAAAP6AAAAAgAAAAEAAAACAAAD+gAAAAcAAAP6AAAAAgAAAAEAAAACAAAABwACAAAD/gAAAAIAAAP+A/8AAQAAA/8D/gACAAAD/gAAAAIAAAP+A/8AAQAAA/8D/gACAAAD/gAAAAIAAAP+AAAsAAABAAcACgAADAAcACwAPABMAFwAbAB8AIwAnACsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAMAAAABAAAD/QAAAAUAAAP6AAAAAgAAAAEAAAABAAAAAQAAAAIAAAP6AAAABQAAA/0AAAABAAAAAQAAAAIAAAP5AAAAAgAAA/8AAAAFAAAD/QAAAAEAAAAJAAEAAAP/A/8AAQAAA/8D/gACAAAD/gAAAAIAAAP+AAEAAQAAA/8D/gABAAAD/wP+AAIAAAP+AAAAAgAAA/4AAAABAAAD/wP/AAEAAAP/A/8AAQAAA/8AAAAAKAAAAQAHAAkAAAwAHAAsADwATABcAGwAfACMAJwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAQAAAABAAAD/gAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/0AAAACAAAAAwAAAAIAAAP5AAAAAQAAAAcAAgAAA/4AAQABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAIAAAP+AAAAAQAAA/8AACwAAAAABwAKAAAMABwALAA8AEwAXABsAHwAjACcAKwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAQAAAAMAAAP8AAAAAgAAAAEAAAACAAAD/AAAAAMAAAP+AAAAAgAAA/wAAAACAAAAAQAAAAIAAAABAAAAAQAAA/0AAAACAAAD+wAAAAMAAAABAAAAAgAAAAkAAQAAA/8D/gACAAAD/gAAAAIAAAP+A/8AAQAAA/8D/wABAAAD/wP8AAQAAAP8AAMAAQAAA/8AAAABAAAD/wP9AAMAAAP9A/8AAQAAA/8AAAABAAAD/wAAAAAIAQAHAAQACgAADAAcAAAEBAQEBAQEBAIAAAACAAAD/QAAAAIAAAAIAAIAAAP+A/8AAQAAA/8AABQBAAAABQAKAAAMABwALAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAwAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/wAAAAIAAAP/AAAAAgAAAAkAAQAAA/8D/wABAAAD/wP6AAYAAAP6A/8AAQAAA/8D/wABAAAD/wAAAAAUAQAAAAUACgAADAAcACwAPABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAACAAAD/wAAAAIAAAP/AAAAAgAAA/0AAAACAAAD/QAAAAIAAAAJAAEAAAP/A/8AAQAAA/8D+gAGAAAD+gP/AAEAAAP/A/8AAQAAA/8AAAAAHAAAAwAGAAgAAAwAHAAsADwATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAIAAAACAAAD+wAAAAQAAAP7AAAABgAAA/sAAAAEAAAD+wAAAAIAAAACAAAAAgAAAAcAAQAAA/8AAAABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8AAAAADAAAAQAGAAgAAAwAHAAsAAAEBAQEBAQEBAQEBAQCAAAAAgAAA/wAAAAGAAAD/AAAAAIAAAAFAAMAAAP9A/8AAQAAA/8D/QADAAAD/QAAAAAIAQP/AAQAAgAADAAcAAAEBAQEBAQEBAIAAAACAAAD/QAAAAIAAAAAAAIAAAP+A/8AAQAAA/8AAAQAAAQABgAFAAAMAAAEBAQEAAAAAAYAAAAEAAEAAAP/AAAAAAQCAAAABAACAAAMAAAEBAQEAgAAAAIAAAAAAAIAAAP+AAAAACAAAAAABwAKAAAMABwALAA8AEwAXABsAHwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBgAAAAEAAAP+AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP+AAAAAQAAAAkAAQAAA/8D/gACAAAD/gP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/4AAgAAA/4D/wABAAAD/wAAJAAAAAAHAAoAAAwAHAAsADwATABcAGwAfACMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP9AAAAAwAAA/wAAAABAAAAAQAAAAIAAAP5AAAAAwAAA/0AAAACAAAD/wAAAAUAAAAJAAEAAAP/A/wABAAAA/wAAgACAAAD/gP/AAEAAAP/A/8AAQAAA/8D/AAFAAAD+wADAAEAAAP/A/0AAwAAA/0D/wABAAAD/wAAAAAUAAAAAAYACgAADAAcACwAPABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAIAAAACAAAD/QAAAAMAAAP8AAAABAAAA/4AAAACAAAD/AAAAAYAAAAJAAEAAAP/A/8AAQAAA/8D/wABAAAD/wP6AAYAAAP6A/8AAQAAA/8AAAAALAAAAAAHAAoAAAwAHAAsADwATABcAGwAfACMAJwArAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAAAMAAAABAAAD+QAAAAIAAAADAAAAAgAAA/kAAAAHAAAACQABAAAD/wP+AAIAAAP+A/8AAwAAA/0D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wAAAAEAAAP/A/8AAQAAA/8AAAABAAAD/wP/AAEAAAP/AAAAABwAAAAABwAKAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAQAAAAUAAAP6AAAAAgAAAAMAAAACAAAD+wAAAAQAAAP/AAAAAgAAA/kAAAACAAAD/wAAAAUAAAAJAAEAAAP/A/8AAQAAA/8D/gADAAAD/QP/AAEAAAP/A/wABAAAA/wAAAACAAAD/gP/AAEAAAP/AAAAACQAAAAABwAKAAAMABwALAA8AEwAXABsAHwAjAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAIAAAP9AAAAAwAAA/wAAAAEAAAD+wAAAAIAAAABAAAAAgAAA/oAAAACAAAD/gAAAAcAAAP9AAAAAgAAA/0AAAAEAAAACQABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP+AAMAAAP9AAAAAgAAA/4D/wABAAAD/wP+AAIAAAP+A/8AAQAAA/8AAAAAGAAAAAAHAAoAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAABwAAA/kAAAACAAAD/gAAAAYAAAP/AAAAAgAAA/kAAAACAAAD/wAAAAUAAAAJAAEAAAP/A/0AAwAAA/0D/wABAAAD/wP8AAQAAAP8AAAAAgAAA/4D/wABAAAD/wAAHAAAAAAHAAoAAAwAHAAsADwATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQCAAAABAAAA/sAAAACAAAD/QAAAAIAAAP+AAAABgAAA/oAAAACAAAAAwAAAAIAAAP6AAAABQAAAAkAAQAAA/8D/wABAAAD/wP+AAIAAAP+A/8AAQAAA/8D/AAEAAAD/AAAAAQAAAP8A/8AAQAAA/8AAAAAGAAAAAAHAAoAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAABwAAA/kAAAACAAAAAwAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAAJAAEAAAP/A/8AAQAAA/8D/wACAAAD/gP/AAEAAAP/A/8AAQAAA/8D+wAFAAAD+wAAHAAAAAAHAAoAAAwAHAAsADwATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP6AAAABQAAA/oAAAACAAAAAwAAAAIAAAP6AAAABQAAAAkAAQAAA/8D/QADAAAD/QAAAAMAAAP9A/8AAQAAA/8D/AAEAAAD/AAAAAQAAAP8A/8AAQAAA/8AAAAAIAAAAAAHAAoAAAwAHAAsADwATABcAGwAfAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP6AAAABgAAA/4AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/wAAAADAAAACQABAAAD/wP9AAMAAAP9AAAAAwAAA/0D/wABAAAD/wP+AAIAAAP+A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/AAAIAgABAAQACAAADAAcAAAEBAQEBAQEBAIAAAACAAAD/gAAAAIAAAAGAAIAAAP+A/sAAgAAA/4AAAwBAAAABAAIAAAMABwALAAABAQEBAQEBAQEBAQEAgAAAAIAAAP+AAAAAgAAA/0AAAACAAAABgACAAAD/gP7AAIAAAP+A/8AAQAAA/8AAAAAJAAAAAAGAAkAAAwAHAAsADwATABcAGwAfACMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/wAAAAIAAAP/AAAAAgAAA/8AAAACAAAD/wAAAAIAAAAIAAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wAAAAAIAAADAAYABwAADAAcAAAEBAQEBAQEBAAAAAAGAAAD+gAAAAYAAAAGAAEAAAP/A/0AAQAAA/8AACQAAAAABgAJAAAMABwALAA8AEwAXABsAHwAjAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAIAAAP/AAAAAgAAA/8AAAACAAAD/wAAAAIAAAP/AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/0AAAACAAAACAABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8AAAAAHAAAAAAHAAoAAAwAHAAsADwATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP+AAAAAgAAAAkAAQAAA/8D/gACAAAD/gAAAAIAAAP+A/8AAQAAA/8D/wABAAAD/wP+AAIAAAP+A/0AAgAAA/4AAAAAJAAAAAAHAAoAAAwAHAAsADwATABcAGwAfACMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP8AAAABAAAA/wAAAABAAAAAQAAAAIAAAP8AAAABAAAA/4AAAACAAAD+gAAAAUAAAAJAAEAAAP/A/gACAAAA/gABgACAAAD/gP/AAEAAAP/A/4AAgAAA/4AAAACAAAD/gP/AAEAAAP/A/4AAQAAA/8D/wABAAAD/wAAAAAgAAAAAAcACgAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAIAAAADAAAD/AAAAAIAAAABAAAAAgAAA/oAAAACAAAAAwAAAAIAAAP5AAAABwAAA/kAAAACAAAAAwAAAAIAAAAJAAEAAAP/A/8AAQAAA/8AAAABAAAD/wP9AAMAAAP9AAAAAwAAA/0D/wABAAAD/wP8AAQAAAP8AAAABAAAA/wAABwAAAAABwAKAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAYAAAP7AAAAAgAAAAIAAAACAAAD+gAAAAUAAAP7AAAAAgAAAAIAAAACAAAD+QAAAAYAAAAJAAEAAAP/A/0AAwAAA/0AAAADAAAD/QP/AAEAAAP/A/wABAAAA/wAAAAEAAAD/AP/AAEAAAP/AAAAABwAAAAABwAKAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAgAAAAQAAAP7AAAAAgAAAAIAAAACAAAD+QAAAAIAAAADAAAAAgAAA/oAAAACAAAD/wAAAAQAAAAJAAEAAAP/A/8AAQAAA/8D/wACAAAD/gP7AAYAAAP6A/8AAgAAA/4AAAABAAAD/wP/AAEAAAP/AAAAABgAAAAABwAKAAAMABwALAA8AEwAXAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAUAAAP8AAAAAgAAAAEAAAACAAAD/wAAAAIAAAP9AAAAAgAAA/oAAAAFAAAACQABAAAD/wP4AAgAAAP4AAcAAQAAA/8D+gAGAAAD+gP/AAEAAAP/A/8AAQAAA/8AACwAAAAABwAKAAAMABwALAA8AEwAXABsAHwAjACcAKwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAcAAAP6AAAAAgAAAAMAAAABAAAD+QAAAAIAAAACAAAAAQAAA/sAAAAFAAAD+wAAAAIAAAACAAAAAQAAAAEAAAABAAAD+gAAAAIAAAP9AAAABwAAAAkAAQAAA/8D/wABAAAD/wP/AAIAAAP+A/8AAgAAA/4AAAABAAAD/wP/AAEAAAP/A/0AAwAAA/0AAgABAAAD/wP9AAIAAAP+AAAAAQAAA/8D/wABAAAD/wAAAAAkAAAAAAcACgAADAAcACwAPABMAFwAbAB8AIwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAHAAAD+gAAAAIAAAADAAAAAQAAA/kAAAACAAAAAgAAAAEAAAP7AAAABQAAA/sAAAACAAAAAgAAAAEAAAP7AAAAAwAAAAkAAQAAA/8D/wABAAAD/wP/AAIAAAP+A/8AAgAAA/4AAAABAAAD/wP/AAEAAAP/A/wABAAAA/wAAwABAAAD/wP8AAEAAAP/AAAAACAAAAAABwAKAAAMABwALAA8AEwAXABsAHwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAgAAAAQAAAP7AAAAAgAAAAIAAAACAAAD+QAAAAIAAAABAAAABAAAA/4AAAACAAAD+gAAAAIAAAP/AAAABAAAAAkAAQAAA/8D/wABAAAD/wP/AAIAAAP+A/sABgAAA/oAAgABAAAD/wP9AAMAAAP9AAAAAQAAA/8D/wABAAAD/wAAFAAAAAAHAAoAAAwAHAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAMAAAACAAAD+QAAAAcAAAP5AAAAAgAAAAMAAAACAAAABgAEAAAD/AAAAAQAAAP8A/8AAQAAA/8D+wAFAAAD+wAAAAUAAAP7AAAAAAwBAAAABQAKAAAMABwALAAABAQEBAQEBAQEBAQEAQAAAAQAAAP9AAAAAgAAA/0AAAAEAAAACQABAAAD/wP4AAgAAAP4A/8AAQAAA/8AAAAAEAAAAAAHAAoAAAwAHAAsADwAAAQEBAQEBAQEBAQEBAQEBAQDAAAABAAAA/0AAAACAAAD+gAAAAIAAAP/AAAABAAAAAkAAQAAA/8D+AAIAAAD+AAAAAIAAAP+A/8AAQAAA/8AACwAAAAABwAKAAAMABwALAA8AEwAXABsAHwAjACcAKwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMAAAACAAAAAgAAA/oAAAACAAAAAQAAAAIAAAP7AAAABAAAA/wAAAADAAAD/QAAAAQAAAP8AAAAAgAAAAEAAAACAAAD/wAAAAIAAAP5AAAAAwAAAAkAAQAAA/8D/wACAAAD/gP/AAIAAAP+AAAAAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/QADAAAD/QACAAEAAAP/A/0AAwAAA/0AAAABAAAD/wAAAAAUAAAAAAcACgAADAAcACwAPABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAADAAAD/gAAAAIAAAADAAAAAQAAA/4AAAACAAAD+QAAAAcAAAAJAAEAAAP/A/gACAAAA/gAAQABAAAD/wP/AAEAAAP/A/8AAQAAA/8AAAAAIAAAAAAHAAoAAAwAHAAsADwATABcAGwAfAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAMAAAACAAAD+QAAAAMAAAABAAAAAwAAA/kAAAAHAAAD+QAAAAIAAAABAAAAAQAAAAEAAAACAAAACAACAAAD/gAAAAIAAAP+A/8AAQAAA/8AAAABAAAD/wP/AAEAAAP/A/oABgAAA/oABAACAAAD/gP8AAYAAAP6AAAgAAAAAAcACgAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAACAAAAAwAAAAIAAAP5AAAAAwAAA/0AAAAEAAAD/AAAAAIAAAABAAAABAAAA/0AAAADAAAD/gAAAAIAAAAIAAIAAAP+A/0ABQAAA/sAAQACAAAD/gP/AAEAAAP/A/sABQAAA/sABAABAAAD/wP+AAIAAAP+A/4AAgAAA/4AABAAAAAABwAKAAAMABwALAA8AAAEBAQEBAQEBAQEBAQEBAQEAQAAAAUAAAP6AAAAAgAAAAMAAAACAAAD+gAAAAUAAAAJAAEAAAP/A/gACAAAA/gAAAAIAAAD+AP/AAEAAAP/AAAYAAAAAAcACgAADAAcACwAPABMAFwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAGAAAD+wAAAAIAAAACAAAAAgAAA/oAAAAFAAAD+wAAAAIAAAP9AAAABAAAAAkAAQAAA/8D/AAEAAAD/AAAAAQAAAP8A/8AAQAAA/8D/QADAAAD/QP/AAEAAAP/AAAgAAAAAAcACgAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAAFAAAD+gAAAAIAAAADAAAAAgAAA/wAAAABAAAD/wAAAAQAAAP9AAAAAgAAA/sAAAAEAAAAAQAAAAEAAAAJAAEAAAP/A/gACAAAA/gAAgAGAAAD+gAAAAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8AACAAAAAABwAKAAAMABwALAA8AEwAXABsAHwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAYAAAP7AAAAAgAAAAIAAAACAAAD+gAAAAUAAAP7AAAAAgAAAAEAAAACAAAD/wAAAAIAAAP5AAAAAwAAAAkAAQAAA/8D/QADAAAD/QAAAAMAAAP9A/8AAQAAA/8D/AAEAAAD/AADAAEAAAP/A/wABAAAA/wAAAABAAAD/wAAHAAAAAAHAAoAAAwAHAAsADwATABcAGwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQBAAAABQAAA/oAAAACAAAAAwAAAAIAAAP6AAAABQAAA/8AAAACAAAD+QAAAAIAAAP/AAAABQAAAAkAAQAAA/8D/QADAAAD/QABAAIAAAP+A/4AAQAAA/8D/AAEAAAD/AAAAAIAAAP+A/8AAQAAA/8AAAAAFAAAAAAGAAoAAAwAHAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAABgAAA/oAAAABAAAAAQAAAAIAAAABAAAAAQAAA/sAAAAEAAAACQABAAAD/wP/AAEAAAP/A/kACAAAA/gABwABAAAD/wP4AAEAAAP/AAAAAAwAAAAABwAKAAAMABwALAAABAQEBAQEBAQEBAQEAAAAAAIAAAADAAAAAgAAA/oAAAAFAAAAAQAJAAAD9wAAAAkAAAP3A/8AAQAAA/8AAAAAGAAAAAAHAAoAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAMAAAACAAAD+gAAAAIAAAABAAAAAgAAA/wAAAADAAAD/gAAAAEAAAAFAAUAAAP7AAAABQAAA/sD/gACAAAD/gAAAAIAAAP+A/4AAgAAA/4D/wABAAAD/wAAIAAAAAAHAAoAAAwAHAAsADwATABcAGwAfAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAMAAAACAAAD/AAAAAEAAAP8AAAABwAAA/kAAAADAAAAAQAAAAMAAAP5AAAAAgAAAAMAAAACAAAAAwAHAAAD+QAAAAcAAAP5AAAAAgAAA/4D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8D/wABAAAD/wAAAAEAAAP/AAAkAAAAAAcACgAADAAcACwAPABMAFwAbAB8AIwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAACAAAAAwAAAAIAAAP6AAAAAgAAAAEAAAACAAAD/AAAAAMAAAP8AAAAAgAAAAEAAAACAAAD+gAAAAIAAAADAAAAAgAAAAgAAgAAA/4AAAACAAAD/gP+AAIAAAP+AAAAAgAAA/4D/gACAAAD/gP+AAIAAAP+AAAAAgAAA/4D/gACAAAD/gAAAAIAAAP+AAAAABQAAAAABgAKAAAMABwALAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAIAAAACAAAAAgAAA/sAAAAEAAAD/QAAAAIAAAP9AAAABAAAAAYABAAAA/wAAAAEAAAD/AP/AAEAAAP/A/wABAAAA/wD/wABAAAD/wAAAAAsAAAAAAcACgAADAAcACwAPABMAFwAbAB8AIwAnACsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAAHAAAD+QAAAAEAAAAEAAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAAEAAAAAQAAA/4AAAACAAAD+QAAAAcAAAAJAAEAAAP/A/8AAQAAA/8D/wACAAAD/gP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/A/4AAgAAA/4AAQABAAAD/wP/AAEAAAP/A/8AAQAAA/8AAAAADAEAAAAFAAoAAAwAHAAsAAAEBAQEBAQEBAQEBAQBAAAABAAAA/wAAAACAAAD/gAAAAQAAAAJAAEAAAP/A/gACAAAA/gD/wABAAAD/wAAAAAgAAAAAAcACgAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAABAAAD/wAAAAIAAAP/AAAAAgAAA/8AAAACAAAD/wAAAAIAAAP/AAAAAgAAA/8AAAACAAAD/wAAAAEAAAAJAAEAAAP/A/4AAgAAA/4D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP+AAIAAAP+A/8AAQAAA/8AAAwBAAAABQAKAAAMABwALAAABAQEBAQEBAQEBAQEAQAAAAQAAAP+AAAAAgAAA/wAAAAEAAAACQABAAAD/wP4AAgAAAP4A/8AAQAAA/8AAAAAGAAABgAHAAoAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQDAAAAAQAAA/4AAAADAAAD/AAAAAIAAAABAAAAAgAAA/oAAAACAAAAAwAAAAIAAAAJAAEAAAP/A/8AAQAAA/8D/wABAAAD/wAAAAEAAAP/A/8AAQAAA/8AAAABAAAD/wAABAAD/wAHAAAAAAwAAAQEBAQAAAAABwAAA/8AAQAAA/8AAAAADAEABwAFAAoAAAwAHAAsAAAEBAQEBAQEBAQEBAQBAAAAAgAAA/8AAAACAAAD/wAAAAIAAAAJAAEAAAP/A/8AAQAAA/8D/wABAAAD/wAAAAAgAAAAAAcABwAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAAEAAAD+wAAAAIAAAACAAAAAgAAA/sAAAAFAAAD+gAAAAIAAAACAAAAAgAAA/sAAAADAAAAAQAAAAIAAAAGAAEAAAP/A/8AAQAAA/8D/wACAAAD/gP/AAEAAAP/A/4AAgAAA/4AAAACAAAD/gP/AAEAAAP/AAAAAQAAA/8AABwAAAAABwAKAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMAAAP+AAAAAgAAA/4AAAAFAAAD+wAAAAIAAAACAAAAAgAAA/kAAAACAAAAAQAAAAMAAAAJAAEAAAP/A/4AAgAAA/4D/wABAAAD/wP7AAUAAAP7AAAABQAAA/sD/wABAAAD/wAAAAEAAAP/AAAAABQAAAAABgAHAAAMABwALAA8AEwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEAQAAAAQAAAP7AAAAAgAAAAIAAAACAAAD/gAAAAIAAAP7AAAABAAAAAYAAQAAA/8D+wAFAAAD+wAEAAEAAAP/A/wAAQAAA/8D/wABAAAD/wAAAAAcAAAAAAcACgAADAAcACwAPABMAFwAbAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAMAAAADAAAD/gAAAAIAAAP7AAAABQAAA/oAAAACAAAAAgAAAAIAAAP7AAAAAwAAAAEAAAACAAAACQABAAAD/wP+AAIAAAP+A/8AAQAAA/8D+wAFAAAD+wAAAAUAAAP7A/8AAQAAA/8AAAABAAAD/wAAAAAcAAAAAAcABwAADAAcACwAPABMAFwAbAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAAFAAAD+gAAAAIAAAADAAAAAgAAA/kAAAAHAAAD+QAAAAIAAAADAAAAAgAAA/oAAAAFAAAABgABAAAD/wP+AAIAAAP+AAAAAgAAA/4D/wABAAAD/wP+AAIAAAP+AAAAAQAAA/8D/wABAAAD/wAAAAAYAAAAAAYACgAADAAcACwAPABMAFwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAIAAAADAAAD/AAAAAIAAAABAAAAAgAAA/oAAAAFAAAD/AAAAAIAAAP9AAAABAAAAAkAAQAAA/8D/QADAAAD/QACAAEAAAP/A/0AAQAAA/8D/AAEAAAD/AP/AAEAAAP/AAAgAAP+AAcABwAADAAcACwAPABMAFwAbAB8AAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAADAAAAAQAAAAIAAAP5AAAAAgAAAAIAAAACAAAD+wAAAAUAAAP+AAAAAgAAA/oAAAACAAAD/wAAAAQAAAAGAAEAAAP/AAAAAQAAA/8D/AAEAAAD/AAAAAQAAAP8A/8AAQAAA/8D/gACAAAD/gAAAAEAAAP/A/8AAQAAA/8AABwAAAAABwAKAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAMAAAP+AAAAAgAAAAEAAAACAAAD+wAAAAMAAAABAAAAAgAAA/oAAAACAAAD/QAAAAMAAAAJAAEAAAP/A/0AAwAAA/0AAAABAAAD/wP/AAEAAAP/A/sABgAAA/oAAQAEAAAD/AP/AAEAAAP/AAAAABABAAAABQAKAAAMABwALAA8AAAEBAQEBAQEBAQEBAQEBAQEAgAAAAIAAAP9AAAAAwAAA/4AAAACAAAD/QAAAAQAAAAIAAIAAAP+A/4AAQAAA/8D+wAFAAAD+wP/AAEAAAP/AAAUAAP+AAYACgAADAAcACwAPABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAACAAAD/QAAAAMAAAP+AAAAAgAAA/oAAAACAAAD/wAAAAQAAAAIAAIAAAP+A/4AAQAAA/8D+QAHAAAD+QAAAAEAAAP/A/8AAQAAA/8AAAAALAAAAAAHAAoAAAwAHAAsADwATABcAGwAfACMAJwArAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAwAAA/4AAAACAAAAAgAAAAIAAAP9AAAAAgAAA/sAAAAEAAAD/AAAAAMAAAP9AAAABAAAA/wAAAACAAAAAQAAAAIAAAP6AAAAAwAAAAIAAAACAAAACQABAAAD/wP8AAQAAAP8AAEAAQAAA/8D/wABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8D/wABAAAD/wAAAAEAAAP/AAAAAAwBAAAABQAKAAAMABwALAAABAQEBAQEBAQEBAQEAQAAAAMAAAP+AAAAAgAAA/0AAAAEAAAACQABAAAD/wP4AAgAAAP4A/8AAQAAA/8AAAAAGAAAAAAHAAcAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAwAAAAEAAAACAAAD+gAAAAcAAAP5AAAAAgAAAAEAAAABAAAAAQAAAAIAAAAGAAEAAAP/AAAAAQAAA/8D/wABAAAD/wP7AAUAAAP7AAMAAgAAA/4D/QAFAAAD+wAAEAAAAAAHAAcAAAwAHAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAEAAAADAAAD+wAAAAIAAAACAAAAAgAAAAYAAQAAA/8AAAABAAAD/wP6AAYAAAP6AAAABgAAA/oAABAAAAAABwAHAAAMABwALAA8AAAEBAQEBAQEBAQEBAQEBAQEAQAAAAUAAAP6AAAAAgAAAAMAAAACAAAD+gAAAAUAAAAGAAEAAAP/A/sABQAAA/sAAAAFAAAD+wP/AAEAAAP/AAAcAAP+AAcABwAADAAcACwAPABMAFwAbAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAACAAAAAQAAAAMAAAP7AAAAAgAAAAIAAAACAAAD+gAAAAUAAAP7AAAAAgAAA/0AAAAEAAAABgABAAAD/wAAAAEAAAP/A/wABAAAA/wAAAAEAAAD/AP/AAEAAAP/A/4AAgAAA/4D/wABAAAD/wAAAAAcAAP+AAcABwAADAAcACwAPABMAFwAbAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAADAAAAAQAAAAIAAAP5AAAAAgAAAAIAAAACAAAD+wAAAAUAAAP+AAAAAgAAA/0AAAAEAAAABgABAAAD/wAAAAEAAAP/A/wABAAAA/wAAAAEAAAD/AP/AAEAAAP/A/4AAgAAA/4D/wABAAAD/wAAAAAYAAAAAAcABwAADAAcACwAPABMAFwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAAAAACAAAAAQAAAAMAAAP7AAAAAwAAAAEAAAACAAAD+gAAAAIAAAP9AAAABAAAAAYAAQAAA/8AAAABAAAD/wP/AAEAAAP/A/8AAgAAA/4D/QAEAAAD/AP/AAEAAAP/AAAcAAAAAAcABwAADAAcACwAPABMAFwAbAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAEAAAAFAAAD+gAAAAIAAAADAAAAAgAAA/oAAAAFAAAD/wAAAAIAAAP5AAAAAgAAA/8AAAAFAAAABgABAAAD/wP+AAIAAAP+AAEAAQAAA/8D/gABAAAD/wP+AAIAAAP+AAAAAQAAA/8D/wABAAAD/wAAAAAYAAAAAAYACQAADAAcACwAPABMAFwAAAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAIAAAABAAAD/gAAAAIAAAP9AAAABQAAA/wAAAACAAAAAQAAAAIAAAP8AAAAAwAAAAgAAQAAA/8D/wABAAAD/wP/AAEAAAP/A/sABQAAA/sAAAABAAAD/wP/AAEAAAP/AAAQAAAAAAcABwAADAAcACwAPAAABAQEBAQEBAQEBAQEBAQEBAAAAAACAAAAAgAAAAIAAAP7AAAAAwAAAAEAAAACAAAAAQAGAAAD+gAAAAYAAAP6A/8AAQAAA/8AAAABAAAD/wAAEAAAAAAGAAcAAAwAHAAsADwAAAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAIAAAACAAAD+wAAAAQAAAP9AAAAAgAAAAMABAAAA/wAAAAEAAAD/AP+AAIAAAP+A/8AAQAAA/8AABgAAAAABwAHAAAMABwALAA8AEwAXAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAIAAAADAAAAAgAAA/wAAAABAAAD/AAAAAcAAAP6AAAAAgAAAAEAAAACAAAAAgAFAAAD+wAAAAUAAAP7AAAAAgAAA/4D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8AACQAAAAABwAHAAAMABwALAA8AEwAXABsAHwAjAAABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAAAAAAIAAAADAAAAAgAAA/oAAAACAAAAAQAAAAIAAAP8AAAAAwAAA/wAAAACAAAAAQAAAAIAAAP6AAAAAgAAAAMAAAACAAAABQACAAAD/gAAAAIAAAP+A/8AAQAAA/8AAAABAAAD/wP/AAEAAAP/A/8AAQAAA/8AAAABAAAD/wP+AAIAAAP+AAAAAgAAA/4AAAAAGAAD/gAGAAcAAAwAHAAsADwATABcAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAgAAAAIAAAACAAAD+wAAAAUAAAP+AAAAAgAAA/oAAAACAAAD/wAAAAQAAAACAAUAAAP7AAAABQAAA/sD/wABAAAD/wP+AAIAAAP+AAAAAQAAA/8D/wABAAAD/wAAJAAAAAAGAAcAAAwAHAAsADwATABcAGwAfACMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAABgAAA/oAAAABAAAAAwAAAAIAAAP9AAAAAgAAA/0AAAACAAAD/QAAAAIAAAP9AAAAAgAAAAMAAAABAAAD+gAAAAYAAAAGAAEAAAP/A/8AAQAAA/8AAAABAAAD/wP/AAEAAAP/A/8AAQAAA/8D/wABAAAD/wP/AAEAAAP/AAAAAQAAA/8D/wABAAAD/wAAAAAUAAAAAAYACgAADAAcACwAPABMAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAMAAAADAAAD/AAAAAIAAAP8AAAAAwAAA/8AAAACAAAD/wAAAAMAAAAJAAEAAAP/A/0AAwAAA/0D/wABAAAD/wP8AAQAAAP8A/8AAQAAA/8AAAAABAIAAAAEAAoAAAwAAAQEBAQCAAAAAgAAAAAACgAAA/YAAAAAFAAAAAAGAAoAAAwAHAAsADwATAAABAQEBAQEBAQEBAQEBAQEBAQEBAQAAAAAAwAAA/8AAAACAAAD/wAAAAMAAAP8AAAAAgAAA/wAAAADAAAACQABAAAD/wP9AAMAAAP9A/8AAQAAA/8D/AAEAAAD/AP/AAEAAAP/AAAAABwAAAQABwAHAAAMABwALAA8AEwAXABsAAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAQAAAAIAAAABAAAAAgAAA/oAAAACAAAAAQAAAAEAAAABAAAAAgAAA/oAAAACAAAAAQAAAAIAAAAGAAEAAAP/AAAAAQAAA/8D/wABAAAD/wAAAAEAAAP/AAAAAQAAA/8D/wABAAAD/wAAAAEAAAP/AAAAAAQAAAAEAAAQGVi9fDzz1AAEEAAAAAADif2YAAAAAAOJ/ZgAAAP+AAcACgAAAAAgAAgABAAAAAAABAAADQP9AAAACAAAAAEABwAABAAAAAAAAAAAAAAAAAAAAYAIAAAACAAAAAgAAgAIAAEACAAAAAgAAAAIAAAACAAAAAgAAQAIAAEACAABAAgAAAAIAAAACAABAAgAAAAIAAIACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAIACAABAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAEACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAEACAAAAAgAAQAIAAAACAAAAAgAAQAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAQAIAAAACAAAAAgAAQAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAIACAAAAAgAAAAAAAAAAAABkAAAAZAAAAJwAAADUAAABkAAAApAAAAN4AAAEeAAABLAAAAUsAAAFqAAABlAAAAagAAAG2AAABvwAAAcgAAAH3AAACLAAAAksAAAKLAAACtQAAAuoAAAMOAAADOAAAA1wAAAOGAAADtQAAA8MAAAPXAAAEDAAABBoAAARPAAAEeQAABK4AAATdAAAFBwAABTEAAAVVAAAFlQAABcoAAAX5AAAGGAAABiwAAAZFAAAGhQAABqQAAAbTAAAHAgAABxsAAAc/AAAHbgAAB50AAAfHAAAH5gAAB/oAAAgeAAAITQAACIIAAAihAAAI4QAACPUAAAkkAAAJOAAACVwAAAllAAAJeQAACagAAAnSAAAJ8QAAChsAAApFAAAKaQAACpgAAArCAAAK2wAACvoAAAs6AAALTgAAC3IAAAuLAAALpAAAC84AAAv4AAAMHAAADEYAAAxqAAAMgwAADJwAAAzAAAAM9QAADRkAAA1OAAANbQAADXYAAA2VAAANvwAAQAAAGAAtAAtAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAcAWgADAAEECQAAAEgAAAADAAEECQABABIASAADAAEECQACAA4AWgADAAEECQADABoAaAADAAEECQAEACIAggADAAEECQAFABYApAADAAEECQAGACAAugBPAHIAaQBnAGkAbgBhAGwAIABsAGUAdAB0AGUAcgBpAG4AZwAgAGYAbwByACAARgBvAHIAZQBuAHMAaQBjACAAQgBJAE8AUwBBAEgAIABSAGEAcwB0AGUAcgBSAGUAZwB1AGwAYQByAEEASAAtAFIAYQBzAHQAZQByAC0AMQAuADAAQQBIACAAUgBhAHMAdABlAHIAIABSAGUAZwB1AGwAYQByAFYAZQByAHMAaQBvAG4AIAAxAC4AMABBAEgAUgBhAHMAdABlAHIALQBSAGUAZwB1AGwAYQByAAMAAAAAAAD/oABAAAAAAQAAAAAAAAAAAAAAAAAAAAA=) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{
+ --mono:"AH Raster",Consolas,"Liberation Mono",monospace;
+ --copy:"Segoe UI",Verdana,system-ui,sans-serif;
+ --paper:#c7ced8;--ink:#101d42;--base:#0c2264;--select:#15349b;
+ --line:#637496;--muted:#394d70;--cyan:#113e98;--amber:#773607;--bg:var(--paper);
+ --char:1.25rem;--small:1rem;--label:1.25rem;
+}
+html{background:#050f30}
+body{font:400 var(--char)/1.18 var(--mono);font-synthesis:none;background:#071847;color:var(--ink);letter-spacing:0}
+#bios{background:var(--paper);box-shadow:0 0 0 2px #07184e,0 0 0 3px #7589c5;border:1px solid #a4b4e0}
+#bios:after{background:repeating-linear-gradient(transparent 0 2px,#020d3307 2px 3px)}
+header,footer,#trace,nav,#post,#consolePane{--amber:#ffe388;--cyan:#a9ecff;--line:#5c76b5;--muted:#d2dffb;--bg:#102680;background:var(--base);color:#f3f6ff}
+header{background:#0e2985;border-bottom:1px solid #96b7ee}
+header .brand,header .brand .ver,header .status,header .ready,nav button,footer,.hints,.meta,.sectionLabel,.rail,.tag,.tagline,.crumb,.example,.readout,.ver,#readoutID,#sys,#trace output,main .caseGrid h3,main .inspector b{font:400 var(--small)/1.2 var(--mono);letter-spacing:0}
+header .brand{font-size:1.5rem;gap:14px}
+header .brand svg{color:#eff5ff;width:38px}
+header .brand .ver{font-size:var(--small);border:0;padding:0;color:#c6dcff}
+header .ready{color:#aeedee}
+.ready:before{box-shadow:none}
+nav{background:#091f68;border:0;gap:0}
+nav button{color:#dde9ff;font-size:var(--char);border:0;padding-block:clamp(6px,1.28vh,16px);transition:background-color .09s}
+nav button .icon{display:none}
+nav button:hover{background:#2949a5}
+nav button[aria-pressed=true]{background:var(--paper);box-shadow:none;color:var(--base);font-weight:400}
+nav button[aria-pressed=true]:before{content:"["}
+nav button[aria-pressed=true]:after{content:"]"}
+main{background:var(--paper);border:4px double var(--base);margin:9px;height:auto;--gap:clamp(7px,1.45dvh,17px)}
+main :is(.detail,.case,.intro,.pane,.caseGrid>div){background:var(--paper)}
+main .pane, main .intro{border:0}
+main .detail, main .caseGrid>div+div{border-left:4px double var(--base)}
+main :is(.intro,.pane,.detail,.caseGrid>div){padding:clamp(14px,3vmin,42px)}
+main :is(h1,h2,h3),main .detail h2,main .intro h1,main .caseGrid h2{font:400 1.5rem/1.18 var(--mono);letter-spacing:0;color:var(--base)}
+main .intro h1{font-size:2rem}
+main .intro #role{font:400 var(--char)/1.18 var(--mono);color:#16368c;letter-spacing:0}
+main .body,main .detail .body,main .case .body,main .scope .body,main .inspector p,main .caseGrid p{color:#1b2d48;font:400 1rem/1.4 var(--copy);max-width:61ch;letter-spacing:normal}
+main .tag, main .tagline,main .sectionLabel,main .scope .tagline,main .scope .meta, main .inspector b,main .caseGrid h3,main .example,main .crumb{font:400 var(--small)/1.22 var(--mono);color:var(--base);text-transform:uppercase;letter-spacing:0}
+main .tag,main .detail>.tagline,main .sectionLabel,main .inspector b{display:flex;align-items:center;gap:1ch}
+main .tag:before,main .detail>.tagline:before,main .inspector b:before{content:"";width:1.5ch;height:1px;background:currentColor}
+main .tag:after,main .detail>.tagline:after,main .sectionLabel:after,main .inspector b:after{content:"";flex:1;border-bottom:1px solid currentColor;min-width:1ch}
+main .tag,main .detail>.tagline{font-size:var(--label)}
+main .row,main .history .row{font:400 var(--char)/1.15 var(--mono);letter-spacing:0;color:var(--ink);box-shadow:none;border:0;background:none;gap:1ch;grid-template-columns:1ch minmax(0,1fr) fit-content(45%);padding:6px 1ch;transition:background .08s}
+main .row:before,main .history .row:before,main .history .row.sel:before{content:" ";width:1ch;height:auto;border:0;background:none;transform:none;margin:0;opacity:1}
+main .row.sel:before,main .history .row.sel:before{content:">";color:#ffeb9a}
+main .row.sel:after,main .row:after,main .history .row:after{content:none}
+main .row .value,main .archiveMark{font-size:inherit;color:var(--cyan)}
+main .row.sel .value,main .row.sel .archiveMark{color:#fff394}
+main .row .value{max-width:none}
+main .scope,main .inspector,main #overlap,main .detail .inspector{border:0;box-shadow:none;color:var(--ink);padding:0;background:transparent}
+main .scope:before,main .scope:after{content:none}
+main .scope>.line{padding-bottom:5px;border-bottom:1px solid var(--line)}
+main .inspector b{margin:0 0 8px}
+main .sample{font:var(--small)/1.22 var(--mono);border-color:#7c88a2}
+main .sample dt,main .sample dd{border-bottom:1px solid #96a3b8;color:var(--ink)}
+main .sample dd{color:var(--cyan)}
+main .sample dd:before{content:"["}
+main .sample dd:after{content:"]"}
+main .tokens{gap:0 1ch}
+main .tokens span{font:var(--small)/1.4 var(--mono);background:none;color:var(--cyan);border:0;padding:0}
+main .tokens span:not(:last-child):after{content:" /";color:#596682}
+main .probes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-block:1px solid #6d7e9b;padding-block:3px}
+main .probes .probe,main .stages button,main .detail a,main .action,main .scope .smallkey,main .jumps .inlineLink,main .inlineLink,main .back,main #overlap button,main summary{background:transparent;border:0;color:var(--cyan);font:400 var(--small)/1.2 var(--mono);padding:6px 9px;min-height:35px;box-shadow:none;text-decoration:none;overflow-wrap:anywhere}
+main .probes .probe{display:grid;grid-template-columns:3ch 1fr;gap:1ch;align-items:center}
+main .probe:before{content:attr(data-slot);color:var(--muted)}
+main .probe[aria-pressed=true]:before{content:">" attr(data-slot);color:#ffeb9a}
+main .probes .probe:only-child{grid-column:1/-1}
+main .toolRegisters{display:grid;grid-template-columns:minmax(7ch,25%) 1fr;gap:5px 1ch;margin:0 0 6px;font:var(--small)/1.2 var(--mono)}
+main .toolRegisters dt{color:var(--muted)}
+main .toolRegisters dd{color:var(--cyan);margin:0}
+main .inspector .toolRegisters+p{max-width:none}
+main details{border-block:1px solid #7384a0}
+main .jumps{gap:3px 1ch}
+main .inlineLink:before,main .action:before,main .detail a:before,main .scope .smallkey:before{content:"> ";white-space:pre}
+main .back{color:var(--base)}
+main :is(.row,.probe,.action,.inlineLink,.smallkey,summary,.back,.stages button,.event,.detail a,.years button):hover,main #overlap button:hover:not(:disabled){background:#acbcd2;color:#081c58}
+main .row.sel,main .probes .probe[aria-pressed=true],main .stages button[aria-pressed=true],main .event[aria-pressed=true],main .years button[aria-pressed=true]{background:var(--select);color:#fff;box-shadow:none}
+main .event,main .event time{font:var(--small)/1.2 var(--mono);color:var(--ink)}
+main .event[aria-pressed=true] time{color:#ffeb9a}
+main .event i{background:#647998}
+main .event i:after{background:var(--paper)}
+main .event[aria-pressed=true] i:after{background:#ffdb65;border-color:#ffdb65;box-shadow:none}
+main .event[aria-pressed=true] i{background:#e4ebff}
+main .events{background:repeating-linear-gradient(90deg,#58658b29 0 1px,transparent 1px 10%);border-color:#647697}
+main .path button{font:var(--small)/1.2 var(--mono);color:var(--base)}
+main .path button b{border:0;background:#a5b4c9;line-height:36px}
+main .path button[aria-pressed=true] b{color:white;background:var(--select)}
+main .diagram{gap:18px}
+main .diagram span{font:var(--small)/1.2 var(--mono);background:none;box-shadow:none;border:0;color:var(--base);padding:9px 0}
+main .diagram span+span:before{content:">";height:auto;top:50%;transform:translateY(-50%);background:none;color:var(--base)}
+main .diagram span.now{background:var(--select);color:#fff394}
+main .years button{font:var(--small)/1.3 var(--mono)}
+main .years button:before{background:#8495b2;height:7px}
+main .years .lit:before{background:var(--select)}
+main .years .lit{color:var(--base)}
+main .years button[aria-pressed=true]:before{background:#ffeb9a}
+main .map{background:radial-gradient(#8193af 1px,transparent 1px) center/14px 14px;border-color:var(--line)}
+main .map b{border:1px solid var(--base);border-radius:0;box-shadow:none;background:var(--base);color:white}
+main .map button{background:var(--paper);border:0;color:var(--base);font:var(--small)/1.15 var(--mono)}
+main .map button small{color:var(--muted);font-size:inherit}
+main .map button.off small{color:var(--amber)}
+main .map button:hover,main .map button[aria-pressed=true]{background:var(--select);color:white}
+main .map button:hover small,main .map button[aria-pressed=true] small{color:#ffeb9a}
+main .figure{--cyan:#98eef7;--amber:#ffdb82;--line:#546995;--muted:#bdccdf;background:#081934;color:#e1e9fb;border:0}
+main .figure .rail,main .figure .readout{font:var(--small)/1.15 var(--mono);background:#12264d;letter-spacing:0}
+main .figure .rail b,main .figure .rail .meta{font:inherit}
+main .figure .rail .meta{color:#ffe187}
+main .figure .switch button,main .figure #xray{font:inherit;border:0;color:#cbe5ff}
+main .figure .switch button[aria-pressed=true],main .figure #xray[aria-pressed=true]{background:#afedff;color:#071b46}
+main #signal{font-size:var(--small);color:#c3d4e6}
+main .bank{background:#24375b;border:0;gap:5px}
+main .bank button{font:var(--small)/1.15 var(--mono);background:#111d37;color:#cbd3e8}
+main .bank button[aria-pressed=true]{background:#28499f;border-color:#fbec99;color:#fbec99}
+main .bank button[aria-pressed=true]:before{background:#ffdf6b}
+main :focus-visible,nav button:focus-visible{outline:2px dashed currentColor;outline-offset:-3px}
+#trace{background:#152e75;border-top:1px solid #8da6de}
+#trace button,#trace #pager button,#pager,.hints,#trace output,footer #sys,#readoutID{font:var(--small)/1.2 var(--mono);letter-spacing:0}
+#trace button,#trace #pager button{border:0;color:#ffeb9a}
+#trace button:hover,#trace #pager button:hover{background:#d1d9e6;color:var(--base)}
+#trace #pager button:disabled{opacity:.6}
+#trace button:before{content:"["}#trace button:after{content:"]"}
+footer{border-top:1px solid #91a0ce;background:#091f63}
+kbd{font-weight:400}
+#post .brand{color:#a7edf8}
+@media(min-width:1500px) and (min-height:850px){
+ :root{--char:1.5rem;--small:1.25rem;--label:1.5rem}
+ main .body,main .detail .body,main .case .body,main .scope .body,main .inspector p{font-size:1.125rem}
+}
+@media(max-width:1060px),(max-height:690px){
+ :root{--char:1rem;--label:1.25rem}
+ main{margin:5px}
+ main :is(.intro,.pane,.detail,.caseGrid>div){padding:14px}
+ main .tag, main .detail>.tagline{font-size:1rem}
+ header .brand{font-size:1.25rem}
+ main .row{min-height:38px}
+ main .probes .probe{padding:6px 4px}
+}
+@media(max-width:759px){
+ main .detail,main .caseGrid>div+div{border:0}
+ main{margin:4px}
+ main .intro h1{font-size:1.5rem}
+ main .row,main .history .row{gap:5px;padding-inline:4px}
+ main .map button small{font-size:.94rem}
+ #trace button,#trace #pager button{padding:4px}
+ .hints{font-size:.94rem}
+ #trace #pager{gap:3px}
+ nav button{gap:4px}
+ header .brand{gap:10px}
+}
+@media(max-width:440px),(max-height:480px){
+ main :is(.intro,.pane,.detail,.caseGrid>div){padding:10px}
+ main .path button,main .years button,main .diagram span{font-size:.94rem}
+ main .path{gap:0}
+ main .figure .readout{font-size:.94rem}
+ main .figure #signal{font: .875rem/1.2 var(--mono)}
+ main .probes .probe{gap:3px}
+ #trace button,#trace #pager button,#trace #pager{font-size:.94rem}
+ main .row .value{max-width:14ch}
+ main .map button,main .map button small{font-size:.94rem}
+ header .brand{font-size:1rem}
+ header .status{font-size:1rem}
+}
+@media(max-width:365px){
+ #trace{gap:2px}#trace button,#trace #pager button{padding:3px 2px}
+ #trace button:before,#trace button:after{content:none}
+ main .probes{grid-template-columns:minmax(0,1fr)}
+ main .figure .rail .meta{display:none}
+ main .path button{font-size:.875rem}
+}
+@media(max-height:350px) and (max-width:489px){
+ nav button{font-size:0;gap:0}nav button .icon{display:block}
+ nav button:before,nav button:after{content:none}
+}
+
+
+main .row.sel:hover,main .probes .probe[aria-pressed=true]:hover,main .event[aria-pressed=true]:hover,main .years button[aria-pressed=true]:hover{color:white;background:var(--select)}
+main .detail .probes{gap:0}
+main .detail a:hover,main .action:hover,main .inlineLink:hover{background:#a9bcd4;color:#081b5e}
+main .detail .inspector .toolRegisters{font-size:var(--small)}
+main .detail .inspector .toolRegisters dd{overflow-wrap:anywhere}
+main .row .value{letter-spacing:0}
+main .detail .probe[aria-pressed=true] span{color:#fff394}
+main .tagline:before,main .tag:before,main .inspector b:before{flex-shrink:0}
+@media(max-width:1060px){nav button{gap:0}}
+@media(max-height:500px) and (max-width:620px){nav button[aria-pressed=true]:before,nav button[aria-pressed=true]:after{content:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="bios">
-<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.30</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
+<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.40</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
 <nav aria-label="Portfolio sections"></nav>
 <main id="screen"></main>
 <div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
 <section id="consolePane" hidden aria-label="Portfolio command line"><form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="40" placeholder="Type help"><button class="smallkey" type="submit">Run</button><button class="smallkey" type="button" id="closeConsole">Close</button></form><output id="feedback">Type help for commands.</output></section><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
-<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.30</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
+<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.40</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
 </div>
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
@@ -877,6 +1063,7 @@ function scheduleFit(){
 }
 $('#earlier').onclick=()=>displaySheet(sheet-1,true)
 $('#later').onclick=()=>displaySheet(sheet+1,true)
+if(document.fonts)document.fonts.load('16px "AH Raster"').then(scheduleFit, scheduleFit)
 if(typeof ResizeObserver==='function'){
  new ResizeObserver(scheduleFit).observe(screenEl)
  window.addEventListener('resize',scheduleFit)
@@ -937,7 +1124,7 @@ function inspect(n){
  $('#slotName').textContent='B0'+(n+1)+' / '+current()[5][n]
  toolIndex=n
  all('.probe').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
- $('.inspector').innerHTML='<div class="enter"><b>'+current()[5][n]+'</b><p>'+toolNotes[index][n]+'</p></div>'
+ $('.inspector').innerHTML='<div class="enter"><b>Item specific help</b><dl class="toolRegisters"><dt>Field ID</dt><dd>[ADV-'+(index+1)+' / B0'+(n+1)+']</dd><dt>Tool</dt><dd>['+current()[5][n]+']</dd></dl><p>'+toolNotes[index][n]+'</p></div>'
  statusLine('Advanced · '+current()[0]+' / '+current()[5][n])
 }
 function networkMap(){
@@ -1000,7 +1187,7 @@ function renderDetail(){
  const detail=$('.detail')
  let intro=value,heading=title,body=summary,extra='',before='',status=label
  if(page==='Advanced'){
- extra='<div class="probes" role="group" aria-label="Explore tools">'+tokens.map(t=>'<button class="probe">'+t+'</button>').join('')+'</div><div class="inspector" aria-live="polite"></div><details><summary>How I apply this</summary><p class="body">'+desc+'</p></details>'
+ extra='<div class="probes" role="group" aria-label="Explore tools">'+tokens.map((t,k)=>'<button class="probe" data-slot="0'+(k+1)+'"><span>'+t+'</span></button>').join('')+'</div><div class="inspector" aria-live="polite"></div><details><summary>How I apply this</summary><p class="body">'+desc+'</p></details>'
  }else if(page==='Security'){
  intro='Response phase 0'+(index+1)+' / 05'
  before='<div class="path" style="--fill:'+index*20+'%" role="group" aria-label="Investigation phases">'+steps.map((s,k)=>'<button aria-pressed="'+(index===k)+'"><b>0'+(k+1)+'</b>'+s+'</button>').join('')+'</div>'
@@ -1105,7 +1292,7 @@ function show(name,i=0,focus=false){
  page=name;inside=false;index=i;sheet=0
  tabs.forEach((b,k)=>{const active=names[k]===name;b.setAttribute('aria-pressed',active);b.tabIndex=active?0:-1})
  const [title,intro,items,caption]=pages[name]
- screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator profile</div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
+ screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator identification</div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
  `<div class="split explorer enter"><section class="pane ${name==='Boot'?'history':''}"><div class="tag">${caption}</div><h2>${title}</h2>${rows(items)}<div id="workbench"></div></section><section class="detail" tabindex="-1" aria-label="Selected item"></section></div>`
  if(name==='Main')setupArt()
  all('.row').forEach((b,n)=>{
@@ -1138,7 +1325,7 @@ $('#commands').onsubmit=e=>{
  trail.length=0;toggleConsole(false);show(dest,0,true)
  $('#feedback').textContent='Opened '+dest+'. Type help for commands.'
  }else{
- $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.30 / '+page:
+ $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.40 / '+page:
  (cmd==='help'?'Commands':'Unknown command. Try')+' · about / skills / security / boot / projects / network / version / help'
  input.focus()
  }
