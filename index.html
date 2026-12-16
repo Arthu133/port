@@ -721,17 +721,84 @@ main .detail .probe[aria-pressed=true] span{color:#fff394}
 main .tagline:before,main .tag:before,main .inspector b:before{flex-shrink:0}
 @media(max-width:1060px){nav button{gap:0}}
 @media(max-height:500px) and (max-width:620px){nav button[aria-pressed=true]:before,nav button[aria-pressed=true]:after{content:none}}
+
+/* Illustration bay: the same five-volt blue display as the evidence reader. */
+.instrument{--edge:#365572;background:#081b32;color:#c9e2ee;min-width:0;width:100%;font:1rem/1.18 var(--mono);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;height:clamp(245px,38dvh,428px);box-shadow:inset 0 0 0 1px var(--edge)}
+.instrument .scopeTitle{background:#112e4a;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;font-size:1rem;gap:8px;padding:6px 12px;line-height:1.1}
+.instrument .scopeTitle span+span{color:#ffda91;text-transform:none}
+.drawing{min-height:0;perspective:760px;position:relative;background-image:linear-gradient(#45678924 1px,transparent 1px),linear-gradient(90deg,#45678924 1px,transparent 1px);background-position:center;background-size:22px 22px}
+.drawing svg{display:block;width:100%;height:100%;transform:rotateY(var(--yaw,0)) rotateX(var(--pitch,0));transition:transform .25s ease-out;font-family:var(--mono);font-weight:400}
+.drawing [data-pick]{cursor:pointer;touch-action:manipulation}
+.drawing [data-pick]:hover{filter:brightness(1.24)}
+.dial{display:flex;align-items:stretch;justify-content:space-evenly;border-block:1px solid var(--edge);flex-wrap:wrap}
+.dial button{flex:1 0 auto;text-align:center;color:#cfe6f4;padding:6px 5px;min-height:34px;font:1rem/1 var(--mono)}
+.dial button:hover{background:#244762}
+.dial button[aria-pressed=true]{background:#a6e1ed;color:#08213d}
+.dial button:focus-visible{outline:2px dashed currentColor;outline-offset:-3px}
+.caption{padding:6px 12px;min-height:3.1em;overflow-wrap:anywhere}
+.caption b{color:#ffda91;font-weight:400}
+.instrument .slice{animation:separate .42s ease-out both;transform:translateY(var(--lift))}
+@keyframes separate{from{transform:translateY(0)}}
+.packet{stroke-dasharray:9 110;stroke-dashoffset:10;animation:propagate .86s ease-in-out both}
+@keyframes propagate{to{stroke-dashoffset:-101}}
+.batch{animation:advance .5s cubic-bezier(.15,.7,.15,1) backwards}
+@keyframes advance{from{opacity:0;transform:translateX(var(--travel))}}
+.needle{transform-origin:122px 99px;transform:rotate(var(--bearing));animation:seek .5s ease-out}
+@keyframes seek{from{transform:rotate(-40deg)}}
+.sweep{animation:sampleScan .42s ease-out}
+@keyframes sampleScan{from{transform:translateX(-42px)}}
+.scanCursor{animation:checkSection .36s ease-out}
+@keyframes checkSection{from{transform:translateY(120px)}}
+.offpage .instrument *,.instrument.offpage *,.suspended .instrument *{animation-play-state:paused}
+main .caseGrid .instrument{height:clamp(248px,40dvh,460px)}
+main .detail .instrument{height:clamp(224px,34dvh,380px)}
+main .detail .instrument[data-id="0"]{height:clamp(250px,37dvh,420px)}
+main .detail:has(.instrument),main .caseGrid>div:has(.instrument){--gap:clamp(6px,1.05dvh,14px)}
+main .detail .instrument~.probes .probe{min-height:32px}
+@media(max-width:1050px){
+ .instrument .scopeTitle{padding:5px 7px}
+ .caption{padding:5px 8px}
+ .dial button{min-height:36px;padding:6px 4px}
+}
+@media(max-width:759px){
+ .instrument .scopeTitle,.dial button,.caption{font-size:.96rem}
+ main .detail .instrument,main .detail .instrument[data-id="0"],main .caseGrid .instrument{height:clamp(264px,calc(43vw + 157px),410px)}
+ .dial button{min-height:39px;padding:7px 6px}
+ .instrument[data-id="0"] .dial button,.instrument[data-id="1"] .dial button{flex-basis:32%}
+ .instrument[data-id="1"] .dial button{flex-basis:48%}
+}
+@media(max-width:380px){.instrument .scopeTitle{font-size:.9rem}.dial button{padding:5px 4px;min-height:33px}}
+main .instrument.compact{height:auto!important;display:block}
+main .instrument.compact .drawing{height:min(var(--bay-limit,145px),clamp(90px,32dvh,145px))}
+main .instrument.splitBay{display:contents}
+main .instrument .drawing svg text{font-family:var(--mono);font-weight:400;letter-spacing:0}
+main .instrument .dial button{touch-action:manipulation}
+main .instrument .scopeTitle span{min-width:0;overflow-wrap:anywhere}
+main .instrument .caption{font-size:1rem}
+main .instrument:focus-visible{outline:2px dashed #ffe6a0;outline-offset:-3px}
+main .instrument .drawing{overflow:clip}
+main .instrument .dial button{min-width:40px}
+main .instrument .dial{align-content:center}
+main .instrument .caption{overflow-wrap:anywhere}
+@media(max-width:450px){main .instrument .dial button{min-width:35px;padding-inline:3px}}
+@media(pointer:coarse){.drawing [data-pick]{touch-action:manipulation}.instrument .dial button{min-height:40px}}
+
+@media(max-width:420px){main .instrument .caption{font-size:.94rem}}
+@media(max-height:560px) and (min-width:760px){main .detail .instrument,main .caseGrid .instrument{height:220px}}
+
+main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="bios">
-<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.40</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
+<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.50</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
 <nav aria-label="Portfolio sections"></nav>
 <main id="screen"></main>
 <div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
 <section id="consolePane" hidden aria-label="Portfolio command line"><form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="40" placeholder="Type help"><button class="smallkey" type="submit">Run</button><button class="smallkey" type="button" id="closeConsole">Close</button></form><output id="feedback">Type help for commands.</output></section><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
-<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.40</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
+<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.50</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
 </div>
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
@@ -754,7 +821,7 @@ const skills=[
  ['Detection engineering','SIEM','Detection engineering','Turn observed behavior into tested detections.','Map SPL and KQL rules to ATT&CK. Validate changes in CI/CD.',['Splunk ES','KQL','SPL','Sigma','MITRE ATT&CK']],
  ['Security automation','SOAR','Security automation','Automate evidence collection and case preparation.','Normalize alerts, enrich cases and track response times.',['Splunk SOAR','Python','REST APIs','ServiceNow SecOps','MISP','Power BI']],
  ['Malware triage','Analysis','Malware triage','Compare samples with host evidence.','Review PE structure, capabilities and sandbox behavior.',['YARA','capa','PE analysis','Sandboxing']],
- ['Training','Credentials','Certification and training','Splunk Core Certified Power User.','Additional training in SOAR, threat intelligence, AWS and Linux.',['Splunk','Google SecOps','arcX','AWS','Red Hat']]
+ ['Training','Credentials','Certification and training','Splunk Core Certified Power User.','Additional training in SOAR, threat intelligence, AWS and Linux.',['Splunk','Splunk SOAR','Google SecOps','arcX','AWS','Red Hat']]
 ]
 const security=[
  ['Triage & scoping','P1 / P2','Scope the incident','Scope P1/P2 alerts across devices and identities.','Separate confirmed impact from open questions.',['SIEM','EDR / XDR','Microsoft Defender']],
@@ -811,7 +878,7 @@ const toolNotes=[
  ['Correlate related signals and tune noisy alerts.','Explore patterns across Microsoft Defender events.','Search and aggregate related events in Splunk.','Describe a detection in a portable rule format.','Map observed behaviors to techniques and identify gaps in coverage.'],
  ['Coordinate enrichment, collection and case preparation.','Automate repetitive analysis and normalize results.','Exchange structured information between security platforms.','Keep evidence and handoffs together in the incident record.','Add threat intelligence context to observed indicators.','Summarize response trends and service levels for leadership.'],
  ['Classify samples using patterns in their contents.','Identify capabilities suggested by a program’s code.','Review a Windows executable’s structure for investigative context.','Compare observed behavior with the evidence on the affected host.'],
- ['Splunk Core Certified Power User and SOAR developer training.','Security Operations and Chronicle SOAR developer training.','Foundation Level Threat Intelligence Analyst training.','AWS Academy Cloud Foundations.','System Administration II (RH134).']
+ ['Splunk Core Certified Power User.','Splunk SOAR Developer training.','Security Operations and Chronicle SOAR developer training.','Foundation Level Threat Intelligence Analyst training.','AWS Academy Cloud Foundations.','System Administration II (RH134).']
 ]
 const steps=['Scope','Collect','Align','Hunt','Report']
 const review=[
@@ -822,12 +889,6 @@ const review=[
  ['Incident brief','Which findings are confirmed, what remains uncertain and who owns each follow-up?']
 ]
 const years=[[2026,2026],[2025,2026],[2025,2025],[2024,2025],[2023,2023],[2021,2027]]
-const previews=[
- ['Profile copy','Redaction','KQL review'],
- ['Alert','Enrichment','Case record'],
- ['Network data','Parallel tasks','Model study'],
- ['Transactions','Processing','Throughput']
-]
 const routes={
  Advanced:[['Security',1],['Security',2],['Security',3],['Projects',1],['Security',3],['Boot',5]],
  Security:[['Advanced',1],['Projects',0],['Advanced',0],['Advanced',2],['Network',0]],
@@ -986,6 +1047,16 @@ function measure(panel){
  const gap=parseFloat(css.rowGap)||0
  const parts=[]
  function visit(el){
+ if(el.matches('.instrument')){
+ el.classList.remove('compact','splitBay')
+ if(el.getBoundingClientRect().height>limit)el.classList.add('compact')
+ if(el.getBoundingClientRect().height>limit){
+ el.classList.add('splitBay')
+ el.style.setProperty('--bay-limit',Math.max(1,limit-2)+'px')
+ Array.from(el.children).forEach(visit)
+ return
+ }
+ }
  const box=el.getBoundingClientRect()
  const children=Array.from(el.children)
  if((el.matches('.detail>.enter,.caseGrid>div>#caseDiagram')||
@@ -1092,7 +1163,7 @@ function hints(){
 }
 $('#return').onclick=back
 function jump(name,i,viewer=false){
- trail.push({page,index,inside,stageIndex,toolIndex,layer,viewer})
+ trail.push({page,index,inside,stageIndex,toolIndex,layer,viewer,projectView})
  show(name,i)
  if(name==='Projects')openCase()
  else reveal($('.detail'))
@@ -1111,16 +1182,249 @@ function back(){
  if(!prior){show('Main',0,true);return}
  layer=prior.layer
  show(prior.page,prior.index)
- if(prior.inside){openCase(prior.stageIndex);return}
+ if(prior.inside){openCase(prior.stageIndex,prior.projectView);return}
  if(page==='Main'){reveal(prior.viewer?$('#layerName'):all('.row')[index]);return}
  if(page==='Advanced'&&prior.toolIndex)inspect(prior.toolIndex)
+ if(page==='Projects'){projectView=prior.projectView;instrument(projectView)}
  reveal($('.detail'))
 }
-function diagram(i,active=-1){
- return '<div class="diagram" aria-label="Project workflow">'+previews[i].map((s,k)=>'<span class="'+(k===active?'now':'')+'">'+s+'</span>').join('')+'</div>'
+// Local instrument definitions. Samples are illustrative, never live telemetry.
+const projectViews=[
+ [['Profile','Work from a copied Chromium profile.'],['Databases','Inspect browser records without editing the source.'],['Sessions','Treat cookies and tokens as sensitive artifacts.'],['Redaction','Mask or hash sensitive fields before reporting.'],['KQL','Review generated KQL before manual correlation.']],
+ [['Alert','Start with an alert that needs context.'],['Enrichment','Collect endpoint and intelligence context in parallel.'],['Correlation','Join related evidence in a normalized record.'],['Case','Prepare the enriched case for analyst review.']],
+ [['Normal','Reference traffic follows established connections.'],['Anomaly','A new fan-out pattern warrants review.'],['Model','Compare flow features with learned patterns.']],
+ [['Sequential','One lane handles the ordered transaction queue.'],['Parallel','Independent batches move through separate lanes.'],['Merge','Collect results and compare processing strategies.']]
+]
+const toolViews=[
+ ['Live collection','Artifact acquisition','Timeline reconstruction','Windows records','Linux records'],
+ ['API activity','Finding review','Policy scope','Identity trail','Resource change','Cross-cloud logs'],
+ ['Correlation','Query filter','Event search','Rule evaluation','Coverage mapping'],
+ ['Orchestrate','Normalize','Exchange','Case handoff','Enrich','Report'],
+ ['Pattern match','Capabilities','Section layout','Behavior trace'],
+ ['Certification','Training','Training','Training','Training','Training']
+]
+const projectStage=[[0,0,1,1,2],[0,1,1,2],[0,1,2],[0,1,2]]
+const firstView=[[0,3,4],[0,1,3],[0,1,2],[0,1,2]]
+let projectView=0
+const instrumentNames=['Profile disassembly','Orchestration bus','Flow topology','Execution lanes','Evidence spindle','Identity graph','Signal analyzer','Integration circuit','PE inspection','Credential index']
+const inkBlue='#071d36',ice='#a3e6f0',blueGrey='#557b9e',steelBlue='#b9cddd',goldLight='#ffce77'
+const trace=(d,c=blueGrey,w=1,attr='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${attr}/>`
+const block=(x,y,w,h,c,s='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${s}"/>`
+const point=(x,y,r,c,s='none')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}"/>`
+const label=(x,y,t,c=steelBlue,a='middle',size=17)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${size}">${t}</text>`
+const hot=(n,art)=>`<g data-pick="${n}">${art}</g>`
+const tone=(a,b)=>a===b?goldLight:ice
+const signal=(d,c=ice,delay=0)=>trace(d,c,2)+trace(d,'#fff3c2',4,`pathLength="100" class="packet" style="animation-delay:${delay}ms"`)
+const plate=(p,c,s)=>`<polygon points="${p.join(' ')}" fill="${c}" stroke="${s}" stroke-width="1"/>`
+// Project the top and two visible faces of each solid from world coordinates.
+function solid(x,y,w,d,h,accent,skew=.78){
+ const project=(u,v,z)=>[x+u+v*skew,y-v*.43-z]
+ const a=project(0,0,h),b=project(w,0,h),c=project(w,d,h),e=project(0,d,h)
+ return plate([a,b,project(w,0,0),project(0,0,0)],'#263f59',blueGrey)+plate([b,c,project(w,d,0),project(w,0,0)],'#142f49',blueGrey)+plate([a,b,c,e],accent?'url(#brass)':'url(#nickel)',accent?goldLight:ice)
 }
+function profileStack(n){
+ const tags=['PROFILE','DATABASES','SESSIONS','REDACT','KQL']
+ return times(5,k=>{
+ const i=4-k,y=44+31*i,x=56,active=i===n
+ const art=solid(x,y,166,59,8,active)+block(x+8,y-6,12,3,tone(i,n))+
+ times(3,j=>point(x+149-j*8,y-4,1.7,tone(i,n)))+
+ `<g transform="matrix(1 0 -.78 .43 ${x+46} ${y-28})">`+
+ [block(0,0,26,8,inkBlue)+block(0,8,62,25,inkBlue),
+ times(5,j=>block(j*26,3,21,27,inkBlue)+block(j*26+4,9,13,3,ice)),
+ times(8,j=>point(8+j*16,18,6,inkBlue)),
+ times(3,j=>block(4,j*12,120-j*18,8,inkBlue)),
+ trace('M2 3L19 17 2 31M29 30H78',inkBlue,5)][i]+'</g>'+
+ trace('M228 '+(y-8)+'h52l12 -9h25',tone(n,i))+point(228,y-8,3,tone(i,n))+
+ block(317,y-31,160,29,active?'#2c4050':'transparent')+label(326,y-11,'0'+(i+1)+'  '+tags[i],tone(i,n),'start')
+ return hot(i,`<g class="slice" style="--lift:${active?-1:i<n?-5:5}px">${art}</g>`)
+ })
+}
+function orchestration(n){
+ const routes=['M22 101H84','M84 101H125L165 45H223M125 101L165 157H223','M223 45H255L308 101H343M223 157H255L308 101','M343 101H456']
+ let a=routes.map((d,i)=>i<=n?signal(d,tone(i,n),i*95):trace(d)).join('')
+ const unit=(x,y,t,i,kind)=>hot(i,block(x-39,y-29,78,58,'transparent')+block(x-31,y-19,62,38,inkBlue,tone(n,i))+kind+label(x,y+38,t,tone(n,i)))
+ return a+unit(63,101,'ALERT',0,trace('M43 102h9l7 -15 8 28 6 -13h10',tone(n,0),2))+
+ unit(211,45,'ENDPOINT',1,block(199,36,24,14,inkBlue,tone(n,1))+trace('M204 55h14',ice,2))+
+ unit(211,151,'INTEL',1,times(3,k=>trace('M196 '+(143+8*k)+'h'+(30-k*5),tone(1,n),2)))+
+ unit(332,101,'JOIN',2,trace('M317 92l12 9h18M317 110l12 -9',tone(n,2),2))+
+ unit(445,101,'CASE',3,trace('M430 90h11l4 5h15v16h-30Z',tone(n,3),2))
+}
+function topology(n){
+ const coords=[[44,66],[65,146],[104,36],[133,105],[148,171],[207,60],[219,137],[279,98],[306,32],[315,163]]
+ let a=trace('M16 103L167 15 339 100 177 190Z M50 124L203 33M99 150L251 58M65 74L231 158','#355575')
+ const edge=(i,j)=>'M'+coords[i]+'L'+coords[j]
+ ;[[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6],[5,7],[6,7],[7,8],[7,9]].forEach(([i,j])=>a+=trace(edge(i,j),blueGrey,1.6))
+ if(n)for(const j of [8,7,9])a+=signal(edge(3,j),goldLight,50*j)
+ a+=coords.map(([x,y],i)=>hot(i===3?1:0,point(x,y,17,'transparent')+point(x,y,8,i===3&&n?goldLight:'#123659',ice)+point(x,y,3,ice))).join('')
+ if(n)a+=point(133,105,17,'none',goldLight)
+ a+=trace('M350 18V184',blueGrey)
+ const nodes=[[377,56],[377,101],[377,146],[420,78],[420,124],[465,101]]
+ nodes.slice(0,3).forEach(([x,y])=>{for(const j of [3,4])a+=trace('M'+x+' '+y+'L'+nodes[j],n===2?ice:blueGrey)})
+ if(n===2)a+=signal('M279 98L377 101L420 78L465 101M420 124L465 101',goldLight)
+ return a+hot(2,block(358,14,134,176,'transparent')+nodes.map(([x,y],i)=>point(x,y,7,n===2&&i===5?goldLight:inkBlue,n===2?ice:blueGrey)).join('')+label(420,30,'MODEL',tone(n,2))+label(420,179,n===2?'REVIEW':'FEATURES',steelBlue))
+}
+function lanes(n){
+ let a=label(48,24,'INPUT')+label(248,24,n?'PARALLEL':'SERIAL',goldLight)+label(451,24,'OUTPUT')
+ const ys=n?[61,110,159]:[110]
+ ys.forEach((y,i)=>{
+ a+=trace('M75 110L128 '+y+'H375L420 110',blueGrey,2)
+ a+=signal('M127 '+y+'H375',i===1?ice:goldLight,i*80)
+ })
+ a+=hot(0,times(3,i=>solid(18,137-i*19,42,17,13,n===0)))
+ const cubes=times(6,i=>{
+ const y=ys[i%ys.length],x=n?180+Math.floor(i/3)*120:126+42*i
+ return `<g class="batch" style="--travel:${110-x}px;animation-delay:${(n?Math.floor(i/3):i)*110}ms">${solid(x,y+11,26,16,17,n===2||i===0)}${label(x+13,y+8,'T'+(i+1),'#ffffff', 'middle',14)}</g>`
+ })
+ return a+hot(1,block(101,30,300,151,'transparent')+cubes)+hot(2,solid(424,137,41,24,47,n===2)+label(445,121,'OUT',ice))+label(250,196,n===2?'REJOIN BATCHES':n?'INDEPENDENT BATCHES':'ORDERED QUEUE',ice)
+}
+
+function sectors(n){
+ const polar=(r,d)=>[122+r*Math.cos(d),99+r*Math.sin(d)]
+ let a=point(122,99,89,'#142e4a',steelBlue)+point(122,99,23,'url(#nickel)')+point(122,99,11,inkBlue)
+ for(let band=0;band<3;band++)for(let k=0;k<18;k++){
+ const u=k*Math.PI/9+.018,v=u+.31,r=28+band*19,R=r+16
+ const live=(k+band*3)%7===n
+ a+=hot(((k+band*3)%7)%5,trace('M'+polar(r,u)+'L'+polar(R,u)+'A'+R+' '+R+' 0 0 1 '+polar(R,v)+'L'+polar(r,v)+'A'+r+' '+r+' 0 0 0 '+polar(r,u)+'Z',live?goldLight:'#476e90',1).replace('fill="none"','fill="'+(live?'#bd833a':'#1c4262')+'"'))
+ }
+ const angle=24+n*68
+ a+=`<g class="needle" style="--bearing:${angle}deg">${trace('M122 99H210',ice,2)+point(200,99,4,ice)}</g>`
+ a+=trace('M210 99H245V51H265M245 99V128H265',blueGrey)
+ a+=hot(0,block(263,15,217,61,'transparent')+label(270,34,'MEMORY',tone(n,0),'start')+times(16,i=>block(270+i*13,46,10,18,(i+n)%5===0?goldLight:blueGrey)))
+ a+=hot(1,block(263,74,215,60,'transparent')+label(270,90,'ARTIFACT SET',tone(n,1),'start')+times(6,i=>block(270+i*35,103,29,15,i===n?goldLight:'#36607a')))
+ return a+hot(2,label(270,149,'TIMELINE',tone(n,2),'start')+trace('M270 171H475',ice)+times(8,i=>point(275+i*27,171,i===n?6:3,n===2?goldLight:ice)))
+}
+function cloudGraph(n){
+ const nodes=[[66,99,'IDENTITY'],[187,45,'POLICY'],[192,151,'SIGN-IN'],[315,98,'RESOURCE'],[440,46,'AUDIT'],[440,150,'FINDING']]
+ const links=[[0,1],[0,2],[1,3],[2,3],[3,4],[4,5],[2,4]]
+ const paths=[[0,2,4],[4,5],[0,2],[1,6],[3,4],[1,3,4]][n]
+ let a=trace('M14 99L180 10 359 99 178 193Z M113 44L254 160M113 154L254 40','#2d526f')
+ links.forEach(([x,y],i)=>{
+ const p='M'+nodes[x].slice(0,2)+'L'+nodes[y].slice(0,2)
+ a+=paths.includes(i)?signal(p,ice,paths.indexOf(i)*100):trace(p)
+ })
+ const action=[3,2,5,4,0,1]
+ return a+nodes.map(([x,y,name],i)=>{
+ const c=tone(action[i],n)
+ const glyph=[point(0,-7,6,c)+trace('M-12 11Q0 -8 12 11',c,3),trace('M-10 -12h20V4L0 13 -10 4Z',c,2),trace('M-12 0H9M1 -8L10 0 1 8',c,2),solid(-13,12,20,9,17,n===4),times(3,k=>block(-10,-9+k*8,20-k*3,3,c)),label(0,8,'!',c,'middle',25)][i]
+ return hot(action[i],`<g transform="translate(${x} ${y})">${point(0,0,22,inkBlue,c)+glyph+block(-48,24,96,21,inkBlue)+label(0,40,name,c)}</g>`)
+ }).join('')
+}
+function analyzer(n){
+ const stages=['CORRELATE','QUERY','SEARCH','RULE','COVERAGE']
+ let a=times(4,k=>trace('M27 '+(48+k*32)+'H477','#23435a'))+times(21,i=>trace('M'+(29+i*22)+' 35v126','#183957'))
+ a+=block(212,30,77,138,'#153454',tone(n,3))+label(250,20,stages[n],goldLight)
+ for(let k=0;k<3;k++){
+ let d='M26 '+(57+k*44)
+ for(let j=0;j<18;j++){
+ let dy=(j===4+n||j===12&&k!==1)?17:(j*7+k*5)%5+1
+ d+='l3 0 2 -'+dy+' 3 '+(dy*1.6).toFixed(1)+' 2 -'+(dy*.6).toFixed(1)
+ }
+ a+=hot([2,1,0][k],block(20,36+44*k,190,42,'transparent')+trace(d,k===n?goldLight:ice,1.7))
+ a+=hot(3,block(221,44+44*k,58,25,inkBlue,blueGrey)+label(250,62+44*k,k===n%3?'MATCH':'TEST',k===n%3?goldLight:ice, 'middle',15))
+ a+=signal('M290 '+(57+k*44)+'H321L357 101H390',k===n%3?goldLight:blueGrey,70*k)
+ }
+ a+=trace('M'+(71+n*10)+' 32V166',goldLight,1.5,'class="sweep"')
+ return a+hot(4,block(387,40,94,121,'transparent')+times(16,k=>block(393+20*(k%4),61+20*Math.floor(k/4),16,16,[[0,4,5,10],[2,6,10,14],[0,1,2,3,12,13],[5,10],[3,4,6,8,9,14]][n].includes(k)?goldLight:'#305876')))+label(106,192,'TELEMETRY')+label(250,192,'FILTER')+label(431,192,['FINDINGS','RESULTS','EVENTS','MATCHES','TECHNIQUES'][n])
+}
+function circuit(n){
+ const units=[[248,99,'SOAR'],[153,40,'PYTHON'],[55,100,'API'],[445,100,'CASE'],[153,159,'MISP'],[349,159,'KPI']]
+ const traces=['M94 100H198','M55 79V40H112','M195 40H248V74','M55 122V159H112','M195 159H248V126','M298 99H404','M445 121V159H391']
+ const active=[[0,5],[1,2],[0,1,3],[5],[3,4],[5,6]][n]
+ let a=times(3,i=>trace('M20 '+(12+i*5)+'H91l18 18M406 '+(180+i*5)+'H465l18 -18','#274965'))
+ traces.forEach((p,i)=>a+=active.includes(i)?signal(p,goldLight,i*35):trace(p,blueGrey,2))
+ return a+units.map(([x,y,name],i)=>{
+ const c=tone(i,n),w=i===0?50:39
+ return hot(i,times(8,j=>block(x-30+8*j,y-25,4,50,i===n?goldLight:blueGrey))+block(x-w,y-21,2*w,42,inkBlue,c)+block(x-w+4,y-17,2*w-8,34,i===n?'#493919':'#163652')+point(x-w+9,y-12,2,c)+label(x,y+6,name,c))
+ }).join('')
+}
+function executable(n){
+ const items=['PE HEADER','.text','.rdata','.data','.rsrc']
+ const range=[[1,2],[1],[0,1,2,3,4],[3,4]][n]
+ 
+ let a=label(24,23,'IMAGE LAYOUT',steelBlue,'start')+label(477,23,['SIGNATURE','CAPABILITY','STRUCTURE','OBSERVATION'][n],goldLight,'end')
+ let x=23
+ items.forEach((t,i)=>{
+ const c=range.includes(i)?goldLight:blueGrey
+ a+=hot([2,1,0,3,2][i],block(24,37+31*i,130,26,range.includes(i)?'#4a361c':'#102c48',c)+label(35,55+31*i,t,range.includes(i)?goldLight:steelBlue,'start')+
+ trace('M155 '+(50+31*i)+'H177L'+(185+i*10)+' '+(50+31*i)+'H474',c)+
+ times(21,j=>block(199+j*13,40+31*i,9,20,(i*2+j*5)%9<4?c:'#1b384e')))
+ })
+ const pos=[279,353,205,420][n]
+ return a+block(pos,33,24,153,'#8eefff22',ice)+trace('M'+(pos-4)+' 31h32',ice,4,'class="scanCursor"')
+}
+function credentials(n){
+ const cert=n===0
+ return block(21,16,458,171,'url(#registry)','#d6e2e9')+
+ [29,470].map(x=>[25,178].map(y=>point(x,y,4,'#394b5e')+trace('M'+(x-3)+' '+y+'h6','#d5dee6')).join('')).join('')+
+ label(47,49,'AH   /   PROFESSIONAL RECORDS',inkBlue,'start',18)+label(452,49,'R-0'+(n+1),inkBlue,'end',18)+
+ trace('M46 60H453',inkBlue)+label(47,90,skills[5][5][n],inkBlue,'start',24)+
+ label(47,114,cert?'CERTIFICATION':'TRAINING',inkBlue,'start')+
+ times(22,i=>block(319+i*6,73,(i*3+n)%5+1,38,inkBlue))+
+ times(6,i=>hot(i,block(47+i*68,131,63,32,i===n?inkBlue:'#a3b5bf',inkBlue)+label(78+i*68,153,'R-0'+(i+1),i===n?goldLight:inkBlue)))
+}
+
+const renderers=[profileStack,orchestration,topology,lanes,sectors,cloudGraph,analyzer,circuit,executable,credentials]
+const instrumentShell='<div class="instrument" tabindex="-1" aria-label="Interactive instrument" role="group"><div class="scopeTitle"></div><div class="drawing"></div><div class="dial" role="group"></div><div class="caption" aria-live="polite"></div></div>'
+function drawing(id,n){
+ return `<svg aria-hidden="true" viewBox="0 0 500 204" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ ${[['nickel','#d7e7ef','#567793','#bdd6df'],['brass','#ffebaf','#bf813d','#ffdf98'],['registry','#8ea7bc','#e4eff1','#a0b5be']].map(([name,a,b,c])=>'<linearGradient id="'+name+'" x2="1" y2=".36"><stop stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')}
+ </defs>
+ <g class="geometry">${renderers[id](n)}</g></svg>`
+}
+function instrument(n){
+ const box=$('.instrument')
+ if(!box)return
+ const skill=page==='Advanced',id=skill?index+4:index
+ const entries=skill?current()[5].map((t,i)=>[t,toolViews[index][i]]):projectViews[index]
+ const [name,copy]=entries[n]
+ box.setAttribute('aria-label',instrumentNames[id]+' / '+name)
+ const canvas=box.querySelector('.drawing'),dial=box.querySelector('.dial')
+ const key=String(id)
+ if(box.dataset.id!==key){
+ box.dataset.id=key
+ box.querySelector('.scopeTitle').innerHTML='<span>'+instrumentNames[id]+'</span><span>'+(id===9?'Registry':'Illustrative')+'</span>'
+ dial.setAttribute('aria-label',instrumentNames[id]+' controls')
+ dial.innerHTML=entries.map(([t],i)=>'<button title="'+t+'" aria-label="'+t+'">'+(skill?'B0'+(i+1):t)+'</button>').join('')
+ const choose=k=>{
+ if(k<0||k>=entries.length)return
+ if(skill)inspect(k)
+ else if(inside)setStage(projectStage[index][k],false,k)
+ else{projectView=k;instrument(k);statusLine(current()[0]+' / '+entries[k][0])}
+ fit(box)
+ }
+ Array.from(dial.children).forEach((b,k)=>b.onclick=()=>choose(k))
+ dial.onkeydown=e=>{
+ if(e.key!=='['&&e.key!==']')return
+ e.preventDefault()
+ const buttons=Array.from(dial.children)
+ const next=(buttons.indexOf(e.target)+(e.key==='['?-1:1)+buttons.length)%buttons.length
+ buttons[next].click();buttons[next].focus({preventScroll:true})
+ }
+ canvas.onclick=e=>{
+ const target=e.target.closest('[data-pick]')
+ if(target)choose(Number(target.dataset.pick))
+ }
+ if((id===0||id===3)&&!reduced.matches){
+ canvas.onpointermove=e=>{
+ if(e.pointerType!=='mouse'||document.hidden||reduced.matches||innerWidth<780)return
+ const r=canvas.getBoundingClientRect()
+ canvas.style.setProperty('--yaw',((e.clientX-r.left)/r.width-.5)*11+'deg')
+ canvas.style.setProperty('--pitch',(.5-(e.clientY-r.top)/r.height)*9+'deg')
+ }
+ canvas.onpointerleave=()=>{canvas.style.removeProperty('--yaw');canvas.style.removeProperty('--pitch')}
+ }
+ }
+ Array.from(dial.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===n))
+ if(canvas.dataset.view!==String(n)){
+ canvas.dataset.view=String(n)
+ canvas.innerHTML=drawing(id,n)
+ }
+ box.querySelector('.caption').innerHTML='<b>'+name+'</b> &nbsp;'+copy
+}
+
 function inspect(n){
- all('.bank button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ instrument(n)
  $('#slotName').textContent='B0'+(n+1)+' / '+current()[5][n]
  toolIndex=n
  all('.probe').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
@@ -1148,11 +1452,11 @@ function workbench(){
  $('#correlate').onclick=()=>choose(match)
  }else if(page==='Advanced'){
  const tools=current()[5]
- host.innerHTML=`<div class="scope"><div class="line"><span class="tagline">Tool bank</span><span class="meta">${tools.length} slots</span></div>
- <div class="bank" style="--count:${tools.length}">${tools.map((t,i)=>`<button aria-label="Inspect ${t}" title="${t}">B0${i+1}</button>`).join('')}</div>
- <div id="slotName" class="tagline"></div><button class="smallkey" id="bankJump">Inspect selected tool</button></div>`
- all('.bank button').forEach((b,i)=>b.onclick=()=>{inspect(i);fit(b)})
- $('#bankJump').onclick=()=>reveal(all('.probe')[toolIndex])
+ host.innerHTML=`<div class="scope"><div class="line"><span class="tagline">Active register</span><span class="meta">${tools.length} slots</span></div>
+
+ <div id="slotName" class="tagline"></div><button class="smallkey" id="bankJump">Inspect tool</button></div>`
+
+ $('#bankJump').onclick=()=>reveal($('.instrument'))
  }else if(page==='Network'){
  const url=current()[6]
  host.innerHTML='<div class="scope"><div class="line"><b class="tagline">Route table</b><span class="example">'+profiles.filter(p=>p[6]).length+' linked</span></div><dl class="sample"><dt>Node</dt><dd>'+current()[0]+'</dd><dt>Destination</dt><dd>'+(url?new URL(url).hostname:'Unassigned')+'</dd><dt>Access</dt><dd>'+(url?'External link':'Unavailable')+'</dd></dl></div>'
@@ -1187,7 +1491,7 @@ function renderDetail(){
  const detail=$('.detail')
  let intro=value,heading=title,body=summary,extra='',before='',status=label
  if(page==='Advanced'){
- extra='<div class="probes" role="group" aria-label="Explore tools">'+tokens.map((t,k)=>'<button class="probe" data-slot="0'+(k+1)+'"><span>'+t+'</span></button>').join('')+'</div><div class="inspector" aria-live="polite"></div><details><summary>How I apply this</summary><p class="body">'+desc+'</p></details>'
+ extra=instrumentShell+'<div class="probes" role="group" aria-label="Explore tools">'+tokens.map((t,k)=>'<button class="probe" data-slot="0'+(k+1)+'"><span>'+t+'</span></button>').join('')+'</div><div class="inspector" aria-live="polite"></div><details><summary>How I apply this</summary><p class="body">'+desc+'</p></details>'
  }else if(page==='Security'){
  intro='Response phase 0'+(index+1)+' / 05'
  before='<div class="path" style="--fill:'+index*20+'%" role="group" aria-label="Investigation phases">'+steps.map((s,k)=>'<button aria-pressed="'+(index===k)+'"><b>0'+(k+1)+'</b>'+s+'</button>').join('')+'</div>'
@@ -1201,7 +1505,7 @@ function renderDetail(){
  status=summary+' / '+label
  }else if(page==='Projects'){
  intro=caseIds[index]+' / '+title;heading=label
- extra=diagram(index)+tokenList(desc)+'<button class="action" id="caseOpen">Open case study</button>'
+ projectView=0;extra=instrumentShell+tokenList(desc)+'<button class="action" id="caseOpen">Open case study</button>'
  status=label+' · '+tokens.length+' stages'
  }else{
  intro=url?'Public profile':'Not linked'
@@ -1213,7 +1517,7 @@ function renderDetail(){
  bindLink();crossLinks()
  statusLine(page+' · '+status)
  if(page==='Advanced'){
- all('.probe').forEach((b,k)=>b.onclick=()=>{inspect(k);fit($('.inspector'))})
+ all('.probe').forEach((b,k)=>b.onclick=()=>{inspect(k);fit($('.instrument'));if(b.closest('.offpage'))$('.dial').children[k].focus({preventScroll:true})})
  inspect(0)
  }
  if(page==='Boot'){
@@ -1234,7 +1538,7 @@ function renderDetail(){
  })
  }
  if(page==='Boot'&&index>0)$('#newer').onclick=()=>{select(index-1);reveal(detail)}
- if(page==='Projects')$('#caseOpen').onclick=()=>openCase()
+ if(page==='Projects'){instrument(0);$('#caseOpen').onclick=()=>openCase(projectStage[index][projectView],projectView)}
  for(const selector of ['.map button','.path button'])all(selector).forEach((b,k)=>b.onclick=()=>{
  if(k!==index){select(k);reveal(all(selector)[k])}
  })
@@ -1257,36 +1561,38 @@ function select(i,focus=false){
 function activate(i){
  if(i!==index)select(i)
  if(page==='Main')jump(...overview[i].slice(2))
- else if(page==='Projects')openCase()
+ else if(page==='Projects')openCase(projectStage[index][projectView],projectView)
  else reveal($('.detail'))
 }
-function setStage(n,focus=false){
+function setStage(n,focus=false,view){
  const parts=projects[index][5]
  stageIndex=(n+parts.length)%parts.length
  all('.stages button').forEach((b,k)=>b.setAttribute('aria-pressed',k===stageIndex))
  const [heading,copy]=parts[stageIndex]
  $('#caseBody').innerHTML='<div class="enter"><h3>'+heading+'</h3><p class="body">'+copy+'</p></div>'
  const note=caseNotes[index][stageIndex]
- $('#caseDiagram').innerHTML=diagram(index,stageIndex)+'<dl class="sample enter">'+note.map((text,i)=>i%2?'<dd>'+text+'</dd>':'<dt>'+text+'</dt>').join('')+'</dl>'
+ projectView=view??firstView[index][stageIndex]
+ instrument(projectView)
+ $('#caseDiagram').innerHTML='<dl class="sample enter">'+note.map((text,i)=>i%2?'<dd>'+text+'</dd>':'<dt>'+text+'</dt>').join('')+'</dl>'
  $('#previous').disabled=stageIndex===0
  $('#next').textContent=stageIndex===parts.length-1?(trail.at(-1)?.inside?'Prior case':'Project list'):'Next stage'
- statusLine(projects[index][0]+' · '+(stageIndex+1)+' / '+parts.length+' · '+heading)
+ statusLine(projects[index][0]+' · '+(stageIndex+1)+' / '+parts.length+' · '+projectViews[index][projectView][0])
  const control=all('.stages button')[stageIndex]
  if(focus){fit(control);control.focus({preventScroll:true})}
  else fit(document.activeElement)
 }
-function openCase(n=0){
+function openCase(n=0,view){
  inside=true;sheet=0
  const [name,,type,desc,tools,parts]=projects[index]
  screenEl.innerHTML=`<article class="case enter" tabindex="-1"><div class="line"><button class="back">${trail.at(-1)?.inside?'Prior case':'Project list'}</button><div class="crumb">Projects / ${caseIds[index]}</div></div>
- <div class="caseGrid"><div><div class="tag">${type}</div><h2>${name}</h2><p class="body">${desc}</p>${tokenList(tools)}<div id="caseDiagram"></div></div>
+ <div class="caseGrid"><div><div class="tag">${type}</div><h2>${name}</h2><p class="body">${desc}</p>${instrumentShell}${tokenList(tools)}<div id="caseDiagram"></div></div>
  <div><div class="tagline">Investigation stages</div><div class="stages">${parts.map(([h])=>'<button>'+h+'</button>').join('')}</div>
  <section id="caseBody" aria-live="polite"></section><div class="caseControl"><button class="inlineLink" id="previous">Previous</button><button class="inlineLink" id="next">Next stage</button></div>${related()}</div></div></article>`
  $('.back').onclick=back;bindLink();crossLinks()
  all('.stages button').forEach((b,k)=>b.onclick=()=>setStage(k))
  $('#previous').onclick=()=>setStage(stageIndex-1,true)
  $('#next').onclick=()=>stageIndex===parts.length-1?back():setStage(stageIndex+1,true)
- setStage(n);hints();reveal($('.case'))
+ setStage(n,false,view);hints();reveal($('.case'))
 }
 function show(name,i=0,focus=false){
  page=name;inside=false;index=i;sheet=0
@@ -1325,12 +1631,13 @@ $('#commands').onsubmit=e=>{
  trail.length=0;toggleConsole(false);show(dest,0,true)
  $('#feedback').textContent='Opened '+dest+'. Type help for commands.'
  }else{
- $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.40 / '+page:
+ $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.50 / '+page:
  (cmd==='help'?'Commands':'Unknown command. Try')+' · about / skills / security / boot / projects / network / version / help'
  input.focus()
  }
 }
 
+document.addEventListener('visibilitychange',()=>screenEl.classList.toggle('suspended',document.hidden))
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
  if(post){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish(true)}return}
