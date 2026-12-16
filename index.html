@@ -128,16 +128,96 @@ h1{font-size:clamp(2rem,9.6vw,3rem);margin:12px 0 8px}#role{margin-bottom:12px}
 #post{position:fixed}
 }
 @media(max-width:380px){.brand{font-size:.88rem}.status{letter-spacing:0}nav button{font-size:.8rem}.row{font-size:.86rem}.switch button{padding:8px}.readout{padding:10px}.rail{letter-spacing:.04em}.case .line{flex-wrap:wrap}}
+
+/* Firmware instruments */
+.sample{display:grid;grid-template-columns:auto 1fr;font-size:.87rem;margin:20px 0 0;border-top:1px solid var(--line)}
+.sample>*{margin:0;padding:9px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.sample dt{color:var(--muted);padding-left:0}
+.sample dd{color:var(--cyan);text-align:right}
+summary:focus-visible{outline:2px solid var(--amber)}
+@media(max-width:440px){.sample{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);font-size:.82rem}.case .line{padding-bottom:12px;margin-bottom:16px}}
+
+#trace{display:flex;align-items:center;gap:12px;padding:8px 2.5%;border-top:1px solid var(--line);color:#b5c8d7;background:#0a1725;font-size:.82rem}
+#trace output{flex:1;overflow-wrap:anywhere}
+#trace button,.inlineLink{color:var(--cyan);padding:6px 9px;border:1px solid #416378}
+#trace button:hover,.inlineLink:hover,.probe:hover,.stages button:hover,.path button:hover{background:#234254}
+.meter{width:43px;display:flex;gap:3px;height:14px;align-items:end}
+.meter i{background:var(--cyan);width:4px;display:block;transform-origin:bottom;animation:pulse .45s ease-out both}
+@keyframes pulse{from{transform:scaleY(.12)}65%{transform:scaleY(1.25)}}
+.row{position:relative}
+.row.sel:after{content:'';position:absolute;left:0;top:0;width:3px;background:var(--cyan);height:100%;animation:extend .23s ease-out}
+@keyframes extend{from{transform:scaleY(.05)}}
+.row.sel:before{transition:transform .23s;transform:translateX(3px)}
+.detail{min-width:0;justify-content:flex-start}
+.detail h2{font-size:clamp(1.65rem,2.65vw,2.65rem)}
+.detail .body{font-size:1rem}
+.detail:focus-visible,.case:focus-visible{outline:1px dashed var(--cyan);outline-offset:-5px}
+.jumps,.probes,.stages,.path,.caseControl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.jumps{margin-top:22px;font-size:.87rem}
+.inlineLink,.probe,.stages button,.path button{padding:9px 12px;min-height:40px;line-height:1.4}
+.probes{margin-top:20px}
+.probe,.stages button,.path button{color:#bfd3e2;border:1px solid #385871;font-size:.88rem}
+.probe[aria-pressed=true],.stages button[aria-pressed=true],.path button[aria-pressed=true]{background:#173949;border-color:var(--cyan);color:#b3f5ee}
+.inspector{border-left:2px solid var(--amber);background:#142332;margin-top:14px;padding:14px 16px}
+.inspector b{display:block;color:var(--amber);font-size:.84rem;margin-bottom:6px;letter-spacing:.04em}
+.inspector p{font:1rem/1.5 Arial,sans-serif;color:#d3dfeb}
+.path{margin:20px 0 15px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.path:before,.path:after{content:'';position:absolute;height:1px;top:18px;left:10%;background:#456279;width:80%}
+.path:after{width:var(--fill);background:var(--cyan);animation:draw .48s ease-out;transform-origin:left}
+@keyframes draw{from{transform:scaleX(0)}}
+.path button{border:0;padding:0 0 6px;text-align:center;position:relative;z-index:1;font-size:.78rem;background:none!important}
+.path button b{font-weight:400;display:block;margin:0 auto 7px;border:1px solid #526b80;background:#101e30;width:36px;line-height:34px}
+.path button[aria-pressed=true] b{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.path button:hover b{border-color:white}
+details{margin-top:18px;border-block:1px solid var(--line);padding:0 2px}
+summary{cursor:pointer;padding:12px 0;color:var(--cyan);font-size:.94rem}
+details[open] .body{padding-bottom:16px;animation:reveal .22s}
+.history .row{padding-left:23px}
+.history .row:before{border:1px solid #668598;background:var(--bg);width:8px;height:8px;opacity:1;transform:none;margin:0}
+.history .row.sel:before{background:var(--cyan);border-color:var(--cyan)}
+.history .row:after{content:'';position:absolute;left:27px;height:calc(100% - 9px);top:calc(50% + 5px);width:1px;background:#496074;z-index:1}
+.history .row:last-child:after{display:none}
+.years{display:flex;gap:5px;margin:22px 0 16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.years div{flex:1;font-size:.78rem;text-align:center;color:var(--muted)}
+.years div:before{content:'';display:block;height:12px;background:#25394e;margin-bottom:8px;animation:draw .32s ease-out backwards;animation-delay:var(--delay);transform-origin:left}
+.years .lit:before{background:var(--cyan)}
+.years .lit{color:#bef9fa}
+.stages{margin:18px 0}
+.stages button{flex:1;text-align:center}
+.case .caseGrid section{border:0;padding:0}
+.caseControl{justify-content:space-between;margin-top:18px}
+.caseControl button:disabled{opacity:.4;cursor:default}
+.diagram{margin:22px 0 18px;display:flex;align-items:stretch;gap:15px}
+.diagram span{border:1px solid #42657d;position:relative;flex:1;display:grid;place-items:center;text-align:center;background:linear-gradient(120deg,#163245,#0b1929);color:var(--cyan);padding:12px 4px;box-shadow:0 4px #09111e;font-size:.83rem;animation:reveal .3s ease-out backwards}
+.diagram span+span:before{content:'';position:absolute;right:100%;width:16px;top:50%;height:1px;background:#719eaf}
+.diagram span:nth-child(2){animation-delay:.09s}.diagram span:nth-child(3){animation-delay:.18s}
+.diagram span.now{border-color:var(--amber);color:var(--amber)}
+.map{position:relative;margin:18px 0 4px;height:174px;background:radial-gradient(#48617969 1px,transparent 1px) center/16px 16px;border-block:1px solid var(--line)}
+.map svg{position:absolute;width:100%;height:100%}
+.map path{stroke:#56718a;stroke-width:1.4;fill:none;vector-effect:non-scaling-stroke}
+.map path.live{stroke:var(--cyan);stroke-width:2;stroke-dasharray:1;animation:route .52s ease-out}
+@keyframes route{from{stroke-dashoffset:1}}
+.map button,.map b{position:absolute;transform:translate(-50%,-50%);background:#101d2e;border:1px solid #4a687c;padding:9px;color:#bfd0df;font-size:.87rem}
+.map b{left:50%;top:50%;color:var(--amber);border-color:var(--amber)}
+.map button[aria-pressed=true],.map button:hover{color:var(--cyan);border-color:var(--cyan);background:#163547}
+.layer.current .marker path{stroke-width:2.4}
+.layer:not(.current) .rotor{opacity:.72}
+#signal{position:absolute;bottom:9px;background:#081422e0;padding:3px 9px;color:#bfdce9;font-size:.78rem;letter-spacing:.035em;pointer-events:none}
+#disk{height:94%;bottom:5%}
+@media(max-width:1060px){.explorer{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}.path button{font-size:.75rem}.diagram{gap:10px}.diagram span+span:before{width:11px}.diagram span{font-size:.78rem}}
+@media(max-width:780px){.detail{scroll-margin-top:10px}.caseGrid>div+div{margin-top:20px}.path button{min-height:50px}.row,.probe,.switch button,.inlineLink,.map button,.stages button{min-height:44px}#trace{flex-wrap:wrap;padding:10px 5%;gap:8px}#trace output{min-width:70%}#trace button{min-height:40px}.map button{font-size:.8rem}.map{height:192px}.readout{padding:12px}.caseGrid .tokens{margin-top:10px}}
+@media(max-width:400px){.path button{font-size:.75rem}.map button{padding:6px;font-size:.77rem}.diagram span{font-size:.75rem;overflow-wrap:anywhere}.stages button{padding:8px 4px}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="bios">
-<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.04</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
+<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.10</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
 <nav aria-label="Portfolio sections"></nav>
 <main id="screen"></main>
-<footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
-<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.04</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
+<div id="trace"><div class="meter" aria-hidden="true"></div><output></output><button id="return" hidden></button></div><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
+<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.10</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
 </div>
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
@@ -209,6 +289,44 @@ const pages={
  Network:['Network','Professional contact, code and lab profiles.',profiles,'Public channels']
 }
 // End of editable content
+
+// Linked investigations and tool notes, in the same order as the explorer rows.
+const toolNotes=[
+ ['Collect endpoint artifacts for a targeted investigation.','Gather and process relevant Windows artifacts for triage.','Combine time-stamped events from different artifacts into a single timeline.','Compare host activity with sign-in and process records.','Use system and authentication logs to corroborate a sequence of events.'],
+ ['Review API activity associated with an AWS identity.','Use a finding as a starting point for deeper investigation.','Check the permissions associated with an observed action.','Correlate sign-ins with identity and endpoint activity.','Review changes to Azure resources and their initiating identities.','Compare events across cloud environments using identity and time.'],
+ ['Correlate related signals and tune noisy alerts.','Explore patterns across Microsoft Defender events.','Search and aggregate related events in Splunk.','Describe a detection in a portable rule format.','Map observed behaviors to techniques and identify gaps in coverage.'],
+ ['Coordinate enrichment, collection and case preparation.','Automate repetitive analysis and normalize results.','Exchange structured information between security platforms.','Keep evidence and handoffs together in the incident record.','Add threat intelligence context to observed indicators.','Summarize response trends and service levels for leadership.'],
+ ['Classify samples using patterns in their contents.','Identify capabilities suggested by a program’s code.','Review a Windows executable’s structure for investigative context.','Compare observed behavior with the evidence on the affected host.'],
+ ['Splunk Core Certified Power User and SOAR developer training.','Security Operations and Chronicle SOAR developer training.','Foundation Level Threat Intelligence Analyst training.','AWS Academy Cloud Foundations.','System Administration II (RH134).']
+]
+const steps=['Scope','Collect','Align','Hunt','Report']
+const review=[
+ ['Scope record','Which users, assets and time range are supported by more than one source?'],
+ ['Evidence inventory','Which items are original records, and which are working copies?'],
+ ['Event timeline','Where do host and cloud timestamps agree? Which intervals remain unexplained?'],
+ ['Coverage review','Do the same behaviors appear elsewhere after containment?'],
+ ['Incident brief','Which findings are confirmed, what remains uncertain and who owns each follow-up?']
+]
+const years=[[2026,2026],[2025,2026],[2025,2025],[2024,2025],[2023,2023],[2021,2027]]
+const previews=[
+ ['Profile copy','Redaction','KQL review'],
+ ['Alert','Enrichment','Case record'],
+ ['Network data','Parallel tasks','Model study'],
+ ['Transactions','Processing','Throughput']
+]
+const routes={
+ Advanced:[['Security',1],['Security',2],['Security',3],['Projects',1],['Security',3],['Boot',5]],
+ Security:[['Advanced',1],['Projects',0],['Advanced',0],['Advanced',2],['Network',0]],
+ Boot:[['Security',0],['Projects',1],['Advanced',3],['Projects',2],['Advanced',3],['Projects',3]],
+ Projects:[['Security',1],['Advanced',3],['Boot',3],['Boot',5]],
+ Network:[['Boot',0],['Projects',0],['Advanced',0],['Security',0]]
+}
+const caseNotes=[
+ [['Source','Chromium User Data copy','Access','Read only'],['Sensitive fields','Cookies, tokens, local paths','Handling','Redact or hash'],['Output','KQL query text','Execution','Manual analyst review']],
+ [['Input','Security alert','Review','Identify missing context'],['Sources','SIEM, EDR, threat intelligence','Processing','Normalize and correlate'],['Triage effort','About 75% lower','Response SLA','About 30% lower']],
+ [['Input','Cybersecurity datasets','Focus','Network anomalies'],['Framework','Intel oneAPI','Hardware studied','CPU, GPU, FPGA'],['Model family','Neural networks','Task','Intrusion detection']],
+ [['Workload','Transactions and blocks','Constraint','Processing volume'],['Implementation','DPC++','Approach','Parallel execution'],['Timing','Latency','Capacity','Throughput and scalability']]
+]
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
@@ -251,7 +369,7 @@ function assembly(){
  <path d="M55 112V341M465 112V341M260 12V425M91 126V322M429 126V322"/></g>
  <g class="stack">${disk}</g>
  <g stroke="#85b4ca" fill="none"><path d="M32 114V327m-5-213h10m-10 213h10"/>${times(22,i=>'<path d="M32 '+(116+i*10)+'h'+(i%5?4:9)+'"/>')}</g>
- </svg></div>
+ </svg><span id="signal"></span></div>
  <div class="readout"><button id="layerName" title="Explore this capability in Security" aria-live="polite"></button><div class="switch" aria-label="Evidence layers">${layers.map((n,i)=>'<button aria-label="Show '+n+'" title="'+n+'">0'+(i+1)+'</button>').join('')}</div></div></div>`
 }
 function setLayer(i){
@@ -260,13 +378,16 @@ function setLayer(i){
  all('.rotor').forEach((el,k)=>el.style.transform='rotate('+(angle+k*105)+'deg)')
  all('.switch button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
  $('#layerName').textContent=layers[i]
+ const caption=['Working copies / artifact inventory','Host events / time correlation','Residual activity / coverage review'][i]
+ $('#signal').textContent=caption
+ statusLine('Layer 0'+(i+1)+' · '+layers[i])
 }
 function setupArt(){
  const stage=$('.stage'),stack=$('.stack')
  let frame=0
  for(const g of all('.layer'))g.onclick=()=>setLayer(+g.dataset.layer)
  all('.switch button').forEach((b,i)=>b.onclick=()=>setLayer(i))
- $('#layerName').onclick=()=>{origin={i:index};show('Security',layer+1);reveal($('.detail'))}
+ $('#layerName').onclick=()=>jump('Security',layer+1,true)
  setLayer(layer)
  stage.onpointermove=e=>{
  if(frame||reduced.matches||e.pointerType!=='mouse'||innerWidth<781)return
@@ -287,23 +408,156 @@ const icons=[
  'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4'
 ]
 const names=Object.keys(pages),screenEl=$('main')
-let page='Main',index=0,inside=false,post=true,timer,origin=null
+let page='Main',index=0,inside=false,post=true,timer
 $('nav').innerHTML=names.map((name,i)=>`<button><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${name}</button>`).join('')
 const tabs=all('nav button')
-tabs.forEach((b,i)=>b.onclick=()=>{origin=null;show(names[i])})
+tabs.forEach((b,i)=>b.onclick=()=>{trail.length=0;show(names[i])})
 const tokenList=arr=>'<div class="tokens">'+arr.map(s=>'<span>'+s+'</span>').join('')+'</div>'
 const rows=items=>items.map(([label,value],i)=>`<button class="row" data-row="${i}"><span>${label}</span><span class="value">[${page==='Network'&&!items[i][6]?'Not linked':value}]</span></button>`).join('')
+const trail=[]
+let stageIndex=0,toolIndex=0
+const current=()=>pages[page][2][index]
+function statusLine(message){
+ $('#trace output').textContent=message
+ $('.meter').innerHTML=times(7,i=>'<i style="height:'+(22+(message.charCodeAt(i%message.length)*7)%78)+'%;animation-delay:'+i*30+'ms"></i>')
+}
 function hints(){
- const values=inside?['← →|Section','Esc|Project list']:['← →|Section','↑ ↓|Select', 'Enter|'+(page==='Projects'?'Open case':page==='Main'?'Explore':'Details')]
- if(!inside&&page!=='Main')values.push('Esc|'+(origin?'Overview':'Main'))
+ const prev=trail.at(-1)
+ const label=inside?'Project list':prev?prev.page==='Projects'&&prev.inside?'Case study':prev.page:'Main'
+ const values=['← →|Section',inside?'↑ ↓|Stage':'↑ ↓|Select']
+ if(!inside)values.push('Enter|'+(page==='Projects'?'Open case':page==='Main'?'Explore':'Details'))
+ const canBack=inside||prev||page!=='Main'
+ if(canBack)values.push('Esc|'+label)
+ $('#return').hidden=!canBack
+ $('#return').textContent='Back to '+label
  $('.hints').innerHTML=values.map(v=>{const [k,s]=v.split('|');return '<span><kbd>'+k+'</kbd> '+s+'</span>'}).join('')
+}
+$('#return').onclick=back
+function jump(name,i,viewer=false){
+ trail.push({page,index,inside,stageIndex,toolIndex,layer,viewer})
+ show(name,i)
+ if(name==='Projects')openCase()
+ else reveal($('.detail'))
+}
+function related(){
+ const [name,i]=routes[page][index]
+ const label=pages[name][2][i][0]
+ return '<div class="jumps"><button class="inlineLink" id="linked">'+name+' / '+label+'</button></div>'
+}
+function bindLink(){
+ $('#linked').onclick=()=>jump(...routes[page][index])
+}
+function back(){
+ if(inside){show('Projects',index);select(index,true);return}
+ const prior=trail.pop()
+ if(!prior){show('Main',0,true);return}
+ layer=prior.layer
+ show(prior.page,prior.index)
+ if(prior.inside){openCase(prior.stageIndex);return}
+ if(page==='Main'){(prior.viewer?$('#layerName'):all('.row')[index]).focus();return}
+ if(page==='Advanced')inspect(prior.toolIndex)
+ reveal($('.detail'))
+}
+function diagram(i,active=-1){
+ return '<div class="diagram" aria-label="Project workflow">'+previews[i].map((s,k)=>'<span class="'+(k===active?'now':'')+'">'+s+'</span>').join('')+'</div>'
+}
+function inspect(n){
+ toolIndex=n
+ all('.probe').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ $('.inspector').innerHTML='<div class="enter"><b>'+current()[5][n]+'</b><p>'+toolNotes[index][n]+'</p></div>'
+ statusLine('Advanced · '+current()[0]+' / '+current()[5][n])
+}
+function networkMap(){
+ return '<div class="map" role="group" aria-label="Profile connections"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">'+profiles.map((p,i)=>'<path pathLength="1" class="'+(index===i?'live':'')+'" d="M200 90H'+(i%2?255:145)+'L'+(i%2?305:95)+' '+(i<2?40:140)+'H'+(i%2?320:80)+'" '+(!p[6]?'stroke-dasharray=".04 .03"':'')+'/>').join('')+'</svg><b>AH</b>'+profiles.map(([n],i)=>'<button style="left:'+(i%2?79:21)+'%;top:'+(i<2?22:78)+'%" aria-pressed="'+(index===i)+'">'+n+'</button>').join('')+'</div>'
+}
+function renderDetail(){
+ const [label,value,title,summary,desc,tokens,url]=current()
+ const detail=$('.detail')
+ let intro=value,heading=title,body=summary,extra='',before='',status=label
+ if(page==='Advanced'){
+ extra='<div class="probes" role="group" aria-label="Explore tools">'+tokens.map(t=>'<button class="probe">'+t+'</button>').join('')+'</div><div class="inspector" aria-live="polite"></div><details><summary>How I apply this</summary><p class="body">'+desc+'</p></details>'
+ }else if(page==='Security'){
+ intro='Response phase 0'+(index+1)+' / 05'
+ before='<div class="path" style="--fill:'+index*20+'%" role="group" aria-label="Investigation phases">'+steps.map((s,k)=>'<button aria-pressed="'+(index===k)+'"><b>0'+(k+1)+'</b>'+s+'</button>').join('')+'</div>'
+ extra='<p class="body">'+desc+'</p><div class="inspector"><b>'+review[index][0]+'</b><p>'+review[index][1]+'</p></div>'+tokenList(tokens)
+ status=steps.slice(0,index+1).join(' / ')
+ }else if(page==='Boot'){
+ intro=summary;heading=label;body=title
+ const [start,end]=years[index]
+ extra='<div class="years" aria-label="Timeline by year">'+times(7,i=>'<div class="'+(2021+i>=start&&2021+i<=end?'lit':'')+'" style="--delay:'+i*55+'ms">'+(2021+i)+'</div>')+'</div><p class="body">'+desc+'</p>'
+ if(index>0)extra+='<button class="action" id="newer">Next milestone</button>'
+ status=summary+' / '+label
+ }else if(page==='Projects'){
+ intro=title;heading=label
+ extra=diagram(index)+tokenList(desc)+'<button class="action" id="caseOpen">Open case study</button>'
+ status=label+' · '+tokens.length+' stages'
+ }else{
+ intro=url?'Public profile':'Not linked'
+ before=networkMap()
+ extra=(desc?'<p class="body">'+desc+'</p>':'')+(url?'<a href="'+url+'" rel="noopener noreferrer" target="_blank">Visit '+label+' (new tab)</a>':'<p class="body">This profile is not linked yet.</p>')
+ status=label+' / '+(url?new URL(url).hostname:'No public URL')
+ }
+ detail.innerHTML='<div class="tagline" aria-live="polite">'+intro+'</div>'+before+'<div class="enter"><h2>'+heading+'</h2><p class="body">'+body+'</p>'+extra+'</div>'+related()
+ bindLink()
+ statusLine(page+' · '+status)
+ if(page==='Advanced'){
+ all('.probe').forEach((b,k)=>b.onclick=()=>inspect(k))
+ inspect(0)
+ }
+ if(page==='Boot'&&index>0)$('#newer').onclick=()=>{select(index-1);reveal(detail)}
+ if(page==='Projects')$('#caseOpen').onclick=()=>openCase()
+ for(const selector of ['.map button','.path button'])all(selector).forEach((b,k)=>b.onclick=()=>{
+ if(k!==index){select(k);all(selector)[k].focus({preventScroll:true})}
+ })
+}
+function select(i,focus=false){
+ const list=all('.row')
+ index=(i+list.length)%list.length
+ list.forEach((b,n)=>{b.classList.toggle('sel',n===index);b.tabIndex=n===index?0:-1;b.setAttribute('aria-current',n===index?'true':'false')})
+ if(focus)list[index].focus()
+ if(page==='Main'){
+ const [label,,dest]=overview[index]
+ statusLine('Overview · '+label+' / '+dest)
+ }else renderDetail()
+}
+function activate(i){
+ if(i!==index)select(i)
+ if(page==='Main')jump(...overview[i].slice(2))
+ else if(page==='Projects')openCase()
+ else reveal($('.detail'))
+}
+function setStage(n,focus=false){
+ const parts=projects[index][5]
+ stageIndex=(n+parts.length)%parts.length
+ all('.stages button').forEach((b,k)=>b.setAttribute('aria-pressed',k===stageIndex))
+ const [heading,copy]=parts[stageIndex]
+ $('#caseBody').innerHTML='<div class="enter"><h3>'+heading+'</h3><p class="body">'+copy+'</p></div>'
+ const note=caseNotes[index][stageIndex]
+ $('#caseDiagram').innerHTML=diagram(index,stageIndex)+'<dl class="sample enter">'+note.map((text,i)=>i%2?'<dd>'+text+'</dd>':'<dt>'+text+'</dt>').join('')+'</dl>'
+ $('#previous').disabled=stageIndex===0
+ $('#next').textContent=stageIndex===parts.length-1?'Project list':'Next stage'
+ statusLine(projects[index][0]+' · '+(stageIndex+1)+' / '+parts.length+' · '+heading)
+ if(focus)all('.stages button')[stageIndex].focus()
+}
+function openCase(n=0){
+ inside=true
+ const [name,,type,desc,tools,parts]=projects[index]
+ screenEl.innerHTML=`<article class="case enter" tabindex="-1"><div class="line"><button class="back">Project list <kbd>Esc</kbd></button><div class="crumb">Projects / Case study</div></div>
+ <div class="caseGrid"><div><div class="tag">${type}</div><h2>${name}</h2><p class="body">${desc}</p>${tokenList(tools)}<div id="caseDiagram"></div></div>
+ <div><div class="tagline">Investigation stages</div><div class="stages">${parts.map(([h])=>'<button>'+h+'</button>').join('')}</div>
+ <section id="caseBody" aria-live="polite"></section><div class="caseControl"><button class="inlineLink" id="previous">Previous</button><button class="inlineLink" id="next">Next stage</button></div>${related()}</div></div></article>`
+ $('.back').onclick=back;bindLink()
+ all('.stages button').forEach((b,k)=>b.onclick=()=>setStage(k))
+ $('#previous').onclick=()=>setStage(stageIndex-1,true)
+ $('#next').onclick=()=>stageIndex===parts.length-1?back():setStage(stageIndex+1,true)
+ setStage(n);hints();reveal($('.case'))
 }
 function show(name,i=0,focus=false){
  page=name;inside=false;index=i
  tabs.forEach((b,k)=>{const active=names[k]===name;b.setAttribute('aria-pressed',active);b.tabIndex=active?0:-1})
  const [title,intro,items,caption]=pages[name]
  screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator profile</div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
- `<div class="split explorer enter"><section class="pane"><div class="tag">${name} / ${caption}</div><h2>${title}</h2><p class="body">${intro}</p><div class="sectionLabel meta">${caption}</div>${rows(items)}</section><section class="detail" tabindex="-1" aria-live="polite" aria-label="Selected item"></section></div>`
+ `<div class="split explorer enter"><section class="pane ${name==='Boot'?'history':''}"><div class="tag">${name} / ${caption}</div><h2>${title}</h2><p class="body">${intro}</p><div class="sectionLabel meta">${caption}</div>${rows(items)}</section><section class="detail" tabindex="-1" aria-label="Selected item"></section></div>`
  if(name==='Main')setupArt()
  all('.row').forEach((b,n)=>{
  b.onclick=()=>activate(n)
@@ -313,64 +567,22 @@ function show(name,i=0,focus=false){
  select(i);hints()
  if(focus)tabs[names.indexOf(page)].focus()
 }
-function select(i,focus=false){
- const list=all('.row')
- index=(i+list.length)%list.length
- list.forEach((b,n)=>{b.classList.toggle('sel',n===index);b.tabIndex=n===index?0:-1;b.setAttribute('aria-current',n===index?'true':'false')})
- if(focus)list[index].focus()
- if(page==='Main')return
- const [label,value,title,summary,desc,tokens,url]=pages[page][2][index]
- const isProject=page==='Projects',network=page==='Network',boot=page==='Boot'
- const heading=boot?label:title,tag=isProject?title:boot?summary:value
- $('.detail').innerHTML=`<div class="enter"><div class="tagline">${network&&!url?'Not linked':tag}</div><h2>${heading}</h2>
- <p class="body">${boot?title:summary}</p>${!isProject&&desc?'<p class="body">'+desc+'</p>':''}
- ${!boot?tokenList(isProject?desc:tokens):''}</div>`
- if(isProject){
- const b=document.createElement('button');b.className='action';b.textContent='Open case study';b.onclick=openCase;$('.detail').append(b)
- }
- if(network){
- const el=document.createElement(url?'a':'p')
- if(url){el.href=url;el.textContent='Visit '+label;el.target='_blank';el.rel='noopener noreferrer'}
- else {el.textContent='This profile is not linked yet.';el.className='body'}
- $('.detail').append(el)
- }
-}
 function reveal(el){
  el.focus({preventScroll:true})
  if(innerWidth<=780||el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
-}
-function activate(i){
- select(i)
- if(page==='Main'){
- const [,,name,target]=overview[i]
- origin={i};show(name,target)
- if(name==='Projects')openCase()
- else reveal($('.detail'))
- }else if(page==='Projects')openCase()
- else reveal($('.detail'))
-}
-function openCase(){
- inside=true
- const [name,,type,desc,tools,parts]=projects[index]
- screenEl.innerHTML=`<article class="case enter" tabindex="-1"><div class="line"><button class="back">Project list <kbd>Esc</kbd></button><div class="crumb">Projects / Case study</div></div>
- <div class="caseGrid"><div><div class="tag">${type}</div><h2>${name}</h2><p class="body">${desc}</p>${tokenList(tools)}</div>
- <div>${parts.map(([h,p])=>'<section><h3>'+h+'</h3><p class="body">'+p+'</p></section>').join('')}</div></div></article>`
- $('.back').onclick=back;hints();reveal($('.case'))
-}
-function back(){
- if(inside){show('Projects',index);select(index,true);all('.row')[index].scrollIntoView({block:'nearest'})}
- else if(page!=='Main'){const n=origin?.i||0;origin=null;show('Main',n);select(n,true)}
 }
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
  if(post){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish(true)}return}
  const target=e.target
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
- origin=null;show(names[(names.indexOf(page)+(e.key==='ArrowRight'?1:-1)+names.length)%names.length],0,true)
- }else if(e.key==='Escape')back()
- else if(!inside&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
+ trail.length=0;show(names[(names.indexOf(page)+(e.key==='ArrowRight'?1:-1)+names.length)%names.length],0,true)
+ }else if(e.key==='Escape'&&page!=='Main')back()
+ else if(inside&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+ setStage(e.key==='Home'?0:e.key==='End'?-1:stageIndex+(e.key==='ArrowDown'?1:-1),true)
+ }else if(!inside&&['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
  select(e.key==='Home'?0:e.key==='End'?-1:index+(e.key==='ArrowDown'?1:-1),true)
- }else if(!inside&&e.key==='Enter'&&(!target.closest('button,a')||tabs.includes(target))&&!e.repeat)activate(index)
+ }else if(!inside&&e.key==='Enter'&&(!target.closest('button,a,summary')||tabs.includes(target))&&!e.repeat)activate(index)
  else return
  e.preventDefault()
 })
@@ -380,7 +592,7 @@ tick();setInterval(tick,1000)
 function finish(focus=false){
  clearInterval(timer);post=false
  $('#post').hidden=true
- for(const el of all('header,nav,main,footer'))el.inert=false
+ for(const el of all('header,nav,main,footer,#trace'))el.inert=false
  try{localStorage.setItem('ah-boot-v2','1')}catch{}
  if(focus)tabs[0].focus()
 }
@@ -389,7 +601,7 @@ let visited=false
 try{visited=!!localStorage.getItem('ah-boot-v2')}catch{}
 if(visited||reduced.matches)finish()
 else{
- for(const el of all('header,nav,main,footer'))el.inert=true
+ for(const el of all('header,nav,main,footer,#trace'))el.inert=true
  $('#post').hidden=false
  $('#post button').onclick=()=>finish(true)
  const logs=['[ OK ]  Operator profile loaded','[ RO ]  Evidence viewer mounted','[ OK ]  Case index ready','[ OK ]  Keyboard controls online']
