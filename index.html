@@ -178,8 +178,8 @@ details[open] .body{padding-bottom:16px;animation:reveal .22s}
 .history .row:after{content:'';position:absolute;left:27px;height:calc(100% - 9px);top:calc(50% + 5px);width:1px;background:#496074;z-index:1}
 .history .row:last-child:after{display:none}
 .years{display:flex;gap:5px;margin:22px 0 16px;border-bottom:1px solid var(--line);padding-bottom:12px}
-.years div{flex:1;font-size:.78rem;text-align:center;color:var(--muted)}
-.years div:before{content:'';display:block;height:12px;background:#25394e;margin-bottom:8px;animation:draw .32s ease-out backwards;animation-delay:var(--delay);transform-origin:left}
+.years button{flex:1;font-size:.78rem;text-align:center;color:var(--muted)}
+.years button:before{content:'';display:block;height:12px;background:#25394e;margin-bottom:8px;animation:draw .32s ease-out backwards;animation-delay:var(--delay);transform-origin:left}
 .years .lit:before{background:var(--cyan)}
 .years .lit{color:#bef9fa}
 .stages{margin:18px 0}
@@ -208,22 +208,350 @@ details[open] .body{padding-bottom:16px;animation:reveal .22s}
 @media(max-width:780px){.detail{scroll-margin-top:10px}.caseGrid>div+div{margin-top:20px}.path button{min-height:50px}.row,.probe,.switch button,.inlineLink,.map button,.stages button{min-height:44px}#trace{flex-wrap:wrap;padding:10px 5%;gap:8px}#trace output{min-width:70%}#trace button{min-height:40px}.map button{font-size:.8rem}.map{height:192px}.readout{padding:12px}.caseGrid .tokens{margin-top:10px}}
 @media(max-width:400px){.path button{font-size:.75rem}.map button{padding:6px;font-size:.77rem}.diagram span{font-size:.75rem;overflow-wrap:anywhere}.stages button{padding:8px 4px}}
 
+
+/* Inspection controls */
+.rail{flex-wrap:wrap;padding:12px 5%}
+#xray,#consoleKey,.smallkey{border:1px solid #49657e;padding:7px 11px;color:var(--cyan);min-height:38px;font:inherit}
+#xray[aria-pressed=true],#consoleKey[aria-expanded=true],.smallkey:hover,#xray:hover,#consoleKey:hover{background:var(--cyan);color:#071726}
+.rail .meta{font-size:.75rem}
+#disk{height:91%;bottom:6%}
+.layer .shellMetal,.layer .coreMesh,.layer .marker,.layer .rotor,.layer .reflection{transition:opacity .4s ease}
+.coreMesh{opacity:.08;pointer-events:none}
+.layer.current .reflection{opacity:.54}
+.layer.current .coreMesh{opacity:.28}
+.wire .layer .coreMesh{opacity:.92}
+.wire .layer .shellMetal,.wire .layer .rotor,.wire .layer .reflection{opacity:.13}
+.wire .layer:not(.current){opacity:.52}
+.wire .layer[data-layer="0"]{transform:translateY(-29px)}
+.wire .layer[data-layer="2"]{transform:translateY(23px)}
+.wire .layer.current .coreMesh{stroke:#ffe6ac}
+.layer:hover .coreMesh{opacity:.8}
+#signal{max-width:94%;text-align:center;line-height:1.3}
+#readoutID{font-size:.76rem;letter-spacing:.07em;color:var(--amber);white-space:nowrap}
+#consolePane{border-top:1px solid var(--line);padding:14px 2.5%;background:#07101a}
+#consolePane form{display:flex;align-items:center;gap:12px;color:var(--cyan)}
+#cmd{background:transparent;border:0;border-bottom:1px solid #49657e;color:white;min-width:0;flex:1;font:inherit;padding:7px 4px}
+#feedback{color:var(--muted);font-size:.9rem;display:block;margin-top:8px}
+#consolePane button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber)}
+#workbench{margin-top:22px}
+.scope{background:linear-gradient(120deg,#10263b,#0a1726);border:1px solid #405d75;box-shadow:inset 0 0 0 3px #0b1725;padding:16px;position:relative;min-width:0}
+.scope:before,.scope:after{content:"";width:11px;height:11px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);position:absolute;top:-1px;left:-1px}
+.scope:after{transform:rotate(180deg);inset:auto -1px -1px auto}
+.scope .line{gap:8px;flex-wrap:wrap}
+.scope .meta,.scope .tagline{font-size:.77rem}
+.example{color:var(--amber);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+.events{position:relative;margin:15px 0 12px;background:repeating-linear-gradient(90deg,#577f9a30 0 1px,transparent 1px 10%);border-block:1px solid #354f69}
+.event{display:grid;grid-template-columns:minmax(85px,1fr) 1.3fr auto;position:relative;align-items:center;width:100%;gap:8px;padding:9px 6px;font-size:.83rem;color:#b2c7dc;min-height:41px}
+.event:hover,.event[aria-pressed=true]{background:#254458;color:white}
+.event[aria-pressed=true]{box-shadow:inset 2px 0 var(--cyan)}
+.event time{color:var(--cyan);font-size:.8rem}
+.event i{position:relative;height:1px;background:#54728c}
+.event i:after{content:"";width:8px;height:8px;border:1px solid var(--cyan);background:#15293d;transform:rotate(45deg);position:absolute;left:var(--pos);top:-5px}
+.event[aria-pressed=true] i:after{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px #ffbf6d66}
+.event.match i:after{background:var(--cyan)}
+.event[aria-pressed=true] i{background:var(--amber);animation:draw .4s ease-out;transform-origin:left}
+.scope .body{font-size:.97rem}
+.scope .smallkey{font-size:.84rem;margin-top:12px;min-height:42px}
+.scope .body+.body{margin-top:8px}
+.bank{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px;padding:12px 10px 16px;background:linear-gradient(155deg,#234346,#152a35);border:1px solid #47717b;position:relative;margin:18px 0}
+.bank:after{content:"";background:repeating-linear-gradient(90deg,#b08e56 0 3px,transparent 3px 5px);height:7px;position:absolute;inset:auto 8px 0}
+.bank button{position:relative;text-align:center;background:linear-gradient(160deg,#344758,#0e1b29 65%);box-shadow:inset 0 1px #57687c,0 3px #071019;font-size:.8rem;color:var(--muted);min-height:50px;border:1px solid #08121b}
+.bank button:before{content:"";display:block;margin:0 auto 5px;width:60%;height:4px;background:repeating-linear-gradient(90deg,#708395 0 2px,transparent 2px 4px)}
+.bank button[aria-pressed=true],.bank button:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.bank button[aria-pressed=true]:before{background:var(--amber);animation:draw .25s ease-out}
+.probes .probe{overflow-wrap:anywhere}
+.archiveMark{color:var(--amber);font-size:.82em;white-space:nowrap}
+.case .jumps{gap:10px}
+.caseGrid>div,.pane,.row span,.detail>div,.inlineLink{min-width:0;overflow-wrap:anywhere}
+.map{height:230px;background:radial-gradient(ellipse at center,#23415988,transparent 68%),radial-gradient(#48617969 1px,transparent 1px) center/16px 16px}
+.map button{line-height:1.3;min-width:30%;max-width:41%;text-align:center}
+.map button small{display:block;margin-top:5px;font-size:.75rem;color:var(--cyan)}
+.map button.off small{color:var(--amber)}
+.map b{border-radius:50%;padding:10px 13px;box-shadow:0 0 0 6px #102135,0 0 0 7px #446785}
+.map path.off{stroke-dasharray:.045 .04}
+.map path.off.live{stroke:var(--amber);animation:none}
+.map path.live:not(.off){filter:drop-shadow(0 0 3px #85dddc55)}
+.scope .years{margin:12px 0}
+.scope .years button{min-width:0}
+@media(min-width:781px){.pane{align-self:stretch}.explorer:has(.events) .detail{justify-content:center}#workbench:empty{margin:0}}
+@media(max-width:1020px){#trace{flex-wrap:wrap}#trace output{min-width:42%}.scope{padding:13px}.event{font-size:.8rem;gap:5px}.rail{padding:10px 14px}}
+@media(max-width:780px){#trace output{min-width:calc(100% - 150px)}#trace button,#xray,.event{min-height:44px}#workbench:empty{margin:0}.scope .smallkey{width:100%}.rail .meta{letter-spacing:.03em}.bank{gap:4px}.bank button{font-size:.75rem}.map button{font-size:.82rem}#consolePane form{gap:7px}.case .line{flex-wrap:wrap}}
+@media(max-width:420px){.meter{display:none}#consolePane form label{font-size:.82rem}.scope{padding:12px 10px}.rail .meta{display:none}#consolePane form button{padding:7px}.case .crumb{font-size:.72rem}.event{grid-template-columns:84px 1fr auto}.years button{font-size:.72rem}.map button{padding:7px 4px}.path{grid-template-columns:repeat(5,minmax(0,1fr))}.path button{font-size:.72rem}.bank{padding-inline:6px}.bank button{font-size:.73rem}}
+
+.years button{padding:7px 0;min-height:44px;min-width:0}
+.years button:hover,.years button[aria-pressed=true]{color:var(--amber);background:#20324a}
+.years button[aria-pressed=true]:before{background:var(--amber)}
+#overlap{color:var(--muted);font-size:.86rem}
+#overlap button{display:block;width:100%;padding:9px 0;color:var(--cyan);border-bottom:1px solid var(--line)}
+#overlap button:disabled{color:var(--ink);cursor:default}
+#overlap button:hover:not(:disabled){background:#213e52}
+#signal{pointer-events:none}#layerName{min-width:0;overflow-wrap:anywhere}
+#trace output{min-width:0;overflow-wrap:anywhere}
+.map button{overflow-wrap:anywhere}
+@media(max-width:780px){#trace output{flex-basis:58%}.years button{font-size:clamp(.69rem,3.1vw,.84rem)}.archiveMark{display:block}.scope .line{line-height:1.5}.caseGrid,.detail,.pane{min-width:0}.stage{min-height:clamp(300px,89vw,430px)}}
+@media(max-width:380px){.brand{font-size:.79rem}.status{font-size:.7rem}#cmd{width:0}#readoutID{font-size:.69rem}.row{grid-template-columns:10px 1fr auto}.row .value{max-width:14ch;overflow-wrap:anywhere}.case .line .back{font-size:.88rem}.rail{padding:9px}.rail b{font-size:.75rem}}
+
+/* Single-screen chassis. Only the content decks change pages. */
+html,body{height:100%;width:100%;overflow:clip}
+body{display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);height:100vh;height:100dvh;min-height:0;padding:clamp(0px,1.65vmin,22px);align-items:stretch}
+#bios{display:grid;width:min(100%,1640px);height:100%;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;margin:auto}
+header{padding:clamp(8px,1.6dvh,20px) 2.3%}
+nav button{padding:clamp(9px,1.58dvh,19px) 0}
+main,#consolePane{grid-area:3/1;min-height:0;min-width:0}
+main,.split,.caseGrid{height:100%;display:grid;grid-template-rows:minmax(0,1fr);min-width:0;min-height:0}
+main{grid-template-columns:minmax(0,1fr);--gap:clamp(7px,1.45dvh,18px);--pad:clamp(15px,3vmin,42px)}
+main .split{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+main .explorer{grid-template-columns:minmax(0,.94fr) minmax(0,1.12fr)}
+#trace{grid-area:4/1;display:flex;gap:12px;flex-wrap:nowrap;padding:6px 2%;min-height:44px}
+#trace output{flex:1;font-size:.81rem;overflow-wrap:anywhere}
+#trace button,#pager button{font-size:.83rem;padding:6px 10px;min-height:34px}
+#pager{display:flex;align-items:center;gap:8px;flex:none;font-size:.84rem;color:var(--amber);white-space:nowrap}
+#pager button{border:1px solid #446176;color:var(--cyan)}
+#pager button:disabled{opacity:.42;cursor:default}
+#pager button:hover:not(:disabled){background:#24415a}
+footer{grid-area:5/1;flex-wrap:nowrap;padding:clamp(6px,1.25dvh,15px) 2%}
+#consolePane{align-content:center;padding:3%;min-height:0}
+#feedback{overflow-wrap:anywhere}
+main :is(.intro,.pane,.detail,.caseGrid>div){display:flex;flex-direction:column;justify-content:safe center;align-items:stretch;min-height:0;min-width:0;padding:var(--pad);gap:var(--gap);margin:0}
+main .case{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;padding:0}
+main .case>.line{margin:0;padding:7px 2%;flex-wrap:nowrap}
+main .caseGrid{gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+main .caseGrid>div+div{margin:0;border-left:1px solid var(--line)}
+main .caseGrid section{padding:0}
+main .figure{min-height:0}
+main .stage{min-height:0;flex:1}
+main #disk{max-height:none}
+main .figure :is(.rail,.readout){padding:10px 5%}
+main .figure #signal{bottom:3px;font-size:.78rem}
+main h1{font-size:clamp(2rem,min(4vw,7dvh),4.35rem);margin:0}
+main h2,main .detail h2{font-size:clamp(1.36rem,min(2.5vw,4.3dvh),2.65rem);margin:0;line-height:1.1}
+main .body,main .detail .body,main .case .body{font:clamp(1rem,1.03vw,1.14rem)/1.4 Arial,sans-serif}
+main #role{margin:0;font-size:clamp(1rem,1.35vw,1.28rem)}
+main .row{min-height:clamp(38px,5.4dvh,60px);font-size:clamp(.9rem,1.12vw,1.12rem);padding-block:7px}
+main .row+.row{margin-top:calc(-1 * var(--gap))}
+main :is(.intro,.pane,.detail,.caseGrid>div)>*,main .spread>*{flex-shrink:0;max-width:100%}
+main :is(.tag,.sectionLabel,.tagline,.action,.path,.inspector,.tokens,.diagram,.jumps,.sample,.map,.stages,.caseControl,.probes,.years,#workbench,details,#caseDiagram,.detail a){margin:0}
+main .action,main .detail a{align-self:flex-start}
+main .scope{padding:12px 15px}
+main .sample{margin-top:6px}
+main .sample>*{padding-block:6px}
+main .scope .body,main .inspector p{font: .96rem/1.35 Arial,sans-serif}
+main .scope .body{margin-top:5px}
+main .scope .events,main .bank{margin:9px 0}
+main .scope .event{min-height:36px;padding:6px}
+main .scope .smallkey{margin-top:9px}
+main .inspector{padding:10px 14px}
+main .map{height:clamp(166px,27dvh,325px)}
+main .diagram span{padding:10px 5px}
+main :is(.probe,.inlineLink,.stages button,.action,.detail a){min-height:37px;font-size:.9rem;padding:8px 11px}
+main .jumps{gap:6px}
+main .tokens span{padding:4px 8px}
+main .path button{font-size:.8rem}
+main .path button b{margin-bottom:4px}
+main .path{padding-top:1px}
+main .years{padding-bottom:4px}
+main .spread{display:contents!important}
+main .offpage,main [hidden]{display:none!important}
+main .flowText{overflow-wrap:anywhere}
+#post{position:absolute;padding:4%;min-height:0}
+#post p{min-height:0;margin:12px 0}
+@media(max-width:1040px),(max-height:720px){
+ body{padding:0}#bios{border:0;box-shadow:none}
+ main{--pad:16px;--gap:9px}
+ header{padding:9px 2%}nav button{padding:10px 0}footer{padding:7px 2%}
+ #sys,.ver,.meter{display:none}
+ main .row{min-height:38px;font-size:.9rem}
+ main .case>.line .back{padding:6px}
+ main .scope{padding:10px}
+ main .row .value{font-size:.93em}
+ main .history .row{padding-left:11px}
+ main .history .row:after{left:15px}
+}
+@media(max-width:860px){
+ nav button{font-size:.9rem;gap:6px}nav .icon{width:16px}
+ #trace{gap:7px}#trace output{font-size:.77rem}
+ main .archiveMark{display:block}
+ main .row{padding-inline:6px}
+ main .caseGrid h2{overflow-wrap:anywhere}
+}
+@media(max-width:759px){
+ main .split,main .caseGrid{grid-template-columns:minmax(0,1fr)}
+ main .figure,main .pane,main .caseGrid>div+div{border:0}
+ main .split.dual{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ main .dual .intro{grid-row:1}main .dual .figure{grid-row:2;border-top:1px solid var(--line)}
+ main .dual .rail,main .dual .readout{padding:4px 4%}
+ main .dual .stage #signal{font-size:.75rem}
+ main .intro #role{font-size:1rem}
+ main .archiveMark{display:inline}
+ main .row{min-height:42px;font-size:.94rem}
+ main .tag,main .meta{font-size:.79rem}
+ main .map{height:clamp(178px,28dvh,275px)}
+ main .path button{font-size:.75rem}
+ main .case>.line{gap:8px}
+ main .case>.line .crumb{font-size:.74rem;letter-spacing:.03em}
+ #trace output,#readoutID{display:none}
+ #trace{min-height:44px;justify-content:space-between;padding:4px 10px}
+ #trace #pager{gap:6px;margin-right:auto}
+ #trace button,#pager button{padding:5px 8px;min-height:38px}
+ footer{min-height:32px}
+ .hints{width:100%;display:flex;gap:8px;justify-content:space-between;font-size:.78rem}
+ header .brand{font-size:.94rem}header .brand svg{width:34px}
+ header .status{font-size:.76rem}
+ main .stages button{font-size:.83rem;padding:6px}
+}
+@media(min-width:760px) and (max-width:780px){nav{grid-template-columns:repeat(6,1fr)}main .pane{border:0}}
+@media(max-width:540px){
+ main{--gap:9px;--pad:14px}
+ main .row{min-height:42px;font-size:.9rem}
+ main .intro h1{font-size:clamp(1.7rem,8.2vw,2.45rem)}
+ main .caseGrid>div{padding:14px}
+ .hints{font-size:.75rem;gap:5px}
+ main .scope .event{min-height:40px}
+ main .figure .rail,main .figure .readout{padding:6px 10px}
+ main .figure .switch button{padding:6px 8px;min-width:34px}
+ main .detail .body,main .case .body{font-size:1rem}
+ main .years button{font-size:.75rem}
+ main .row .value{max-width:14ch;overflow-wrap:anywhere}
+ #trace button,#pager button{font-size:.8rem}
+}
+@media(max-height:560px),(max-width:365px){
+ header{padding:4px 12px}header .brand{font-size:.85rem}header .brand svg{width:29px}
+ nav button{padding:6px 0;font-size:.82rem}
+ main{--gap:7px;--pad:10px}
+ main .row{min-height:35px;padding-block:6px}
+ main .map{height:154px}
+ main .scope .event{min-height:33px}
+ main .case>.line{padding:3px 10px}
+ #trace{min-height:35px;padding:2px 6px;gap:4px}
+ #trace button,#pager button{min-height:32px;padding:4px 7px}
+ main .scope .smallkey{min-height:34px}
+ main .figure .rail,main .figure .readout{padding:3px 10px}
+ main .figure .switch button,main #xray,main #layerName{min-height:32px;padding-block:4px}
+ footer{min-height:24px;padding:3px 8px}
+ footer .hints{font-size:.75rem}
+ .hints span:nth-child(3){display:none}
+ #sys,.ready,.ver{display:none}
+}
+@media(max-height:500px) and (min-width:490px){
+ nav{grid-template-columns:repeat(6,minmax(0,1fr))}nav .icon{display:none}
+ nav button{font-size:.8rem;min-height:32px}
+ main .case>.line .crumb{display:none}
+ main .case>.line button{padding:2px 6px;min-height:29px}
+ main .case>.line{padding-block:2px}
+ #trace output{display:none}
+}
+@media(max-width:345px){
+ header .status{display:none}nav .icon{display:none}
+ main .archiveMark{display:block}
+ main .case>.line .crumb{display:none}
+ main .timeline .years button{font-size:.7rem}
+ main .figure .switch button{padding-inline:4px;min-width:30px}
+ main .jumps .inlineLink{font-size:.83rem}
+ #trace #pager{gap:3px}
+}
+
+main .caseGrid>div,main .split>section,main .figure{grid-row:1}
+main .spread>*{margin-block:0;min-width:0;overflow-wrap:anywhere}
+main .detail>.enter.spread>*{margin-block:0}
+main :is(.detail,.pane,.intro,.caseGrid>div):focus{outline:none}
+main .scope .events{margin:6px 0}
+main .scope .smallkey{max-width:100%;overflow-wrap:anywhere}
+main .jumps .inlineLink{overflow-wrap:anywhere}
+main .scope .event i:after{box-sizing:border-box}
+main #workbench:empty{display:none}
+main .spread>.event{margin:0}
+main .figure .stage{overflow:visible}
+main .figure .stage #disk{height:calc(100% - 24px);bottom:22px;overflow:hidden}
+main .caseGrid>div>.tag{flex-wrap:wrap}
+main .caseGrid>div+.offpage{display:none!important}
+@media(max-width:759px){
+ main .caseGrid>div,main .split>section,main .figure{grid-area:1/1}
+ main .dual .figure{grid-area:2/1}
+ main .dual .intro{grid-area:1/1}
+ #trace output,#readoutID{display:none}
+ main .intro .sectionLabel{display:none}
+ main .intro .tag{font-size:.74rem}
+ main .stage:after{inset:7px}
+ main .figure .stage #signal{font-size:.75rem}
+ main .figure .stage #disk{height:calc(100% - 28px);bottom:25px}
+}
+@media(max-width:520px){#post{font-size:.86rem}#post .brand{font-size:.9rem}}
+@media(max-height:420px){main .figure .stage #signal{display:none}main .figure .stage #disk{height:100%;bottom:0}#post p{font-size:.8rem;line-height:1.3}#feedback{font-size:.79rem}main .map{height:136px}main .map button{font-size:.78rem;padding:4px}}
+main .row.offpage+.row{margin-top:0}
+main .row:not(.offpage)+.row{margin-top:calc(-1 * var(--gap))}
+main .detail .spread>.body, main .case .spread>.body{margin:0}
+main #workbench .scope>.body{margin:0}
+main .spread .sample{margin:0}
+main .row .value{max-width:100%;min-width:0;overflow-wrap:anywhere}
+main .row{grid-template-columns:auto minmax(0,1fr) minmax(0,auto)}
+main .row span:first-child{min-width:0}
+main .row:before{flex-shrink:0}
+main #caseBody .enter p,main .scope p{overflow-wrap:anywhere}
+main .inspector,main .scope,.tagline{overflow-wrap:anywhere}
+main .intro .body{margin:0}
+@media(max-width:800px){#trace output{display:none}main .archiveMark{display:block}main .row{grid-template-columns:auto minmax(0,1fr) fit-content(46%)}}
+@media(max-width:380px){main .path button{font-size:.73rem}main .row{padding-inline:3px}main .caseGrid>div{padding:10px}main .row .value{max-width:13ch}#trace button{padding:4px 6px}}
+
+main .detail .body,main .pane .body,main .case .body{overflow-wrap:anywhere}
+main .detail>.enter.spread .body+.body{margin-top:0}
+main .spread>:is(.probe,.inlineLink,.token){align-self:flex-start}
+main .spread>.body,main .spread>p,main .spread>.line,main .spread>div,main .spread>.smallkey{margin-block:0!important}
+main .spread>.event{display:grid;width:100%;margin:0}
+main .pane .scope .enter.spread .body{margin-top:0}
+main .intro>*,main .detail>*,main .pane>*,main .caseGrid>div>*{min-width:0}
+main .pane .scope .sample dd{overflow-wrap:anywhere}
+main .intro .row:before,main .row:before{flex:none}
+main .detail .probes{gap:6px}
+main .detail .jumps .inlineLink{padding:8px 10px}
+main .history .row:after{display:none}
+#trace #pager button:focus-visible{outline-offset:-2px}
+#pager button{touch-action:manipulation}
+@media(max-width:759px){
+ main .detail,.pane{border:0}
+ main .row .value{overflow-wrap:anywhere}
+ main .figure #layerName{font-size:.8rem}
+ #trace #pager{margin-right:auto}
+}
+@media(max-width:540px){
+ main .archiveMark{display:inline}
+ main .figure .switch{gap:4px}
+ .hints span:nth-child(3){display:none}
+ #trace #pager{gap:4px}
+}
+@media(max-height:390px){
+ main .map{height:120px}main .map button{min-height:32px;line-height:1.1}main .map button small{margin-top:2px}
+ main .map b{padding:4px;font-size:.8rem}
+ main .figure #layerName{font-size:.75rem}
+ main .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ main .stages button{font-size:.8rem;padding:4px;overflow-wrap:anywhere}
+ main .tagline,main .meta{letter-spacing:.03em}
+}
+@media(max-height:350px) and (max-width:489px){
+ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ nav button{font-size:0;gap:0}nav button .icon{display:block;width:20px;height:20px}
+ nav button[aria-pressed=true]{border-bottom:2px solid white}
+ #trace,footer{padding-block:1px}
+ #post p{margin:3px 0}
+ main .map{height:104px}
+ main .case .line button{padding:2px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div id="bios">
-<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.10</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
+<header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.30</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
 <nav aria-label="Portfolio sections"></nav>
 <main id="screen"></main>
-<div id="trace"><div class="meter" aria-hidden="true"></div><output></output><button id="return" hidden></button></div><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
-<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.10</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
+<div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
+<section id="consolePane" hidden aria-label="Portfolio command line"><form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="40" placeholder="Type help"><button class="smallkey" type="submit">Run</button><button class="smallkey" type="button" id="closeConsole">Close</button></form><output id="feedback">Type help for commands.</output></section><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
+<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.30</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
 </div>
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
 const profile={
  name:'Arthur Henrique',role:'Senior Incident Response Analyst',
- summary:'I investigate security incidents across endpoints, cloud platforms and identities. I use digital forensics to reconstruct events and build automation that gives analysts more time to investigate.',
+ summary:'Endpoint, cloud and identity investigations. Digital forensics and SOC automation.',
  github:'https://github.com/Arthu133', linkedin:'https://www.linkedin.com/in/tzndias/',
  tryhackme:'', hackthebox:''
 }
@@ -235,51 +563,51 @@ const overview=[
 ]
 // Explorer rows contain a label, a short value, a heading, a summary, details and tools.
 const skills=[
- ['Digital forensics','DFIR','Host forensics','I assemble timelines from Windows and Linux artifacts, starting with the question an investigation needs to answer.','I use Velociraptor and KAPE for collection and triage, then Plaso to place events in sequence. I compare disk and memory findings with endpoint telemetry before drawing conclusions.',['Velociraptor','KAPE','Plaso','Windows','Linux']],
- ['Cloud & identity','Cloud IR','Cloud and identity analysis','A single sign-in rarely explains an incident. I connect account activity, permission changes and endpoint events.','I compare identity records with cloud audit logs to determine which resources an account accessed and whether the activity matches its expected use.',['AWS CloudTrail','GuardDuty','IAM','Entra ID','Azure Activity Logs','GCP']],
- ['Detection engineering','SIEM','Detection engineering','I turn observed behaviors into detection logic and check where coverage is missing.','I write and tune SPL and KQL queries, map detections to MITRE ATT&CK and use CI/CD checks to validate changes to detection content.',['Splunk ES','KQL','SPL','Sigma','MITRE ATT&CK']],
- ['Security automation','SOAR','Security automation','I build workflows that collect evidence and prepare cases for analyst review.','My integrations normalize data across security platforms, add threat intelligence and assemble case records. I use dashboards to track results and see where analysts still spend time.',['Splunk SOAR','Python','REST APIs','ServiceNow SecOps','MISP','Power BI']],
- ['Malware triage','Analysis','Malware triage','I compare a sample’s structure and observed behavior with evidence from the affected host.','I use PE analysis, capability identification and sandbox observations to decide which behaviors merit a wider search.',['YARA','capa','PE analysis','Sandboxing']],
- ['Training','Credentials','Certification and training','I hold the Splunk Core Certified Power User certification.','My training includes Splunk SOAR Developer, Google Security Operations / Chronicle SOAR Developer, arcX Foundation Level Threat Intelligence Analyst, AWS Academy Cloud Foundations and Red Hat System Administration II.',['Splunk','Google SecOps','arcX','AWS','Red Hat']]
+ ['Digital forensics','DFIR','Host forensics','Rebuild activity from disk, memory and logs.','Collect with Velociraptor or KAPE. Align events in Plaso.',['Velociraptor','KAPE','Plaso','Windows','Linux']],
+ ['Cloud & identity','Cloud IR','Cloud and identity analysis','Trace sign-ins and resource access.','Compare permissions and cloud activity with endpoint events.',['AWS CloudTrail','GuardDuty','IAM','Entra ID','Azure Activity Logs','GCP']],
+ ['Detection engineering','SIEM','Detection engineering','Turn observed behavior into tested detections.','Map SPL and KQL rules to ATT&CK. Validate changes in CI/CD.',['Splunk ES','KQL','SPL','Sigma','MITRE ATT&CK']],
+ ['Security automation','SOAR','Security automation','Automate evidence collection and case preparation.','Normalize alerts, enrich cases and track response times.',['Splunk SOAR','Python','REST APIs','ServiceNow SecOps','MISP','Power BI']],
+ ['Malware triage','Analysis','Malware triage','Compare samples with host evidence.','Review PE structure, capabilities and sandbox behavior.',['YARA','capa','PE analysis','Sandboxing']],
+ ['Training','Credentials','Certification and training','Splunk Core Certified Power User.','Additional training in SOAR, threat intelligence, AWS and Linux.',['Splunk','Google SecOps','arcX','AWS','Red Hat']]
 ]
 const security=[
- ['Triage & scoping','P1 / P2','Scope the incident','I investigate high-priority alerts by connecting user, endpoint, cloud and network activity.','I check what triggered the alert, which assets are involved and what evidence supports escalation. I separate confirmed findings from open questions so responders can prioritize the next decision.',['SIEM','EDR / XDR','Microsoft Defender']],
- ['Evidence collection','DFIR','Preserve the evidence','I collect relevant artifacts and examine working copies where possible.','For browser investigations, my BTForensic project reads copied profiles and masks sensitive values. This keeps the source material separate from the analysis output.',['Disk triage','Memory triage','BTForensic']],
- ['Event reconstruction','Timeline','Reconstruct the sequence','I correlate host artifacts with sign-ins, cloud actions and network events to understand what happened and when.','A timeline helps distinguish an initial signal from later activity. I check gaps against independent sources and flag uncertainty in the findings.',['Plaso','CloudTrail','Endpoint telemetry']],
- ['Containment & hunting','Response','Check the scope again','I support containment and look for signs of related activity beyond the initially affected system.','I use behavior patterns from incidents to guide threat hunts. Findings inform monitoring changes, security policies and new detection rules.',['MITRE ATT&CK','Threat hunting','IOC / IOA']],
- ['Reporting & review','DBIR 2026','Communicate the findings','I contributed to the 2026 Verizon Data Breach Investigations Report (DBIR).','In enterprise incident response, I prepare executive updates and postmortems. When an incident requires it, I coordinate with legal and privacy teams and document follow-up actions.',['Postmortems','Executive reporting','Threat intelligence']]
+ ['Triage & scoping','P1 / P2','Scope the incident','Scope P1/P2 alerts across devices and identities.','Separate confirmed impact from open questions.',['SIEM','EDR / XDR','Microsoft Defender']],
+ ['Evidence collection','DFIR','Preserve the evidence','Preserve originals and examine working copies.','BTForensic masks sensitive browser data.',['Disk triage','Memory triage','BTForensic']],
+ ['Event reconstruction','Timeline','Reconstruct the sequence','Align host, identity and cloud events.','Check gaps against independent sources.',['Plaso','CloudTrail','Endpoint telemetry']],
+ ['Containment & hunting','Response','Check the scope again','Support containment and hunt for related behavior.','Use findings to refine detection rules.',['MITRE ATT&CK','Threat hunting','IOC / IOA']],
+ ['Reporting & review','DBIR 2026','Communicate the findings','Contributor to the Verizon 2026 Data Breach Investigations Report.','Brief leadership and coordinate with legal and privacy teams.',['Postmortems','Executive reporting','Threat intelligence']]
 ]
 const timeline=[
- ['Senior Response Analyst','2026 – now','Wabtec Corporation','June 2026 – Present','I lead incident response and orchestration initiatives across endpoint, identity and cloud environments. My work spans DFIR, threat hunting, automation and reporting to leadership. I earned two promotions in 13 months.'],
- ['Response Analyst','2025 – 26','Wabtec Corporation','September 2025 – June 2026','I investigated alerts, supported containment and built Splunk correlations. I connected SIEM, SOAR, EDR and case management tools to improve evidence collection and triage.'],
- ['Cybersecurity Intern','2025','Wabtec Corporation','March – September 2025','As a Cybersecurity Operations Intern, I supported monitoring, threat hunting and incident response. I also built early APIs and dashboards for the SOC.'],
- ['Academic Researcher','2024 – 25','PUC Minas','June 2024 – September 2025','I researched neural networks for network intrusion detection and explored parallel processing across heterogeneous hardware with Intel oneAPI.'],
- ['Database Intern','2023','Minas Gerais State Court of Accounts','May – August 2023','As a Database Administrator Intern, I optimized SQL queries, supported Oracle database maintenance and documented reporting workflows.'],
- ['Computer Science','2021 – 27','PUC Minas','2021 – 2027 · B.S. in Computer Science','My academic work includes intrusion detection, parallel computing, machine learning and distributed systems.']
+ ['Senior Response Analyst','2026 – now','Wabtec Corporation','June 2026 – Present','Lead incident response and orchestration. Two promotions in 13 months.'],
+ ['Response Analyst','2025 – 26','Wabtec Corporation','September 2025 – June 2026','Investigated alerts, supported containment and built Splunk correlations.'],
+ ['Cybersecurity Intern','2025','Wabtec Corporation','March – September 2025','Supported SOC monitoring, threat hunting and evidence automation.'],
+ ['Academic Researcher','2024 – 25','PUC Minas','June 2024 – September 2025','Researched intrusion detection and parallel processing with Intel oneAPI.'],
+ ['Database Intern','2023','Minas Gerais State Court of Accounts','May – August 2023','Optimized SQL queries and supported Oracle reporting.'],
+ ['Computer Science','2021 – 27','PUC Minas','2021 – 2027 · B.S. in Computer Science','Research in parallel computing, intrusion detection and machine learning.']
 ]
 const projects=[
- ['BTForensic','DFIR','Browser forensics','A read-only command-line tool for investigating copied Chromium profiles without changing the original files.',['Chrome','Edge','Chromium','Brave','KQL'],[
- ['Investigation question','How can an analyst examine browser artifacts and correlate them with endpoint activity without exposing session data in a report?'],
- ['Design','The tool works on a copy of the browser’s User Data folder. It redacts or hashes cookies, tokens, sensitive headers, local paths and patterns that resemble secrets.'],
- ['Analyst handoff','BTForensic generates KQL for manual correlation with Microsoft Defender for Endpoint. The analyst can review the queries offline before using them.']]],
- ['Response automation','SOAR','Enterprise security operations','An engineering initiative to reduce the manual work between a new alert and an investigation-ready case.',['Splunk SOAR','REST APIs','SIEM','EDR'],[
- ['Problem','Analysts needed evidence from multiple platforms before they could assess a case. Repeating those lookups consumed time during triage.'],
- ['Approach','I built playbooks and API integrations to collect evidence, normalize fields and enrich alerts. AI-assisted workflows supported case preparation and orchestration.'],
- ['Reported impact','The work reduced alert triage effort by approximately 75% and the incident response SLA by approximately 30%.']]],
- ['Intrusion detection','Research','PUC Minas · 2024 – 2025','Academic research into neural network models for detecting intrusions in network data.',['Intel oneAPI','DPC++','Python','C++'],[
- ['Question','How can parallel computing support the analysis of cybersecurity datasets for intrusion detection?'],
- ['Method','I investigated neural network approaches and explored Intel oneAPI across CPUs, GPUs and FPGAs.'],
- ['Scope','The research connected anomaly detection with the performance characteristics of heterogeneous computing environments.']]],
- ['ParallelChain','DPC++','Capstone · 2024 – 2026','A parallel computing project focused on transaction and block processing in distributed systems.',['DPC++','Parallel computing','Blockchain'],[
- ['Question','Where can parallel execution improve the processing of transactions and blocks under heavy workloads?'],
- ['Implementation','I used DPC++ to parallelize processing and examined efficiency as transaction volume increased.'],
- ['Evaluation','The project focused on latency, throughput and scalability as separate measures of performance.']]]
+ ['BTForensic','DFIR','Browser forensics','Read-only analysis of copied Chromium profiles.',['Chrome','Edge','Chromium','Brave','KQL'],[
+ ['Investigation question','Review browser activity without exposing session data.'],
+ ['Design','Read profile copies. Redact or hash cookies, tokens, headers and paths.'],
+ ['Analyst handoff','Generate KQL for manual correlation in Microsoft Defender for Endpoint.']]],
+ ['Response automation','SOAR','Enterprise security operations','Automated alert enrichment and case preparation.',['Splunk SOAR','REST APIs','SIEM','EDR'],[
+ ['Problem','Analysts repeated the same lookups across platforms.'],
+ ['Approach','Playbooks and APIs normalize evidence. AI assists case preparation.'],
+ ['Reported impact','About 75% less triage effort and a 30% reduction in the response SLA.']]],
+ ['Intrusion detection','Research','PUC Minas · 2024 – 2025','Neural networks for intrusion detection.',['Intel oneAPI','DPC++','Python','C++'],[
+ ['Question','Can parallel processing support network intrusion detection?'],
+ ['Method','Studied neural networks and Intel oneAPI across CPUs, GPUs and FPGAs.'],
+ ['Scope','Explored anomaly detection on heterogeneous hardware.']]],
+ ['ParallelChain','DPC++','Capstone · 2024 – 2026','Parallel processing for blockchain workloads.',['DPC++','Parallel computing','Blockchain'],[
+ ['Question','Which block and transaction operations benefit from parallel execution?'],
+ ['Implementation','Used DPC++ to parallelize processing as volume increased.'],
+ ['Evaluation','Examined latency, throughput and scalability.']]]
 ]
 const profiles=[
- ['LinkedIn','Contact','Professional contact','Connect with me on LinkedIn to discuss incident response, DFIR or security engineering.','I work in English and Portuguese.',[],profile.linkedin],
- ['GitHub','Arthu133','Public repositories','Browse the code and projects I share on GitHub.','My interests include forensic tooling, security automation and parallel computing.',[],profile.github],
- ['TryHackMe','Labs','TryHackMe','Hands-on security labs and learning paths.','',[],profile.tryhackme],
- ['Hack The Box','Labs','Hack The Box','Practical security challenges and lab activity.','',[],profile.hackthebox]
+ ['LinkedIn','Contact','Professional contact','Contact me about IR, DFIR or security engineering.','English and Portuguese.',[],profile.linkedin],
+ ['GitHub','Arthu133','Public repositories','Public code and research.','',[],profile.github],
+ ['TryHackMe','Labs','TryHackMe','Security labs and learning paths.','',[],profile.tryhackme],
+ ['Hack The Box','Labs','Hack The Box','Practical security challenges.','',[],profile.hackthebox]
 ]
 const pages={
  Main:[],Advanced:['Technical skills','Explore tools by discipline.',skills,'Skill set'],
@@ -327,15 +655,29 @@ const caseNotes=[
  [['Input','Cybersecurity datasets','Focus','Network anomalies'],['Framework','Intel oneAPI','Hardware studied','CPU, GPU, FPGA'],['Model family','Neural networks','Task','Intrusion detection']],
  [['Workload','Transactions and blocks','Constraint','Processing volume'],['Implementation','DPC++','Approach','Parallel execution'],['Timing','Latency','Capacity','Throughput and scalability']]
 ]
+
+// Fictional teaching example. Each record maps to one response phase and one related record.
+const records=[
+ ['Identity','09:12:04','ID-07','analyst.test signs in on LAB-07.','Compare the session with host activity.',1,1],
+ ['Endpoint','09:12:18','EP-19','A browser starts in the same session.','Match the process to memory.',3,0],
+ ['Cloud audit','09:13:02','AU-24','The account reads a cloud resource.','Verify the session ID before attributing the read.',0,1],
+ ['Memory','09:14:11','MEM-03','Memory confirms the browser process.','Cross-check its start time.',1,4],
+ ['Timeline','09:16:00','TL-01','Sign-in → 14 s → browser → 44 s → cloud read.','Cloud source unconfirmed.',2,0]
+]
+const skillCase=[0,1,2,1,0,3]
+const caseSkill=[0,3,2,5]
+const caseIds=['DF-01','IR-02','ML-03','PC-04']
+const phaseLinks=['Identity & access','Endpoint collection','Audit correlation','Memory review','Timeline handoff']
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const layers=['Evidence collection','Event reconstruction','Containment & hunting']
-let layer=0,angle=0
+let layer=0,angle=0,wire=false
 function assembly(){
  const gradient=(name,stops)=>'<linearGradient id="'+name+'">'+stops.split(' ').map((c,i,a)=>'<stop offset="'+i/(a.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
- const spin=times(96,i=>{
- const t=i*Math.PI/48,b=t+.068
+ const facets=reduced.matches||innerWidth<600?64:120
+ const spin=times(facets,i=>{
+ const t=i*Math.PI*2/facets,b=t+Math.PI*2/facets+.001
  const l=37+16*Math.sin(t*4+.65)+12*Math.cos(2*t)+26*Math.pow(Math.cos(3*t+1),12)
  return '<path fill="hsl(205 22% '+l+'%)" d="M0 0L'+(Math.cos(t)*166)+' '+(Math.sin(t)*166)+'A166 166 0 0 1 '+(Math.cos(b)*166)+' '+(Math.sin(b)*166)+'Z"/>'
  })
@@ -346,15 +688,18 @@ function assembly(){
  return '<g class="layer" data-layer="'+i+'" transform-origin="260 '+y+'"><g transform="translate(260 '+y+')">'+
  '<ellipse cy="25" rx="171" ry="71" fill="#030c1a" opacity=".55"/><ellipse cy="16" rx="168" ry="70" fill="none" stroke="'+color+'" stroke-opacity=".5"/>'+
  '<path d="M-168 0v12a168 71 0 0 0 336 0V0" fill="url(#rim)" stroke="#91aab7"/><path d="M-168 6a168 71 0 0 0 336 0" fill="none" stroke="#091526" stroke-width="3"/>'+
- '<ellipse rx="168" ry="71" fill="#637b94" stroke="#daeff9" stroke-width="2"/>'+
+ '<ellipse class="shellMetal" rx="168" ry="71" fill="#637b94" stroke="#daeff9" stroke-width="2"/>'+
  '<g transform="scale(1 .42)"><g class="rotor"><use href="#surface"/><path d="M58 0H162A162 162 0 0 1 140 81L50 29Z" fill="'+color+'" opacity=".65"/><path d="M-156 0h76M0 -156v65" stroke="#d3f4ff" stroke-width="2"/></g><circle r="160" fill="none" stroke="'+color+'" stroke-dasharray="2 5" stroke-width="5"/></g>'+
+ '<g class="coreMesh" stroke="'+color+'" stroke-width="1" fill="none" transform="scale(1 .42)">'+times(8,k=>'<circle r="'+(58+15*k)+'"/>')+times(36,k=>'<path d="M55 0H164" transform="rotate('+10*k+')"/>')+'</g><path class="reflection" opacity=".21" fill="url(#specular)" d="M-150 -31A166 70 0 0 1 130 -44L48 -12L-61 6Z"/>'+
  '<ellipse rx="62" ry="27" fill="#0a1524" stroke="#afc0ce"/><use href="#hub"/>'+
  '<g class="marker" fill="none" stroke="'+color+'" stroke-width="2"><path d="M-166 10a166 69 0 0 0 332 0"/><path d="M143 35h32l19-19h36" stroke-width="1"/><circle cx="143" cy="35" r="4" fill="'+color+'"/><text x="196" y="10" fill="'+color+'" stroke="none" font-size="14">L0'+(i+1)+'</text></g></g></g>'
  })
  return `<div class="figure">
- <div class="rail"><b>Evidence viewer</b><span>Read only</span></div>
+ <div class="rail"><b>Evidence viewer</b><span class="meta">Read only</span><button id="xray" aria-pressed="false" title="Separate the layers and inspect their internal geometry">X-ray</button></div>
  <div class="stage"><svg id="disk" aria-hidden="true" viewBox="0 0 520 438">
  <defs>
+ <linearGradient id="specular" x2=".95" y2=".23"><stop stop-color="#e7faff" stop-opacity="0"/><stop offset=".46" stop-color="#e7faff"/><stop offset="1" stop-color="#85bdcf" stop-opacity="0"/></linearGradient>
+ <g id="bolt"><circle r="6" fill="#081628" stroke="#a7b7c8"/><path d="M-3 0H3M0 -3V3" stroke="#c2dae4"/></g>
  ${gradient('rim','1b2e47 d8edf2 3a5369 0b1724 647c95 142338 96aabb 213348')+gradient('steel','3e566c e4f7ff 72889a 253d55 bdd8e2 4d6178')}
  <g id="surface">${spin+rings}</g>
  <g id="hub"><path d="M-53 -12v14a53 22 0 0 0 106 0v-14" fill="url(#steel)"/>
@@ -367,7 +712,17 @@ function assembly(){
  <g stroke="#6e9bb1" fill="none" opacity=".56" stroke-dasharray="4 5">
  <ellipse cx="260" cy="341" rx="205" ry="80"/><ellipse cx="260" cy="112" rx="205" ry="80"/>
  <path d="M55 112V341M465 112V341M260 12V425M91 126V322M429 126V322"/></g>
- <g class="stack">${disk}</g>
+ <g class="stack">
+ <g stroke="#567690" stroke-width="1.5">
+ <path d="M62 344L211 274H319L458 344V358L318 419H202L62 358Z" fill="url(#rim)"/>
+ <path d="M62 344L211 274H319L458 344L318 406H202Z" fill="#1a3446"/>
+ <path d="M81 344L216 282H314L439 344L314 396H206Z" fill="#0b1728"/>
+ <ellipse cx="260" cy="334" rx="155" ry="62" stroke="#7297a9" stroke-dasharray="2 6" fill="none"/>
+ <use href="#bolt" x="78" y="344"/><use href="#bolt" x="441" y="344"/>
+ <path d="M246 56v278q14 14 28 0V56Z" fill="url(#steel)"/>
+ <ellipse cx="260" cy="56" rx="14" ry="6" fill="url(#steel)"/>
+ </g>${disk}</g>
+ <g font-size="13" fill="#91b2c6"><text x="32" y="42">AXIS Z</text><text x="407" y="42">AH / 03</text></g>
  <g stroke="#85b4ca" fill="none"><path d="M32 114V327m-5-213h10m-10 213h10"/>${times(22,i=>'<path d="M32 '+(116+i*10)+'h'+(i%5?4:9)+'"/>')}</g>
  </svg><span id="signal"></span></div>
  <div class="readout"><button id="layerName" title="Explore this capability in Security" aria-live="polite"></button><div class="switch" aria-label="Evidence layers">${layers.map((n,i)=>'<button aria-label="Show '+n+'" title="'+n+'">0'+(i+1)+'</button>').join('')}</div></div></div>`
@@ -382,15 +737,21 @@ function setLayer(i){
  $('#signal').textContent=caption
  statusLine('Layer 0'+(i+1)+' · '+layers[i])
 }
+function mode(){
+ $('#disk').classList.toggle('wire',wire)
+ $('#xray').setAttribute('aria-pressed',wire)
+}
 function setupArt(){
  const stage=$('.stage'),stack=$('.stack')
+ mode()
+ $('#xray').onclick=()=>{wire=!wire;mode();statusLine((wire?'Exploded geometry':'Surface view')+' / '+layers[layer])}
  let frame=0
  for(const g of all('.layer'))g.onclick=()=>setLayer(+g.dataset.layer)
  all('.switch button').forEach((b,i)=>b.onclick=()=>setLayer(i))
  $('#layerName').onclick=()=>jump('Security',layer+1,true)
  setLayer(layer)
  stage.onpointermove=e=>{
- if(frame||reduced.matches||e.pointerType!=='mouse'||innerWidth<781)return
+ if(frame||document.hidden||reduced.matches||e.pointerType!=='mouse'||innerWidth<781)return
  frame=requestAnimationFrame(()=>{
  frame=0
  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
@@ -411,25 +772,135 @@ const names=Object.keys(pages),screenEl=$('main')
 let page='Main',index=0,inside=false,post=true,timer
 $('nav').innerHTML=names.map((name,i)=>`<button><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[i]}"/></svg>${name}</button>`).join('')
 const tabs=all('nav button')
-tabs.forEach((b,i)=>b.onclick=()=>{trail.length=0;show(names[i])})
+tabs.forEach((tab,i)=>{tab.title=names[i];tab.setAttribute('aria-label',names[i])})
+tabs.forEach((b,i)=>b.onclick=()=>{if(!$('#consolePane').hidden)toggleConsole(false);trail.length=0;show(names[i])})
 const tokenList=arr=>'<div class="tokens">'+arr.map(s=>'<span>'+s+'</span>').join('')+'</div>'
-const rows=items=>items.map(([label,value],i)=>`<button class="row" data-row="${i}"><span>${label}</span><span class="value">[${page==='Network'&&!items[i][6]?'Not linked':value}]</span></button>`).join('')
+const rows=items=>items.map(([label,value],i)=>`<button class="row" data-row="${i}"><span>${page==='Projects'?'<span class="archiveMark">'+caseIds[i]+'</span> ':''}${label}</span><span class="value">[${page==='Network'&&!items[i][6]?'Not linked':value}]</span></button>`).join('')
+
+// Pack live controls, preserving event handlers and keyboard focus across pages.
+let sheet=0,total=1,columns=[],single=false,layoutFrame=0
+const narrow=()=>innerWidth<760
+function partition(items,limit,gap){
+ const result=[[]]
+ let used=0
+ for(const item of items){
+ const last=result.at(-1).at(-1)
+ let space=last?(item.row&&last.row?0:gap):0
+ if(last&&used+space+item.height>limit){
+ result.push([]);used=0;space=0
+ }
+ result.at(-1).push(item);used+=space+item.height
+ }
+ return result
+}
+function measure(panel){
+ if(panel.matches('.figure'))return [[{el:panel}]]
+ const css=getComputedStyle(panel)
+ const limit=panel.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-3
+ const gap=parseFloat(css.rowGap)||0
+ const parts=[]
+ function visit(el){
+ const box=el.getBoundingClientRect()
+ const children=Array.from(el.children)
+ if((el.matches('.detail>.enter,.caseGrid>div>#caseDiagram')||
+   box.height>limit&&children.length&&el.matches('#workbench,.scope,.enter,.events,.inspector,.probes,.tokens,.jumps,.stages,.caseControl,#caseBody,.sample,.diagram'))){
+ el.classList.add('spread')
+ children.forEach(visit)
+ }else if(box.height>0)parts.push({el,height:Math.ceil(box.height),row:el.classList.contains('row')})
+ }
+ Array.from(panel.children).forEach(visit)
+ return partition(parts,limit,gap)
+}
+function displaySheet(n,manual=false){
+ sheet=Math.max(0,Math.min(total-1,n))
+ let offset=0
+ for(const col of columns){
+ const k=single?sheet-offset:Math.min(sheet,col.parts.length-1)
+ col.panel.classList.toggle('offpage',k<0||k>=col.parts.length)
+ col.parts.forEach((part,j)=>part.forEach(({el})=>el.classList.toggle('offpage',j!==k)))
+ offset+=col.parts.length
+ }
+ const visible=all('.row').filter(b=>!b.closest('.offpage'))
+ const stop=visible.find(b=>b.classList.contains('sel'))||visible[0]
+ visible.forEach(b=>b.tabIndex=b===stop?0:-1)
+ $('#pager').hidden=total<2
+ $('#position').textContent=(sheet+1)+' / '+total
+ $('#position').setAttribute('aria-label','Page '+(sheet+1)+' of '+total)
+ $('#earlier').disabled=sheet===0
+ $('#later').disabled=sheet===total-1
+ if(manual){
+ const current=columns.find(c=>!c.panel.classList.contains('offpage')&&(single||c.parts.length===total))
+ current?.panel.focus({preventScroll:true})
+ }
+}
+function fit(target){
+ if(!screenEl.clientHeight||screenEl.hidden)return
+ const panes=all('main .split > section, main .split > .figure, main .caseGrid > div')
+ if(!panes.length)return
+ const split=$('main .split')
+ all('main .offpage, main .spread').forEach(el=>el.classList.remove('offpage','spread'))
+ if(split){split.classList.remove('dual');split.style.gridTemplateRows=''}
+ single=narrow()
+ if(page==='Main'&&single){
+ const intro=panes[0]
+ const h=intro.clientHeight
+ intro.style.height='max-content'
+ const used=intro.offsetHeight+4
+ intro.style.height=''
+ if(h-used>=272){
+ split.classList.add('dual')
+ split.style.gridTemplateRows=used+'px minmax(0,1fr)'
+ single=false
+ }
+ }
+ columns=panes.map(panel=>{
+ panel.tabIndex=-1
+ return {panel,parts:measure(panel)}
+ })
+ total=columns.reduce((n,c)=>single?n+c.parts.length:Math.max(n,c.parts.length),0)
+ let desired=sheet,offset=0
+ if(target&&target!==screenEl&&target!==$('.case')){
+ for(const {panel,parts} of columns){
+ if(panel.contains(target)){
+ const found=parts.findIndex(part=>part.some(({el})=>el===target||el.contains(target)||target.contains(el)))
+ if(found!==-1)desired=offset+found
+ break
+ }
+ if(single)offset+=parts.length
+ }
+ }
+ displaySheet(desired)
+}
+function scheduleFit(){
+ if(layoutFrame)return
+ layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;fit(screenEl.contains(document.activeElement)&&document.activeElement.tabIndex>=0?document.activeElement:null)})
+}
+$('#earlier').onclick=()=>displaySheet(sheet-1,true)
+$('#later').onclick=()=>displaySheet(sheet+1,true)
+if(typeof ResizeObserver==='function'){
+ new ResizeObserver(scheduleFit).observe(screenEl)
+ window.addEventListener('resize',scheduleFit)
+ document.fonts?.ready.then(scheduleFit)
+ screenEl.addEventListener('toggle',e=>{if(e.target.matches('details'))fit(e.target)},true)
+}
+
 const trail=[]
 let stageIndex=0,toolIndex=0
 const current=()=>pages[page][2][index]
 function statusLine(message){
+ $('#readoutID').textContent='0'+(names.indexOf(page)+1)+' / '+page.toUpperCase()
  $('#trace output').textContent=message
  $('.meter').innerHTML=times(7,i=>'<i style="height:'+(22+(message.charCodeAt(i%message.length)*7)%78)+'%;animation-delay:'+i*30+'ms"></i>')
 }
 function hints(){
  const prev=trail.at(-1)
- const label=inside?'Project list':prev?prev.page==='Projects'&&prev.inside?'Case study':prev.page:'Main'
+ const label=inside&&prev?.inside?'Prior case':inside?'Project list':prev?prev.page==='Projects'&&prev.inside?'Case study':prev.page:'Main'
  const values=['← →|Section',inside?'↑ ↓|Stage':'↑ ↓|Select']
  if(!inside)values.push('Enter|'+(page==='Projects'?'Open case':page==='Main'?'Explore':'Details'))
  const canBack=inside||prev||page!=='Main'
- if(canBack)values.push('Esc|'+label)
+ if(canBack)values.push('Esc|Back');else values.push('/|Console')
  $('#return').hidden=!canBack
- $('#return').textContent='Back to '+label
+ $('#return').textContent='Back';$('#return').setAttribute('aria-label','Back to '+label)
  $('.hints').innerHTML=values.map(v=>{const [k,s]=v.split('|');return '<span><kbd>'+k+'</kbd> '+s+'</span>'}).join('')
 }
 $('#return').onclick=back
@@ -448,29 +919,83 @@ function bindLink(){
  $('#linked').onclick=()=>jump(...routes[page][index])
 }
 function back(){
- if(inside){show('Projects',index);select(index,true);return}
+ if(inside&&!(trail.at(-1)?.inside&&trail.at(-1)?.page==='Projects')){show('Projects',index);reveal(all('.row')[index]);return}
  const prior=trail.pop()
  if(!prior){show('Main',0,true);return}
  layer=prior.layer
  show(prior.page,prior.index)
  if(prior.inside){openCase(prior.stageIndex);return}
- if(page==='Main'){(prior.viewer?$('#layerName'):all('.row')[index]).focus();return}
- if(page==='Advanced')inspect(prior.toolIndex)
+ if(page==='Main'){reveal(prior.viewer?$('#layerName'):all('.row')[index]);return}
+ if(page==='Advanced'&&prior.toolIndex)inspect(prior.toolIndex)
  reveal($('.detail'))
 }
 function diagram(i,active=-1){
  return '<div class="diagram" aria-label="Project workflow">'+previews[i].map((s,k)=>'<span class="'+(k===active?'now':'')+'">'+s+'</span>').join('')+'</div>'
 }
 function inspect(n){
+ all('.bank button').forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ $('#slotName').textContent='B0'+(n+1)+' / '+current()[5][n]
  toolIndex=n
  all('.probe').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
  $('.inspector').innerHTML='<div class="enter"><b>'+current()[5][n]+'</b><p>'+toolNotes[index][n]+'</p></div>'
  statusLine('Advanced · '+current()[0]+' / '+current()[5][n])
 }
 function networkMap(){
- return '<div class="map" role="group" aria-label="Profile connections"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">'+profiles.map((p,i)=>'<path pathLength="1" class="'+(index===i?'live':'')+'" d="M200 90H'+(i%2?255:145)+'L'+(i%2?305:95)+' '+(i<2?40:140)+'H'+(i%2?320:80)+'" '+(!p[6]?'stroke-dasharray=".04 .03"':'')+'/>').join('')+'</svg><b>AH</b>'+profiles.map(([n],i)=>'<button style="left:'+(i%2?79:21)+'%;top:'+(i<2?22:78)+'%" aria-pressed="'+(index===i)+'">'+n+'</button>').join('')+'</div>'
+ return '<div class="map" role="group" aria-label="Profile connections"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">'+profiles.map((p,i)=>'<path pathLength="1" class="'+(index===i?'live':'')+(p[6]?'':' off')+'" d="M200 90H'+(i%2?255:145)+'L'+(i%2?305:95)+' '+(i<2?40:140)+'H'+(i%2?320:80)+'" '+(!p[6]?'stroke-dasharray=".04 .03"':'')+'/>').join('')+'</svg><b>AH</b>'+profiles.map(([n,,,,,,url],i)=>'<button class="'+(url?'linked':'off')+'" style="left:'+(i%2?79:21)+'%;top:'+(i<2?22:78)+'%" aria-pressed="'+(index===i)+'">'+n+'<small>'+(url?'Linked':'Not linked')+'</small></button>').join('')+'</div>'
 }
+function workbench(){
+ const host=$('#workbench')
+ if(page==='Security'){
+ const [name,time,id,note,question,match,skill]=records[index]
+ const elapsed=records.map(r=>r[1].split(':').reduce((a,v)=>a*60+Number(v),0))
+ const range=elapsed.at(-1)-elapsed[0]
+ host.innerHTML=`<section class="scope" aria-label="Illustrative evidence">
+ <div class="line"><span class="tagline">Trace / LAB-07</span><span class="example">Fictional example</span></div>
+ <div class="events" role="group" aria-label="Artifact timeline in UTC">${records.map(([label,stamp],i)=>`<button class="event ${i===match?'match':''}" aria-pressed="${i===index}" aria-label="${label}, ${stamp} UTC, ${steps[i]}"><span>${label}</span><i style="--pos:${4+86*(elapsed[i]-elapsed[0])/range}%"></i><time>${stamp}</time></button>`).join('')}</div>
+ <div class="enter" aria-live="polite"><div class="line"><span class="tagline">${id} / ${name}</span><span class="meta">${time} UTC</span></div>
+ <p class="body">${note}</p><p class="body">${question}</p></div>
+ <button class="smallkey" id="correlate">Compare · ${records[match][2]}</button>
+ </section>`
+ const choose=n=>{select(n);reveal(all('.event')[n])}
+ all('.event').forEach((b,i)=>b.onclick=()=>{if(i!==index)choose(i)})
+ $('#correlate').onclick=()=>choose(match)
+ }else if(page==='Advanced'){
+ const tools=current()[5]
+ host.innerHTML=`<div class="scope"><div class="line"><span class="tagline">Tool bank</span><span class="meta">${tools.length} slots</span></div>
+ <div class="bank" style="--count:${tools.length}">${tools.map((t,i)=>`<button aria-label="Inspect ${t}" title="${t}">B0${i+1}</button>`).join('')}</div>
+ <div id="slotName" class="tagline"></div><button class="smallkey" id="bankJump">Inspect selected tool</button></div>`
+ all('.bank button').forEach((b,i)=>b.onclick=()=>{inspect(i);fit(b)})
+ $('#bankJump').onclick=()=>reveal(all('.probe')[toolIndex])
+ }else if(page==='Network'){
+ const url=current()[6]
+ host.innerHTML='<div class="scope"><div class="line"><b class="tagline">Route table</b><span class="example">'+profiles.filter(p=>p[6]).length+' linked</span></div><dl class="sample"><dt>Node</dt><dd>'+current()[0]+'</dd><dt>Destination</dt><dd>'+(url?new URL(url).hostname:'Unassigned')+'</dd><dt>Access</dt><dd>'+(url?'External link':'Unavailable')+'</dd></dl></div>'
+ }else if(page==='Projects'){
+ host.innerHTML='<div class="scope"><div class="line"><b class="tagline">Archive / '+caseIds[index]+'</b><span class="meta">Project record</span></div><dl class="sample">'+caseNotes[index].map(([key,val])=>'<dt>'+key+'</dt><dd>'+val+'</dd>').join('')+'</dl></div>'
+ }
+}
+function addRoute(parent,name,i,caption){
+ const b=document.createElement('button')
+ b.className='inlineLink';b.textContent=caption
+ b.onclick=()=>jump(name,i)
+ parent.append(b)
+}
+function crossLinks(){
+ const panel=$('.jumps')
+ if(page==='Advanced'){
+ const i=skillCase[index]
+ if(routes.Advanced[index][0]!=='Projects')addRoute(panel,'Projects',i,'Case / '+projects[i][0])
+ }else if(page==='Security'){
+ const i=records[index][6]
+ if(routes.Security[index][0]!=='Advanced'||routes.Security[index][1]!==i)addRoute(panel,'Advanced',i,'Tools / '+skills[i][0])
+ }else if(page==='Projects'&&inside){
+ const next=[1,0,3,2][index],i=caseSkill[index]
+ if(routes.Projects[index][0]!=='Advanced')addRoute(panel,'Advanced',i,'Skills / '+skills[i][0])
+ addRoute(panel,'Projects',next,'Related / '+projects[next][0])
+ }
+}
+
 function renderDetail(){
+ workbench()
  const [label,value,title,summary,desc,tokens,url]=current()
  const detail=$('.detail')
  let intro=value,heading=title,body=summary,extra='',before='',status=label
@@ -479,46 +1004,68 @@ function renderDetail(){
  }else if(page==='Security'){
  intro='Response phase 0'+(index+1)+' / 05'
  before='<div class="path" style="--fill:'+index*20+'%" role="group" aria-label="Investigation phases">'+steps.map((s,k)=>'<button aria-pressed="'+(index===k)+'"><b>0'+(k+1)+'</b>'+s+'</button>').join('')+'</div>'
- extra='<p class="body">'+desc+'</p><div class="inspector"><b>'+review[index][0]+'</b><p>'+review[index][1]+'</p></div>'+tokenList(tokens)
- status=steps.slice(0,index+1).join(' / ')
+ extra='<div class="inspector"><b>'+review[index][0]+'</b><p>'+review[index][1]+'</p></div>'+tokenList(tokens)
+ status=records[index][2]+' · '+phaseLinks[index]+' / '+steps[index]
  }else if(page==='Boot'){
  intro=summary;heading=label;body=title
  const [start,end]=years[index]
- extra='<div class="years" aria-label="Timeline by year">'+times(7,i=>'<div class="'+(2021+i>=start&&2021+i<=end?'lit':'')+'" style="--delay:'+i*55+'ms">'+(2021+i)+'</div>')+'</div><p class="body">'+desc+'</p>'
+ extra='<div class="years" role="group" aria-label="Inspect overlapping milestones by year">'+times(7,i=>'<button class="'+(2021+i>=start&&2021+i<=end?'lit':'')+'" aria-pressed="false" style="--delay:'+i*55+'ms">'+(2021+i)+'</button>')+'</div><p class="body">'+desc+'</p><div id="overlap" class="inspector" aria-live="polite">Select a year to compare roles.</div>'
  if(index>0)extra+='<button class="action" id="newer">Next milestone</button>'
  status=summary+' / '+label
  }else if(page==='Projects'){
- intro=title;heading=label
+ intro=caseIds[index]+' / '+title;heading=label
  extra=diagram(index)+tokenList(desc)+'<button class="action" id="caseOpen">Open case study</button>'
  status=label+' · '+tokens.length+' stages'
  }else{
  intro=url?'Public profile':'Not linked'
  before=networkMap()
- extra=(desc?'<p class="body">'+desc+'</p>':'')+(url?'<a href="'+url+'" rel="noopener noreferrer" target="_blank">Visit '+label+' (new tab)</a>':'<p class="body">This profile is not linked yet.</p>')
+ extra=(desc?'<p class="body">'+desc+'</p>':'')+(url?'<a href="'+url+'" rel="noopener noreferrer" target="_blank">Visit '+label+' (new tab)</a>':'<p class="body">Profile not linked.</p>')
  status=label+' / '+(url?new URL(url).hostname:'No public URL')
  }
  detail.innerHTML='<div class="tagline" aria-live="polite">'+intro+'</div>'+before+'<div class="enter"><h2>'+heading+'</h2><p class="body">'+body+'</p>'+extra+'</div>'+related()
- bindLink()
+ bindLink();crossLinks()
  statusLine(page+' · '+status)
  if(page==='Advanced'){
- all('.probe').forEach((b,k)=>b.onclick=()=>inspect(k))
+ all('.probe').forEach((b,k)=>b.onclick=()=>{inspect(k);fit($('.inspector'))})
  inspect(0)
+ }
+ if(page==='Boot'){
+ all('.years button').forEach((b,k)=>b.onclick=()=>{
+ const year=2021+k
+ all('.years button').forEach((el,n)=>el.setAttribute('aria-pressed',k===n))
+ const list=$('#overlap')
+ list.innerHTML='<b>'+year+' / Career & education</b>'
+ years.forEach(([start,end],i)=>{
+ if(year<start||year>end)return
+ const item=document.createElement('button')
+ item.textContent=timeline[i][0]+(index===i?' · Selected':'')
+ item.disabled=index===i
+ item.onclick=()=>{select(i);reveal($('.detail'))}
+ list.append(item)
+ })
+ fit(list);statusLine('Boot · Timeline inspected / '+year)
+ })
  }
  if(page==='Boot'&&index>0)$('#newer').onclick=()=>{select(index-1);reveal(detail)}
  if(page==='Projects')$('#caseOpen').onclick=()=>openCase()
  for(const selector of ['.map button','.path button'])all(selector).forEach((b,k)=>b.onclick=()=>{
- if(k!==index){select(k);all(selector)[k].focus({preventScroll:true})}
+ if(k!==index){select(k);reveal(all(selector)[k])}
  })
 }
 function select(i,focus=false){
  const list=all('.row')
  index=(i+list.length)%list.length
  list.forEach((b,n)=>{b.classList.toggle('sel',n===index);b.tabIndex=n===index?0:-1;b.setAttribute('aria-current',n===index?'true':'false')})
- if(focus)list[index].focus()
+ if(focus&&page==='Main'){fit(list[index]);list[index].focus({preventScroll:true})}
  if(page==='Main'){
  const [label,,dest]=overview[index]
  statusLine('Overview · '+label+' / '+dest)
- }else renderDetail()
+ }else {
+ const staying=focus&&single&&$('.detail').contains?.(document.activeElement)
+ renderDetail()
+ if(staying)reveal($('.detail'))
+ else {fit(list[index]);if(focus)list[index].focus({preventScroll:true})}
+ }
 }
 function activate(i){
  if(i!==index)select(i)
@@ -535,46 +1082,77 @@ function setStage(n,focus=false){
  const note=caseNotes[index][stageIndex]
  $('#caseDiagram').innerHTML=diagram(index,stageIndex)+'<dl class="sample enter">'+note.map((text,i)=>i%2?'<dd>'+text+'</dd>':'<dt>'+text+'</dt>').join('')+'</dl>'
  $('#previous').disabled=stageIndex===0
- $('#next').textContent=stageIndex===parts.length-1?'Project list':'Next stage'
+ $('#next').textContent=stageIndex===parts.length-1?(trail.at(-1)?.inside?'Prior case':'Project list'):'Next stage'
  statusLine(projects[index][0]+' · '+(stageIndex+1)+' / '+parts.length+' · '+heading)
- if(focus)all('.stages button')[stageIndex].focus()
+ const control=all('.stages button')[stageIndex]
+ if(focus){fit(control);control.focus({preventScroll:true})}
+ else fit(document.activeElement)
 }
 function openCase(n=0){
- inside=true
+ inside=true;sheet=0
  const [name,,type,desc,tools,parts]=projects[index]
- screenEl.innerHTML=`<article class="case enter" tabindex="-1"><div class="line"><button class="back">Project list <kbd>Esc</kbd></button><div class="crumb">Projects / Case study</div></div>
+ screenEl.innerHTML=`<article class="case enter" tabindex="-1"><div class="line"><button class="back">${trail.at(-1)?.inside?'Prior case':'Project list'}</button><div class="crumb">Projects / ${caseIds[index]}</div></div>
  <div class="caseGrid"><div><div class="tag">${type}</div><h2>${name}</h2><p class="body">${desc}</p>${tokenList(tools)}<div id="caseDiagram"></div></div>
  <div><div class="tagline">Investigation stages</div><div class="stages">${parts.map(([h])=>'<button>'+h+'</button>').join('')}</div>
  <section id="caseBody" aria-live="polite"></section><div class="caseControl"><button class="inlineLink" id="previous">Previous</button><button class="inlineLink" id="next">Next stage</button></div>${related()}</div></div></article>`
- $('.back').onclick=back;bindLink()
+ $('.back').onclick=back;bindLink();crossLinks()
  all('.stages button').forEach((b,k)=>b.onclick=()=>setStage(k))
  $('#previous').onclick=()=>setStage(stageIndex-1,true)
  $('#next').onclick=()=>stageIndex===parts.length-1?back():setStage(stageIndex+1,true)
  setStage(n);hints();reveal($('.case'))
 }
 function show(name,i=0,focus=false){
- page=name;inside=false;index=i
+ page=name;inside=false;index=i;sheet=0
  tabs.forEach((b,k)=>{const active=names[k]===name;b.setAttribute('aria-pressed',active);b.tabIndex=active?0:-1})
  const [title,intro,items,caption]=pages[name]
  screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator profile</div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
- `<div class="split explorer enter"><section class="pane ${name==='Boot'?'history':''}"><div class="tag">${name} / ${caption}</div><h2>${title}</h2><p class="body">${intro}</p><div class="sectionLabel meta">${caption}</div>${rows(items)}</section><section class="detail" tabindex="-1" aria-label="Selected item"></section></div>`
+ `<div class="split explorer enter"><section class="pane ${name==='Boot'?'history':''}"><div class="tag">${caption}</div><h2>${title}</h2>${rows(items)}<div id="workbench"></div></section><section class="detail" tabindex="-1" aria-label="Selected item"></section></div>`
  if(name==='Main')setupArt()
  all('.row').forEach((b,n)=>{
  b.onclick=()=>activate(n)
  b.onfocus=()=>{if(n!==index)select(n)}
  b.onpointerenter=e=>{if(page==='Main'&&e.pointerType==='mouse'&&!document.activeElement.matches('.row'))select(n)}
  })
- select(i);hints()
+ select(i);hints();fit()
  if(focus)tabs[names.indexOf(page)].focus()
 }
 function reveal(el){
+ fit(el)
  el.focus({preventScroll:true})
- if(innerWidth<=780||el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
 }
+const commands=new Map([['about','Main'],['main','Main'],['skills','Advanced'],['advanced','Advanced'],['security','Security'],['boot','Boot'],['projects','Projects'],['network','Network']])
+function toggleConsole(open){
+ screenEl.hidden=open;$('#pager').hidden=open||total<2;$('#return').hidden=open||page==='Main';$('#consolePane').hidden=!open
+ $('#consoleKey').setAttribute('aria-expanded',open)
+ if(open)$('#cmd').focus()
+ else {fit();$('#consoleKey').focus()}
+}
+$('#consoleKey').onclick=()=>toggleConsole($('#consolePane').hidden)
+$('#closeConsole').onclick=()=>toggleConsole(false)
+$('#commands').onsubmit=e=>{
+ e.preventDefault()
+ const input=$('#cmd'),cmd=input.value.trim().toLowerCase()
+ input.value=''
+ if(commands.has(cmd)){
+ const dest=commands.get(cmd)
+ trail.length=0;toggleConsole(false);show(dest,0,true)
+ $('#feedback').textContent='Opened '+dest+'. Type help for commands.'
+ }else{
+ $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.30 / '+page:
+ (cmd==='help'?'Commands':'Unknown command. Try')+' · about / skills / security / boot / projects / network / version / help'
+ input.focus()
+ }
+}
+
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
  if(post){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish(true)}return}
  const target=e.target
+ if(!$('#consolePane').hidden&&e.key==='Escape'){e.preventDefault();toggleConsole(false);return}
+ if(target===$('#cmd')||target===$('#closeConsole')||target.closest('form')?.tagName==='FORM')return
+ if(!$('#consolePane').hidden)return
+ if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();displaySheet(sheet+(e.key==='PageDown'?1:-1),true);return}
+ if(e.key==='/'){e.preventDefault();toggleConsole(true);return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
  trail.length=0;show(names[(names.indexOf(page)+(e.key==='ArrowRight'?1:-1)+names.length)%names.length],0,true)
  }else if(e.key==='Escape'&&page!=='Main')back()
@@ -592,7 +1170,7 @@ tick();setInterval(tick,1000)
 function finish(focus=false){
  clearInterval(timer);post=false
  $('#post').hidden=true
- for(const el of all('header,nav,main,footer,#trace'))el.inert=false
+ for(const el of all('header,nav,main,footer,#trace,#consolePane'))el.inert=false
  try{localStorage.setItem('ah-boot-v2','1')}catch{}
  if(focus)tabs[0].focus()
 }
