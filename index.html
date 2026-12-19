@@ -1827,7 +1827,7 @@ const ASCII_PORTRAITS = {
 // POST renderer. Measure the browser's actual typeface, not a nominal 1ch ratio.
 function mountIdentity(){
  const cfg=ASCII_PORTRAIT_CONFIG
- if(!cfg.enabled||reduced.matches)return
+ if(!cfg.enabled)return
  const panel=$('#post'),pair=$('#post .bootPair'),frame=$('#post .identityScan')
  const pre=frame.querySelector('pre'),consoleEl=$('#post .bootConsole')
  const source=ASCII_PORTRAITS[cfg.columns+'x'+cfg.rows]||ASCII_PORTRAITS['120x60']
@@ -2038,15 +2038,22 @@ function startPost(){
   const exit=fraction((ms-BOOT.duration+BOOT.fade)/BOOT.fade)
   if(exit)panel.style.opacity=1-exit*exit*(3-2*exit)
  }
- paint(0)
+ if(!reduced.matches)paint(0)
  releaseIdentity=mountIdentity()
  rows=(frame.querySelector('pre').textContent.match(/\n/g)||[]).length
  const start=performance.now()
+ let still=false
  function advance(now){
   if(!post)return
   const elapsed=Math.max(0,now-start)
-  if(elapsed>=BOOT.duration||reduced.matches){finish();return}
-  if(elapsed-previous>=32){previous=elapsed;paint(elapsed)}
+  if(elapsed>=BOOT.duration){finish();return}
+  if(!still&&reduced.matches){
+   // Keep the boot screen on every visit, without motion or flicker.
+   still=true
+   paint(BOOT.duration-BOOT.fade)
+   counter.textContent='SYSTEM READY'
+  }
+  if(!still&&elapsed-previous>=32){previous=elapsed;paint(elapsed)}
   timer=requestAnimationFrame(advance)
  }
  timer=requestAnimationFrame(advance)
@@ -2059,21 +2066,13 @@ function finish(focus=false){
  releaseIdentity?.();releaseIdentity=null
  $('#post').hidden=true
  for(const el of all('header,nav,main,footer,#trace,#consolePane'))el.inert=false
- try{localStorage.setItem('ah-boot-v2','1')}catch{}
  if(focus)tabs[0].focus()
 }
 show('Main')
-let visited=false
-try{visited=!!localStorage.getItem('ah-boot-v2')}catch{}
-// Open index.html#boot to preview the sequence again without clearing site data.
-if((visited&&location.hash!=='#boot')||reduced.matches)finish()
-else{
- for(const el of all('header,nav,main,footer,#trace'))el.inert=true
- $('#post').hidden=false
- $('#post button').onclick=()=>finish(true)
- startPost()
-
-}
+for(const el of all('header,nav,main,footer,#trace'))el.inert=true
+$('#post').hidden=false
+$('#post button').onclick=()=>finish(true)
+startPost()
 </script>
 </body>
 </html>
