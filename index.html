@@ -798,6 +798,75 @@ main .instrument[data-id="4"] .dial button{padding-inline:3px}
 main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* POST / simulated forensic workstation. The console reserves four lines. */
+#post{align-items:center;padding:clamp(10px,3.5vmin,54px);isolation:isolate;--post-gap:clamp(22px,4vw,74px)}
+#post::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#020d3308 2px 3px)}
+#post .bootPair{min-width:0;display:flex;align-items:center;justify-content:center;width:100%;gap:var(--post-gap)}
+#post .bootConsole{min-width:0;width:min(100%,52ch);font:400 clamp(1rem,1.48vw,1.375rem)/1.18 var(--mono)}
+#post .bootRail,#post .bootFoot,#post .bootPhase{display:flex;align-items:center;justify-content:space-between;gap:1ch}
+#post .bootRail{border-bottom:1px solid var(--line);padding-bottom:.65em;color:var(--cyan);font-size:.9em}
+#post .bootRail span+span{color:var(--muted)}
+#post .bootPhase{margin:1em 0 .8em;color:var(--amber)}
+#post .bootPhase span+span{color:var(--cyan)}
+#post .bootLog{display:grid;grid-template-rows:repeat(4,1.38em);line-height:1.38}
+#post .bootLog div{display:flex;align-items:center;gap:1.5ch}
+#post .bootLog span{color:var(--cyan);width:8ch;flex:none}
+#post .bootLog .roleLine{color:var(--amber)}
+#post .roleLine.current::after{display:none}
+#post .bootLog .current{color:#fff}
+#post .current::after{content:"";width:.75ch;height:.85em;background:var(--amber);animation:postBlink .54s steps(2) infinite}
+@keyframes postBlink{50%{opacity:.18}}
+#post .bootReadout{color:var(--cyan);margin:1em 0 .55em;white-space:pre;font-size:.9em}
+#post #meter{width:100%;height:6px;transition:none;clip-path:inset(0 100% 0 0)}
+#post .bootFoot{color:var(--muted);font-size:.85em}
+#post button{font:inherit;color:var(--muted);padding:12px 0}
+#post button:hover,#post button:focus-visible{color:var(--amber)}
+#post .identityScan{position:relative;flex:none;aspect-ratio:1;width:var(--size);
+ max-width:min(48%,74dvh);overflow:clip;pointer-events:none;color:var(--cyan);
+ transform:translateX(var(--shift,0px))}
+#post .identityScan pre{position:absolute;inset:0 auto auto 0;margin:0;padding:0;
+ width:max-content;white-space:pre;word-break:normal;overflow-wrap:normal;
+ font:32px/1 Consolas,"Liberation Mono","Courier New",monospace;
+ font-synthesis:weight;font-variant-ligatures:none;font-kerning:none;
+ font-feature-settings:"liga" 0,"calt" 0;transform-origin:0 0}
+#post .identityScan::after{content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(transparent 0 2px,#020d330e 2px 3px)}
+#post .facePass,#post .sectorScope{position:absolute;inset:0;width:100%;height:100%}
+#post .facePass{clip-path:inset(0 0 100%)}
+#post .scanHead{position:absolute;left:3%;width:94%;height:1px;opacity:0;
+ background:linear-gradient(90deg,transparent,var(--cyan) 28% 72%,transparent);box-shadow:0 0 8px #a9ecff80}
+#post .sectorScope{font-family:var(--mono);color:var(--cyan);overflow:visible}
+#post .phaseIn{animation:reveal .1s ease-out}
+#post .verified{color:var(--amber)}
+@media(max-width:900px){
+ #post .bootConsole{font-size:1rem;width:min(100%,46ch)}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #post .bootPair{flex-direction:column;gap:clamp(12px,3.5dvh,32px)}
+ #post .bootConsole{width:min(100%,42ch);font-size:clamp(.875rem,4.18vw,1.0625rem)}
+ #post .identityScan{max-width:min(55%,37.5dvh)}
+ #post .bootLog div{gap:1ch}
+ #post .bootRail,#post .bootFoot{font-size:.88em}
+}
+@media(max-width:700px){
+ #post .bootLog .roleLine{font-size:.96em}
+ #post .bootLog .roleLine span{width:8.35ch}
+}
+@media(max-width:360px), (max-width:680px) and (orientation:landscape){
+ #post .bootLog .roleLine span{display:none}
+ #post .bootLog .roleLine{font-size:1em}
+}
+@media(max-height:440px){
+ #post .bootPhase,#post .bootReadout{margin:.5em 0}
+ #post .bootConsole{font-size:.9rem}
+ #post .bootRail{padding-bottom:4px}
+ #post button{padding-block:7px}
+}
+@media(max-height:235px){
+ #post .bootRail,#post .bootReadout{display:none}
+ #post .bootPhase{margin:2px 0}
+}
+
 </style>
 </head>
 <body>
@@ -807,7 +876,21 @@ main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
 <main id="screen"></main>
 <div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
 <section id="consolePane" hidden aria-label="Portfolio command line"><form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="40" placeholder="Type help"><button class="smallkey" type="submit">Run</button><button class="smallkey" type="button" id="closeConsole">Close</button></form><output id="feedback">Type help for commands.</output></section><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
-<section id="post" hidden aria-label="Initialization"><div class="brand">AH / FORENSIC BIOS &nbsp; v2.50</div><p></p><div id="meter"></div><button>Skip initialization [Esc]</button></section>
+<section id="post" hidden aria-label="Initialization">
+ <div class="bootPair">
+  <div class="identityScan" hidden aria-hidden="true">
+   <div class="facePass"><pre></pre></div><div class="scanHead"></div>
+  </div>
+  <div class="bootConsole">
+   <div class="bootRail"><span>AH / FORENSIC BIOS  v2.50</span><span>SIMULATION</span></div>
+   <div class="bootPhase"><span id="bootTitle" role="status"></span><span id="phaseNo"></span></div>
+   <div class="bootLog"></div>
+   <div class="bootReadout" aria-hidden="true"></div>
+   <div id="meter" aria-hidden="true"></div>
+   <div class="bootFoot"><span id="bootTime" aria-hidden="true"></span><button>Skip initialization [Esc]</button></div>
+  </div>
+ </div>
+</section>
 </div>
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
@@ -815,7 +898,8 @@ const profile={
  name:'Arthur Henrique',role:'Senior Incident Response Analyst',
  summary:'Endpoint, cloud and identity investigations. Digital forensics and SOC automation.',
  github:'https://github.com/Arthu133', linkedin:'https://www.linkedin.com/in/tzndias/',
- tryhackme:'', hackthebox:''
+ tryhackme:'https://tryhackme.com/p/arthutreze',
+ hackthebox:'https://ctf.hackthebox.com/user/profile/1065118'
 }
 const overview=[
  ['Current role','Wabtec','Boot',0],
@@ -1710,11 +1794,269 @@ document.addEventListener('keydown',e=>{
  else return
  e.preventDefault()
 })
+// ASCII PORTRAIT SETTINGS
+// EDIT THIS SECTION TO CUSTOMIZE THE PORTRAIT
+const ASCII_PORTRAIT_CONFIG = {
+ enabled: true,
+ width: "18vw",         // CSS length. Bounds below are in pixels, before scale.
+ maxWidth: 280,
+ minWidth: 160,
+ scale: 1.25,           // 1 returns to the original size, including tablet and mobile.
+ columns: 120,          // Use a pair: 80x40, 100x50, 120x60, 160x80 or 200x100.
+ rows: 60,              // Unsupported pairs fall back to the original text.
+ opacity: 0.85,         // 0 to 1
+ glow: 2,               // Screen pixels. 0 disables glow.
+ fontWeight: 700,
+ letterSpacing: 0,      // Extra spacing in em, independent of resolution.
+ animationDuration: 870, // Milliseconds within the identification stage.
+ position: "left",      // "left" or "right" on wide screens
+ offsetX: 0,            // Signed pixels. Negative moves left within the free space.
+ mobileEnabled: true
+}
+
+// ASCII portrait data. The master is verbatim portrait.txt, including its last LF.
+// Rebuild the other sizes with regenerate_portrait.py and the original photo.
+const ASCII_PORTRAITS = {
+  "120x60": "                                                          ..                                                            \n                                                  ___\\+va>^/\u003c>\\/;/\\__                                                   \n                                              ;cc?*\\~^-.''.\"~:''..\"\"^\u003c\u003c;;/.                                             \n                                         _\u003caf?^' :' ............-::,,.'-:\"r>.                                           \n                                       vZ\",  ...>~:~\\,.~..'..'.. .... -,,~.,?>>:                                        \n                                     _v?',:..-.:: .:;~.,-_^^-,~;,,'......~;;..'^l>                                      \n                                  .\u003cvr::,,-:-~.,,  ..,..'.\"; ..-~\"~.::'...,~..'.:/v\\.                                   \n                                 .a;.~',-::...~':,-...-.~^'  ..--..,\u003c/,-. .':~- -~,\\?>.                                 \n                                /Y~:~_ .~-:~'.'.   ';:...\\;-_:_    .:,~-. ........'~-^l>_                               \n                               \\c,'~;\\:-:     .__...,-.     :Y/::.  .:'    ...-' .:\"'.-,?/                              \n                              ;X: .\".   ;/   /m@B@@@@@@@@@@p>)Z@Zwcc>\\_...  ...  -''''-.:Z.                             \n                             _B#;.-'  .@@B@@QQ@@@@@@@@@&&O@QQ@@@BB@&&@pXx\u003c^\\\u003c;     .,.. .rOc                            \n                          ._ ;%^'- , _BBBUbU&O&OO&@@@@@@O&@&pmmUUUU0&&@@bI?c%Cvcc.  :_-- \\vv                            \n                          Zj'~r;..,::@MB@UOOp8Oq&@O@@&OO&@@dUU#UbmUZZOUZZCaxi%IwqC;.,:,,  _\\Y                           \n                         iZB0\u003c';;: _?U@@&&OOUU0O&OO&O&&ZmmXZUUdUXXUZZZZXa%CC%C%zwC?,:;-   ^l>                           \n                        .cB>-''''.,\\rZ&@@OUdpUUOmmUZawwwIwIZZwCCwCwwCI%cl%z%%%C%CY):.:r. .:c:                           \n                        w@;.:-'r\\ '/^a@@@UUpU8UZawXZZZC%%CcCXZw%wCCICwwcclcl%%czxC?..~\\. .,c~                           \n                         \\c\\^~,:: ./~qB@&O@@&O&@@@@&&&U&wC%IXqUqOU&&&@@B@@@@pCx%Cw>..~:..'^l                            \n                           :$;- -:~ \\@B@@@BBB@@B@B@@BBBBQpO&OO@@QBMBW#Cf^^>YYl?lIOX  \\,._,**                            \n                           :C,?.''  @BBBBX?^\"   ' ..\"*&BU@M@&OBB@U/:            .XX. .-'^~c'                            \n                           ~c:~\\;  %@BQB               ^m@B&U&@@MC:     .-+uqkc; \\]\\  '.^/Y                             \n                             ?)\"~  @@B@r x@@BI>/c\\;\\c.:%XOB@@@@Zv,  :vYY%\\,.^O@@&ccX> .'\\(                              \n                              :x_. @@@@qBMB\u003c .;>*.  .Yr \"ZBB@MO\"  .@U?tqr .   ?XZwlX8 .,//                              \n                               ?*  QB@&@OY~  Zp Y ~@j.&^ ?IBBMw   O\u003c@@@\" _@B+  .\u003clzXZ .,^\\                              \n                                \\. Z@O&&wr,  lMW>;M?\"\u003cc>:\u003cw@@@%.  \"+ccZl;,' _:\\/\\\u003c%aC  . \"cuc_                          \n                                i: Z@qUUC%XZaaZq&aX>\"~^,\u003cp@@@@&X.  '>v%%%?>?v%%%>\u003cv%Z,.;m@B>\\Z                          \n                         :@B&&@@@m/ZUXXZ%IZZXZXZwlz(ccoXZ@@@B@@?\" .\\>Iw%Yz%%%%%C\u003ccc?ww,'Z~).@B                          \n                         ?/\\q@BBBQCXZXwwIwXZZZUqq&Od@@XIUZZ&@@&\\,  :UZa&O#X%YxYx/(cl%Z   \u003c@/Zk                          \n                         *ZX@B@B@Xz%wXwaZZmZZZmU8U@BB@X%vYZO@B@Xr.  zB@&mUZ%z?ll?c?rvY;  a&>v>                          \n                          I@w@@@\"]&cXZwXXZZ#Zm#pU&&@Q@Z%\\x%&BQB@%\\.  dB@#mX%xlzv\u003ccc>%~'j v@C%-                          \n                          .@w@B\u003c.BBC%aCUZXZUmZUU8@@@&@UX@@@@@BBBOc/z \"&OZZZX%vvl\u003c?ll/ *Y ~BC[                           \n                           ]m@B/aZB@CxCXZXZXZZUUU&@@O&@h\".;UZIC*  :~ ;@BUZaa%z?/>>>?  ;_\\lBC.                           \n                            Xd@^OXw@%?xZZUddpmZ#q&@@O@@BmclQB&u;  ;x&U@@@0%]x???\u003c?%, .?@McZ>                            \n                             /@0&B&Qp%lZa#OdZZ#dO@@@@BBBl. \":Uh'   vWXZZU&Z%i??\u003c\u003c>l .vcqw@r                             \n                              'a@BC%BalXdZZZXU&U@BU*';\"^     \\&;      .. ^%$C?\u003cr??c~:\\\u003c#~                               \n                                :>Z/\\0@IdppXZU&@BX   \\   ./q@MBBm_ _       ]%c(\u003c?v>'                                    \n                                       #mUqUmZO&B: .  '.':\",.   .:.'.../_ .)%\u003c>?lvr                                     \n                                       ~&&pZZZmq@@k@@M@wwj}wZj\u003c(>lvxwwB@d&wI%\u003c?lL>,                                     \n                                        ]ZO&UZZZ&OU&@@QBBQBBMB@@B&%CaXwxv%???>?Y\">                                      \n                                         0ZUd0UXXXZ0XZmZUqX%xan>??cv%%c???\u003c\u003cll%':r                                      \n                                         !$ZZZUXZZZZCJZa]dOU%XXz?vxC%xvl\u003cc??wx  /r                                      \n                                         .UZXwZXZZZZwXaa&@IJXUUXwwCZZ%lvx%Cwl. ,rr                                      \n                                          ZUmawwCCawIaZZ@O@&@@X@Od[C%x??cxt\"..'\"c>                                      \n                                          88UXZXuzvl?%U8UOOXZ@@&ZXczzxv\u003c>~.. ,~^l>                                      \n                                          ?OmZXZZXw%%ll%CaZXZYIZaalJCl>- .'..~\\?Yr                                      \n                                          +ZXXXXm&UZdpZ%>^*\"^^-\"\"^*'' ..'''.,>/\u003clr                                      \n                                          ?XXXXdUOmZU&&@@pCo>~. _. .-',::~^\\?cc?lr                                      \n                                          ?CXZUd8mZXZdUOW@@@mp@$Zx^/^^\\r>?z%x??r?*                                      \n                                          ?wXZmZZZZZXZZmO0U&@MBmCl>^'~cawwC%%l\u003cr/\u003c                                      \n                                        _>%%wZX#UOZUZwwX#UU&@O%%??\":~vZwCnwCCl?>r>_                                     \n                                    ./wC;cx%ZZmZU&%UUZZXZUUOdClc(c;;\\CZXaCwCY?>\\^\\~c;_                                  \n                                .~/lzZ&>~c\u003caXXZZZO&ZXawXwCCCxzz???~/%UZwCz%Yxr\\/\"~:C Xr,                                \n                            -/\u003c\u003cc>xwwX&}'\\?%CawwZZX#XXwwCCx%%Y%%\u003c*^lXZZY]????>\u003c^\".:,.jl;~;,                             \n                      .,~^?>///rz\u003ccC%CZB ^?%%CaIaaaw%%%w%%C%%%%%v\u003c>%XwZx?/r\u003c>\u003c>^;.'.@C>//>\\,';-.                        \n                 .:/\u003c?^^^/\u003c>\u003c\\\"\\%>\u003cClYaO;'?Y%Y%%%C%%%%%vvxvxz%vl?cII%Cv?>//>>/\\\"~ .cZ?\\\\cxr. ,\\>;_'.                    \n            .-^>/\":\\/;-~/r??\u003c\\:~v?\u003cl?v%C& .rvvxYzz%%%%zx>r///\\\\\\\\\u003cCCv?\u003c\\\\r//^\"~~. xYr//vz?^  >,;cr  '-..                \n     ..-~\\\\\"-:~;;^\\/\",';/\\>>r/~:^rr>??czwz  >xxxcl???lcc\u003cr?r????(xa%r\\/\";^^^~'\"~+c\u003c//r\u003c\u003c?\u003c\"  :>/\\?~ .,..''.             \n,:;^\\:,:~\"\\^'.:\"\"^^/; ,/\\/\\r\\\"~;\"\\//r\u003c\u003c?c%a  cvzzxvvx?>r\u003c\u003c?\\\u003c>\\\u003czuwc^~~,:r>\u003c: \\al>/\\\\r/\\>?^   /\u003c>?^  '~'',''.'.         \n~~~::..:~^\\^..;/\",;\u003c\\ ;*;~//^\"~;;;;^\\\\\\rr?xa\\ :>?lvlz%\u003cr>\\////>vv%%/~~~\\\\?/.~ol>/\\/\\^,~/\\\u003c^.  ~\\>>\\.  .~:::~.   ...     \n:'~^;.  -^\\/'.^^- ~\u003c* :>rr/\\^;\"\";;;;^\\/\u003c/;\\??v;' -~\\??\\^^//\u003ccvl/?v\\;~:''_/\\\u003c?*\\//;~:~ '/\\*\\   :^r>\\,   ':~~\\^~-.   ...  \n",
+  "80x40": "                                      ;;                                        \n                               _-,'''-,--'.',,-__;                              \n                           _'. -~:;-,'''''',-,',-.,_                            \n                         _,;--,_,,:_,'__,---' .'-;-.',                          \n                       .,:;:-,--,''''_:-.'__-~:,.'-_,_;;:                       \n                     ;'\"\"-,,,.       .'._'   ,_,  .'''-;_-_                     \n                     .~;-':- ->|lllciii\\rli?*\":'.     ,-,-'~                    \n                   \"\u003c>_ .\\awoed8#B$$B#M0qk0kqXwCr*+^,'  ''-!/                   \n                 -*^+~'')XOOOO08M#$B#WM0dpXXqOQbatcvcl+,,,-\"\u003c~                  \n                 tc+~,.\"Yd&0dpqbO000bpXmewwwwww%aLJYJLt^-_.'^^                  \n                ^)\u003c~;,,+zd&OpmmmmZmeaCvYaoaLYzCCCYLULYc^-~',:\"                  \n                 ~*:;-,\"Yk&M888&&&8kpwJLwZXXpbkqZpX%JYv\"_;,,:\"                  \n                  \"\":- *ZM@Qp%owo%wq0OOkO&W0XUc?^\u003c?>*)Y+,__:;                   \n                  ,,^,,LQWz!!*_'.'':lm&&&#&a^ '_:;!ir\u003c(?.';^\"                   \n                   >,.^p&OaZwl\u003c\u003c+~^+\u003czbWBOC^^)lc/\"*tmeYY!,;*                    \n                      ^mQW&%>+|\u003c;\\!/?>vb&o:~i%m(\"(!,^iCoi_,,                    \n                      ~adOmz\\i%oYCr!\u003c?Jk&Z?_^|Jxr\u003c!r)rlY):^(c!^                 \n                 >lJwLxoeeLJoeeXeJclcUb#$kl-:!cLLCYLJcivx!\\xcxt                 \n                 !ZWBMXwewUUwmZZpbQkwUe0Wbc:_ceddZaCvi|lx!-)CYi                 \n                 !wWkaaawweZXXXpb&#8ZaeO$#Xi;\\pObZUxc|||)>;)%c^                 \n                  tOLLmeoawmZmmZkMMQZLUdOdLr?_Ydpmazi\\\\r;^\")w\\                  \n                   J%XbqUL%ZpXXpOWBWOCiLL)-'?xXQk%zi\\?\\^,/YaY                   \n                   !xpdkwawXqpqk&Qpmw)~^)|;.^cxCLoY|/?r~^vwx                    \n                     rr|UComZZqQp/:_. -/z%c;     >cirr);                        \n                          ceZZpQei((/>\u003c\\r!!!>\u003c\\ir?()ri?                         \n                           zZXZqO08MQdmmeaULLaewUv)r(\\\"                         \n                           /oXZZZpXZeeZe%JvvCJCl)\\(i\u003c*~                         \n                           *vwmmmeoaoww%wwUYJLztcvc\u003c_>\"                         \n                            cwwaYCxYebkOQQOeYCvi(\\~,;?\"                         \n                            (wmwaLYYLa%%oaaJvc)*,. _>)^                         \n                            !aZXpXZXmLv(\u003c~~\"~:,''-~\u003c\\(^                         \n                            \u003cJmXpXXqOQOXoJx\\^;\">/(li)\\;                         \n                            rUZXXZmmXdkQM0wc\u003c*)zCYYcr?\"                         \n                        \u003c)~/v%ZXpZewmmeZmJc/+/CaLYzi\\!+~;                       \n                     ~>(oL>rtUweXqpmeoLLYxi?/zoLxclr\u003c^~~>i-                     \n               -_~\">?riCwm!?iYLJaeme%ULLaUv\\(Jaxr?!!+;-,|v?!^.,.                \n           :\"^~~+!!>/))ixZ|\u003c(tCYJLaaJxctvt|r|cc(/!\u003c>^_.)Y((|>,~*~'.             \n    ,:~__:~^>^:^!/?+^!?\\)za+*)cxxtttlr/???/ivi/++>*;::rcrrr/~.\">\\^ ,...         \n_::--~*~_;~^+;;^>?!*~^+\u003c?\\tz*^\\(ill|\\/???/(vc?^~*+;:\\c(!!\u003c!!~ :>!+''_-,,        \n:;_',~+~:\"_;*_\"*>?\u003c^\"~~^\u003c?!)t/\"~*!))?!!\\)(ic\\^;;*>!(|/>^;;\u003c!\" ,*?>- ,:~^;,.     \n",
+  "100x50": "                                                ~~                                                  \n                                         -,,'.-,,--'. .''-                                          \n                                   __-  __,----,-,,,,-___,..' -*                                    \n                                 ,,'.',~~:~~-,''''''..'''.,_;_' ',                                  \n                               _,;~_-,'_''-:_,,-~_,-__-'....'_~-''',                                \n                            - ,;;__,,---,'..'.,-_,.'-__-;~-,..---,_;;;_                             \n                           ,';~--_:_,,, ...'..,~-',.   ';~:-. ',,''-:;__:                           \n                           '~\"\"_,'    .,,,-_-'.,,,\"*:,   ''     .'. -;_-,.;                         \n                         _-;;-'.;\u003c*:\"\\xoweeeeweeoCcY%Lxi)?*:-,..   ',,',--*>                        \n                        :/?^,  \u003cLmXZXqO&#B$@$B#M&Qkk0QObdpmLi!>!*--. .'.'_/r^                       \n                      -*\"*^-..!odOkkkOQ8M#B$B#WWM0bqpXXqkQQqatictcl/:.,,-_^!~                       \n                     ^v?*^:'.\"xZ080bddbOQ8MM&QOOkpZmmeemmXXm%LYCCCYC);--'.,**~                      \n                    _Yc)*:-.->xZQ&0dXZXpqqqppmoLLao%%ooaLLJYJJJLLLLz|\"-~- ,~\"^                      \n                    ~++\"_~:':+xXQ8kpXZZmmZZmwaYztYa%oaLYzCJYJJLUUJYz(~,~:.-_~\"                      \n                     ;*\":;_'_^zqQ&&&888&MM&QOdZoLUwZppqdk00bpqdXoLYCi;_;-,-_^                       \n                      |;^_-- +eO#@#Qbppdpppb0&0kkbOQMM0dZaxr>\u003c\\/?!)CC\"-:,__:\"                       \n                      _ ~^_ -JbWWLr>~_,,,'__?CwOM&8W#8o(:    ,;**;_?l+ '-~\"~                        \n                       *.:; /p0#J?cxt\\*^\"~~;_!Yp&&MW0m(--*/)/++l%eLcl|; _~*                         \n                         '..(d8&kOkwl!+!+~;>/>rUb#BQL>-?czcc\u003c\"^:/Yw%Jai_:;*                         \n                            )XOMWbY*:i(>_!t*\\\\^/Yb8q\\'>ixbar\")t*':/cYoc;_',                         \n                            ?wq0b%x/?CwUzCc\\?\u003c+(ak&dx~_*)xLvr>*\u003c/\\\\)vY|:;~\\cr*                      \n                          i/iomXeLLaooepeJl\\/rcwO#$8w/,-*)vCzccxYYticxx/+tUxrx                      \n                     :lebQ&dwwwwaYYaeZZmeewe%aomkWBQL!-;/cLeme%aLCc|ltC|^>/zce                      \n                     ^CO$#Mpwwew%a%emZZXqO&#0eLLmOM8mi~'/%dkbp%Jvci||it)__tUlY                      \n                      tpMOJaUawwemZXXXXpbQWWQXaoZQBB0wi\"~Jb0kpwJxci(||(^!:(Zci                      \n                      ?aQazewwoa%emZZmmZb&WMQXwamO&QdL));>mqpXeUzc)\\rr\"~+:(ml\"                      \n                       imLeZbpaLawmZZZmXb&WM8dY(xoUx!,_>>cq0bmLzl)/?\\> ^\\vza)                       \n                        cUpdOdoLaepqqpqkQM#WM8ml)czc^,'?UmpbbmJt)/?/r_;)JXov                        \n                         )aZmdeU%eXpppdO8O%zxv!',_>x/~.'^\u003c\\\\(CLzi\\?\\\\:\"\\Ux                          \n                           />\\LCY%mZmXbQd(_;-  ,*lLm%i;,     -\\l|r\\|/-                              \n                                rJeZmZdQm)r!/>^^+\u003c!>^>*\"^+!)!>\\|)r(i*                               \n                                 raZXZXb0kOOQbZaJUaCCCCCJaZm%Jl(\\)|\\:                               \n                                  leXXZpqdkOOOkdqpZwaUJJLaLxc|rr)|>+                                \n                                  !LmZZmmZZwwoU%woaLvlczYYxi)))ci^~>                                \n                                  \"coeemmewaaowm%%emeaLJUJxttxxi^-*\u003c                                \n                                   iawwaJYCzLwdkkOQ00dwYCzcii|!:-:>!                                \n                                   (omeaJCxxYoeXppqpXmaCxt|!\"-'._^//                                \n                                   !JeZZZmw%aLCxvci))(|)\\>~, ..,^!)\\                                \n                                   >CeZXpXXpddXaz|?\";:_-'''-_;^\u003c\\\\)/                                \n                                   +xwZXpXZXpbQ80dZeaY)>^^+!\\|cci)r!                                \n                                   ?CwZXXZZmmXqbkQM&qUl!^>|xCYYClr?\u003c                                \n                                 ~\\lUmZXXZmwemZZXdbeJc\\++(YLJYCxir?!^                               \n                           -~>iU>>rvaemZpXXmeew%ooUzc)?>rzaaLYCt(/>+^*>?'                           \n                        ~\"*\u003c)x%qr?\\lYa%wmpqXmwoLJJJYx|?/xaoCc||)/\u003c^:;:_C/_-'                        \n                  ___~\"^>?))tCadt>/|xJJJLoeew%aLLUaUJc\\)zUUtr?!!!>\"--,lzr??>'',                     \n              :~^^~~*\u003c!!>?(r|ixwo*\\)czYYJUaoaLzxvvxxc(r(lvc(/?!\u003c>*~,.)Ul)(|!,_^*:..                 \n          _:;;~++~~*\u003c?/!+*??\\r|xei^?rixzzzzCzvir//\\\\\\\\|tc|\\!\u003c\u003c>*\"~-,rx(r)(/^':\">\\+... .             \n-_::,-_\"\":__;\"+>^:;*\u003c?/!+\"^\u003c!?\\)va?_\u003c(ictlii|(\\//?/?/)txi?+\"^**~-~>ll/\\\\/?\u003c~.'+>!!_._-...  .        \n:::-,-:^+;_;~~\"+~_^^+!!>^\"~^*>!/\\lJ);+?r(ilc|\\???!//)lvl?^~\"+>\":*it)?!>+>!!\". ~>!\u003c~ ._____.         \n:;;-.,:^+~:\";-;+~_**>?!>^\"~~~^>!?!\\tc\u003c::\"+?)r?\u003c\u003c!\\)||il\\*~:;\">!)i(?\u003c*\";_*!!*' :+!!^' '_;\"*\"_'       \n",
+  "160x80": "                                                                             !\u003c!                                                                                \n                                                                   *>!^;,'.       ','.',-\"*+                                                                    \n                                                                      ...-;~_:~~;_,'.   .                                                                       \n                                                                '-__,-_--__-________-______,.      ,                                                            \n                                                       .     .'-~\";-__-,,,'''........'-_____,-_-:_.  -\"                                                         \n                                                    .. ,,',,-,_^\":::\"~_,,-'..'.''''   ''''...,-_:~-''   ':                                                      \n                                                    ._~\":,,-,'_:-,_:;~;-,,,,-__-,-_--,,'..   .'',::~:,'.                                                        \n                                                   -:~~:_-,-'.,-'.',-_:--,,,_~~-',,_____,'.''...',-~;-',,,--.                                                   \n                                             _  .-~~;:_--,,--'-_,.  ..''..,,,_:,'',,,:;:_,_;_,,''.'------,_;;_~;:                                               \n                                            ,  ,;\";;_-__,'''-_,,-,,'...'..-;_,.....',-,,'_^^~_-,' .',--_,'-:~~~_'_\"^                                            \n                                             ';~:_',--_::_,,,,'....',,'''',~\":-,'.. .   .,;:::_-'  ''',,'.',-:~:::':                                            \n                                            ,~\"*^;-,_:'.','..        ''    .'',_~*:'..     ,::,.      ..''.  ,;~:-,. ._                                         \n                                           ,_~~:~;-,'        -\"****^^^^^;;;;;;__\"!!!>\":,.. '.          ...  ,-__--_:-''^                                        \n                                        -.__:;:,,'.':*+_.._+)xUoweeeeeeeeeZZmwLticCaaYzc|)\\!>\":,,,'... .'  .,,,,,,,---:\u003c>                                       \n                                        !\u003c+^~:,   -/vLUJCCLawXdOQ88&&MMM&&&8Q00dXXpbOOkqmw%oUzc)?+~;;~:,    ...''...'_\"!/*                                      \n                                       \"\\r?>;'   :(UwZpdddqqb08M#B$@@@$$B#MM&&Q0OkkOOOkkkbbddqmox|?!/\\/\u003c:-;,   .,''',:\")i>\"                                     \n                                   -*l\u003c;*+*~'.' :iamdkkkkkOO0Q8&MW#B$$@$B###WW80kddqqpppqbOQQQkXoCl(|iclli|\\\",  ,,-,_-\"\u003c?\u003c_                                     \n                                   -  _^^\":,''._(Umd0QOkbbbbOO0Q&&MW###WMMMMM&0kqpZZZmmmmXpdOkdXwLCxvvxxxxxx|\u003c;,,-----,:^+\"_                                    \n                                  *Uwl>**\":-'.,>cUXO88QObddqdbO0QQ8&MMM&QOOkkbqpZmmmmmeemmmZXXZm%aUJYCCCzCYYx|>:__-'...-^>*;                                    \n                                 !Lxlc/+\";_' ';\u003ccaXO&&80bqpXXpqdbkkkkkkbqXmwwwwwwwwwwwwwww%oooaaaUULLJJLLJLYv|!;-_;_. .-\"^\"^                                    \n                                 \\Jr\\!*~_--'':\"!cUZO&&QkdXZmmmXXXXXXZZZmwaLYzzJUaoaaaaaULJCCCzzzCYYJLUUUULLCvi!;--~\"'.'-:;~^                                    \n                                !\">?!*;_~^;'':~\u003ccUX0&80bqXXZZZmmmZZZZmmwoUYCxczJao%aaaUJYCzCCJCCCCCJLUaUJJCzvi\u003c_-_\"~,',-__;\"                                    \n                                :;,,:;::~~_''_;>caq08&QOkkbbbddddbkbbdpZmwaLYzCJa%eeeew%oo%weZZmeewe%%aJYYCCx|>:-_;:,''-:;^^                                    \n                                 ^~>\u003c*;;:__'':_+xwq0&WMM&88QQQMMWMMM&8QOObpeoaUowmXqdbbkkOQ88Q0bddbOkqeaLYzzzc\u003c_-;;_,,-_-:^                                     \n                                    t:~\"_-__-. ?LXO&#B$$#WMMWWMWM&WMMM&&&80bddqqdkOQ88&8OQ0kmoJi\\\\rlvvcl||czJY/-,~;,,-_--~\"                                     \n                                    : \"\u003c~__'  ,xZk8#@@8pwLzl|)|ci\\ii(CJebbdO88888&M#BWOZUC\\r+*~,.'','.,-,-*(zCr~''-,-;~::^~                                     \n                                      '^*;_. .|wqQW@8L\\\u003c*;,'. . ,' --.;!tYwdQ&&8Q&WW#&XJi+_..  .',:~^>>^;:-~)i\\^. ,,-~*^;~                                      \n                                    +' ,~*;. ^oZk8WQ|\"+!!\\r!+~_,,'',' ':>(Lmk888&MWMQdwl\u003c_'.-~*+*\"^\u003c)vU%aCcr(()!: .,-~*^\"                                       \n                                        .__' /eqO&WmiCaeZZUl/>\u003c/!>>>>!\"~/lC%d8MM##MOpUi+,.^ricttl/>~^!commmozvvv/.,__;^>                                        \n                                        .  ,'rwdQMMOOOkdez)//\\/!\u003c*^;~\u003c)!\">|YeOM@$#0mz?_'^ixtlccl!*;_-:+|Lo%woLJaz^_:::\"+                                        \n                                        _  ..)wdO&MW&0d%tr/^~-,!: ,\"_-*|)^*)vad&M8bL>_-+zvtopi(l,\"+v|;-:+)vCJLU%J?;;:_:^                                        \n                                            .\\oXb8MMQdoi*,-|mCr?~\"|pC!\u003c/)?*\u003c)xed0OXv^-~?/?Cb8px?>!cx|?;',;!)cCJaC>__-.,_                                        \n                                            .>LmqOQ0deYl?^>iYwaCtcCc)/\\/\\\u003c+\u003ciYZkQQpY/:-~\u003cricCaCt/>*\"~*+!??/\\ixCJv*_::.,~!rr!~                                   \n                                           --!J%ZddqmaLYzvvxJawmwUYt(/!?>*?lLZkM#MOXx+-'-\"?(czCzc)??/rictci(icxzx?\"\"+rCemJr!/                                   \n                                          li!|UoeZZm%LLLUa%weZpqZoUv(\\?/rixapOMB@W8pJ);,,_^/|tzCCxvtvxCYYCtiictvzc?>\u003ccUCl/?tC                                   \n                                 ~~?cYomqbdXoao%weewUYYJU%emZmme%aaULJYYJLamqOMB$#Qmt/\",:+!rtCUooaaaUULLJCciilcvzz(>+)??Cv|Zw                                   \n                                 '_rUpQMMB#QqZeeeew%UJYLawmmZZZXppppqddZ%ao%eq0M#M0mv/~-,^(vCaXqqpXwoaJYzvi|iicvxz(:^*~vUC)wa                                   \n                                  ?iab#@B&MOZewwwew%oaa%wmmmZZXpqdkQM#MbmoaLambQMM8dal>:'_)LmqbkbdpeoLzvtci||||ltt)\"'_)xJJ)JC                                   \n                                  !iJb&W&&qw%aU%wewwwemZXXXXXXXpqb0&##MOpwYYUwq0M#MOZY(>; \u003cCZb00OdpwaJztci||||(|l|!\u003c~ \u003cJ%a)zc                                   \n                                   |vZO8&%iU%ULo%%%eemmZXXXXXXXpbOQMWWM0qeao%mb8#@$MkeC(>\"_(oqOOkdpmoLCxtl|)(|((|\u003c~~(^_zXwrx!                                   \n                                   !laO&XlJewwo%%aawwemZXXZmmmZXb0&WWM&0qZXppd0WBBWQkZLi)(~;xwpddpXZwUYxtl)r)))r!:~!\\;_lXa)(                                    \n                                    /zqbozaoZXZe%aUaowwmmmmmeemZqO&#WM&0qeLc|zwmXZm%C\\\"^/\\~.lmdqqXmeaLCvl)?\\//\\?_,+~'~rCmJ(\"                                    \n                                    ^\\wwJwXmqOOmoULaowmZZXZZZmZpdO&WWWMQkmv(|vLUYxi\u003c_..:^~*laqQOkdeaJzti)\\//?/\\\".,>\\cLzxaC),                                    \n                                     *laYapXZdkmoLLaowZXppppppqbOQM#WWWM8OZLlcJLoUx\\*_'_!cL%mdOQOdeLzt|)\\//?/)/' ~?lUZ%YYx*                                     \n                                       iL%qkkOOqmaUaoeXpqqppqdbOQ&MWM&QQ0qUi\u003c>??)xc+\"' .\"lLawemmZZeaYxi)\\???/)^.\"rtle%w%x                                       \n                                        !vedXmdOpUaowmZXpppppdbOQQOpwYxYJx?_.,;-,)c\u003c\"~-. -*\u003c?r)r|xLULCc(\\?//\\r>_~!(vkzi                                         \n                                        +\u003c(izcYLUaYUoweZXZZXpdk08OL(**!:_,   ,\"!iJw%C/_'     '-,,~!ixvl|r\\\\\\)(^-,.:/\\^                                          \n                                           +>~,\u003cYUttJowmmmmZqb0QkL\u003c~_~^ ''',~!vU%mXmaz!~;;,,,  .  ,*)|i|)rr(|/:,                                                \n                                                    cL%mmmZZpbO8pl>>~_\"*^~~~\"^^\"+\u003c>\"\"+>~;~__;_^>~_;+\\())rr)ii>_                                                 \n                                                    ?xaeZZZZZqb00mUwaJJYt(r/!!\\rr?>>!?/?!?)(vJUaJztlli)\\)(|i)\",                                                 \n                                                    ^?zoeXXZZXqbOQOO0Q&M8Odmoaowe%LLYYJJLUUawXZwwoYci)rr)(|r!_                                                  \n                                                     \"rYeXXXZZpqddbO0QQ8Q0OkbdddqXmmemwaLLUo%oUYCxc()rrr)i/>+                                                   \n                                                       tamXXXZZXXXpddddqpXXXZZmwooUCvvvvxCJLLCvci()\\r()|i!~>*                                                   \n                                                       )Y%mZZZmmZmXXmwww%UUowwww%aLzccctxCYYYxci)))r(icl>_\"\u003c*                                                   \n                                                       \u003ctLwmmmmmmmmme%o%%aUow%%aUooUYzzzCLLJYzvcllclcvi+::*!*                                                   \n                                                       ~|Caweeeeeew%oaaaowZpX%%mmXXXmwoaLUaLCxvtvvxzt(>:_;*!*                                                   \n                                                        (Ca%ww%aUULJYCJUomdbkkbbOOkO0dZaJYYCxcliilc|!\"___~>/*                                                   \n                                                        (YowewaLzxxxxvzL%mpdbO00Q80OOqZoYCxxvl(rr/+~_,,_:\"!r+                                                   \n                                                        \\CoemewaLYCzxxzJa%wmXXZmppXXme%Jzzxtl|r\u003c\"_,,' ,:\">/)>                                                   \n                                                        >vUwmZmeew%oaUJJJJJJLLJJCvtxxxxvlcc(r!\"-..'..'_\"\u003c/)(\u003c                                                   \n                                                        ^iY%mZXXXpZZmmewoLCvtc|()/\u003c!!?//?+*\"_,..'''',_^>!\\)(\u003c                                                   \n                                                        \"|Y%mZXXppXZXpqddqZaCvi/\u003c*_-,,'''....,,--_:~^>?/\\r))>                                                   \n                                                        ~)ComZXXppXXXXpdk0QQkpZ%Yvl|))?*\"~::;;~\"^>!\\)(((())r*                                                   \n                                                        ~\\zaeZXXpXXZZXXpdk0Q880kdddpeoC(?>**+\u003c?\\)|cvxvc|)r\\\\*                                                   \n                                                        *)CoeZXXXXXZZZZZXpdkkO0Q8M&OXozi\\>^^>rlvzCCYYCvi)\\??+                                                   \n                                                      (c\\cLwmZXXXXZmmeemZXpqqqbOQ8bXoClr!*\">)vCYYYYYCCvi)\\?!\u003c;                                                  \n                                                     _+!ixaemZXXpXZmewwemZZZZZpdbX%Lzc(?+*>rcYLLJYYYCzc|r/?\u003c\u003c^:                                                 \n                                                !)Cr'>!)tYowmmZXpXmXZeeemmmewwwewUYxc(r?>\u003c/izLaaUJJYCvl)\\?\u003c>>\"++>\u003c,                                             \n                                           :;^\u003c\\tLX)+/\\)lCU%emmZXqppXXeeewwoaUULJCzti)r!>/izUaaUJCzxvc|r/!>*^~>^,tv~                                            \n                                      ;~~\"*+\u003c)lzaekv+/\\/ixYUo%wwmXqdqXZmewoULJJJJJYzc(r?!(xUooLzvii||(r?\u003c+^~:_>; /Yi>-,,.                                       \n                                     ~^++!/\\(tzJomkY\u003c?\u003c/|tCJLULUa%eZXZmew%aaLJLUUaUJzl)\\\\cCUooYtir///?!!>*\";,-;'-xx)/\u003c++*,                                      \n                             :___;^^^*>\u003c?r()(cvzL%pX!?/\\(cxYJJYYJUowwww%%oULLJLLUULJCc)\\\\lzJLLzl)/?!!!\u003c!>^~;'-__tUv(\\//?!*'._'                                  \n                       ;~~\"^~;;;\"+\u003c!!!!\u003c?)(r)ilcxLwdl^!?)ivCYYYJJLUaooooUJCCzzzCCCCxt|rr)|cvxvl(r?!?!\u003c\u003c\u003c+^~:,: iozc(r)i(?^,.\">*~-. .'                           \n                -__;;;:;\"^**~~\"^>!!!!!>++/)\\\\)|(lCLm%\"\\\\/(icxCYYYJLLUUULYztli|||iii|(rr(|iiil|)\\/!!!!>+*^~;_.'rLxl()(||r\u003c\"'';:+/!^-    ..'                      \n                -_::;:;~+>>^;;\"*>!?//!>*^>???/r\\)lxLXt~>>/\\(lvzzxxzzzCzxvc(r\\//??////\\ritvc|)\\!\u003c>!\u003c>+*\"~;~_ -|Yl|)rr()r?*; ,+^~>/\\>, ..  .'                     \n       --__~~~:-___:~~*+>+^~::\"*>!?//!\u003c*\"^+\u003c!?//\\)ivLe!_+>/r(lttttlliiiii|r///?//??/\\r|txvi)/!+^^*+*^~;:\";,+tt(r\\\\\\\\///\u003c^_. ;>>>\u003c?!~.'_-'    ..                 \n__:;;_,',-:~**\";:_:;~\"^***~::~^*>!?/?!>*^\"\"+>\u003c!?//\\(cYo/._!rr(ilcciilli()\\/?//!?/???\\)cvvl)?+^\"~~^**^\"_-;\u003cizir\\!/\\/?!!!\u003c^_. -*>\u003c!!\u003c\", '_:_,,,'.  ...            \n:____-____;\"++\":__;~~~\"\"*+~-;^^^*>!?!\u003c*^\"~~\"^+>\u003c!?/\\)lxal;'>//\\)(illcci(\\//???!?//?\\(ltxt(?>\"~;\"*\u003c!\u003c^_,\"(zv(r/?!\u003c>>>\u003c!!\u003c^:. '~*\u003c!?\u003c^_  '-_--___-.      ..       \n_::;;-,,-_:\"*+^::;~~;::~*+;-~^\"^^>!!\u003c>*\"\"~~~~\"^*>!?//\\(lCz!_-\"++\u003c!/r(ii)\\/!!!!?/\\\\r(iicti/+^~;~^+>^;_+(tc(\\/!\u003c++^~;^>\u003c!!*;' .:^>!?\u003c*;.  '_::;~~~:,..            \n_;;~;-' .-_~*>^;:~\"~:,_~*+~,;*+>!?/?!>*^\"~~~~~~^+\u003c!/?\u003c!/rlzv!:,-:;\">?\\)/!\u003c\u003c\u003c!!\\)(il|(|l|\\!*\"::__:\"\u003c)il|r\\/?\u003c>^\";;_-\">\u003c!!+~. .:\"+!?!+~'   ,-:~^*+*~:_,.          \n",
+  "200x100": "                                                                                                 r\\r                                                                                                    \n                                                                                                                                                                                                        \n                                                                                   ,.',.    '__'.,-,-'            ,                                                                                     \n                                                                             -.     .  '-,-_:;;;;~\"~~~:_-,',',,'.     .'.-;\"                                                                            \n                                                                                '_::_,-_----_-,-------_---__:::___-,''      .                                                                           \n                                                                     .       ..,;\"~:--__-,,,,'''''........',-______-,__,:_'   ,;                                                                        \n                                                                      ...',,,,_^\";::_~~_-,,-,.......... .  .''''''..,-__:;_..'  '                                                                       \n                                                                  -,_;:-,---,-;\";__;;~\"~:,,-,''',,,,---,..'''''.... '',,-;;__-.     .                                                                   \n                                                              *,.,-~^~:-''-,.,_-'',-_:;;:-,-,,,_:;:-,,__::-,,,'.   ..''.'__;\"~_,,'...  ,                                                                \n                                                               ._:~\";__--,-, '--,..',,-__--,,,,_;\";,.',,-_____-'.'','.'.'',_;;-'.,-,-__,.                                                               \n                                                         .  .'_~~;;:__--,,--',_-,.  ...','..',,,_;:,''',,,_;;;_,,_:_,,'''..,--------,_;~_:~::                                                           \n                                                           ':~\"\";____-,''',__----,,'.....'  '__-,,'...'',,-_--,-;\"^~:--''. .',--__,.-_;~~;~_._                                                          \n                                                          -_;\"_-_---:;-,,'',--'',,,,,,'.''''':\"~_,..   .'''....'~^\";_--,'  .',,---,.'-_;~~~_-:,:+                                                       \n                                                        ';\"\";:,''-_-__::-,,''..     .,-,'. ..,;~;__-,,,.      ..-___;:-,.  .....'''''''',:~;:~-.'-:\"                                                    \n                                                       ,;\"\"**~:-,_:-. .'.....         ','..   .''',_~+^_'...      -::_'         ..'''.  '_~~;--,'  ':                                                   \n                                                     .,_~\"~;\"~:_-,'         .-;~~~;;:;~;~:,,,,,,,,,-;>!\u003c>*\";-.   ..'.             .'   '--__--___-'.,^                                                  \n                                                    ',-_;~:,,_'...,_-     _*\\cxCJLLLLJYYYJYYYJLJCz|\\/r|tzxc()?\u003c>+\"~;-'...     .. .'   .,---,,,-____-;\u003c+                                                 \n                                                  ;_;~;;;:-'. .,\"/iti/>>!ixJoeXpddddbkkOOOOk0Q0ObdqeUUaepqpXZwUJYCxt(\\\u003c^\"\":-,,,'. ''  '''''''''',,-:^??>                                                \n                                                 ~\\)!\u003c^~:,.   .+cYa%weeewwwmpdO8MMMW#####WWMM&8QQQObdqdbkOOOkdpZmee%aJzc)/>^^^*^\"-        ..''...'-;*/r+^                                               \n                                                '>?\\\\!>~,    -!xawXpqddqqqdk0Q&MW#B$@@@@$$B#WMMM&8Q0OkkkkOOObkkkkkbbdpmoCc)//\\r\\/!\",~~,.   .,,''',:;+|c\\;                                               \n                                            :+lt\";^>+^~,.'. ,!z%mqbkkkkkOOO0Q88&MW#B$@$@@$$B###WWM80kbdddqqqpqdbO0QQ80bX%Yt|)(illii|()?\",   ,,,,,--_+??\\;                                               \n                                           .  ._~^^^~;,..,.,!z%mqOQ0OkbbbbkOOO08MMM##BBB##WWMMMMM80ObqpXXZZmmmZpqdO0OkdXwUCxtccvxxxxvtcr+~,'',---__-:~^+^;                                              \n                                           !)\u003c:,~*^\":--,,.'+iY%pkQ8Q0kbbdddbkO0Q88&MMWWWWM&88QQQQObdpXZmmmmeeemmZXpdqpXZwaLJCCzxzxxxzCCv|!\"_---,,',''_\">>^-                                             \n                                          _|%bmi!**^~_,.  ;!lYeqO8&8QOkbdqqqdbkO0QQQ8888&80kbddqqpXZmmmmmmeeeemeeemmmmew%aUUJJYCYYCCYJYxl\\*____-'  .'-\"++^;                                             \n                                         \"zac?)\\\u003c+\";_-' '_\"!lJeq0&&880bdpXXXXpqdbbkkkbbbbdpXmww%o%%%%w%%wwwwwwww%ooaaaaUaUULLLLJJLLJJJYxlr+;-_;;-'. ._~^\"\"^                                             \n                                         ^%C\\)\\\u003c^~_-,,'._;^!lJwpO&M80kdpXZmmmZXXpppXXZZZZme%ULYCCJLUaooooaaaaaULJYYYCzzCCYJYJLLLUUULLJCvlr+;--:\"~,.',-:;;\"^                                             \n                                        \"-~?\\/\u003c^;_;~;_''_;\"!lJwq0&&QObqXZZZmmZZZZZZZZZmmewoaJYzxctYLaoooaaaULJYCzxzzCzxzCCCCYLUUaUJJJYCvlr*:-_;^~,.',-___\"\"                                             \n                                        \\?\u003c***\"::_~^\"_''_:~!lYedQ8&QOkdqpppppXZZZXppppXXmewoLJYCxxCJUoww%%%oaULJJJLUooaUUULUUUaaULJYYCzxl\\^-,_:~;-'',-_:;\"\"                                             \n                                            .-~;:;;;:-'.-;~>cLmd08&&QQ00OOOOOOOOOO00OOkbdppZwoaLYCYLa%emmmZmeeemmZXpqqqXXXXXXmwwUJYYYCCxl\\*:-_::_-'',-::\"+                                              \n                                          *>/!>\";;:__-.'_:_\u003ct%XbQ&WWWMM&8QQQQ8MMMMMM&&&8Q0OOdpe%oaaowmXpddbkkOOOQ88&Q0OddddkOObZeaLYCzzCx(^,-:~;-,,,-_-_~                                               \n                                             Y*_\"~_--:__' '\\Ywd0&WB#B##WMW##########W#WMMM&8QOdqqpppqdk0QQQ8&&QQ&&0pe%Lc)()ixCCzvtllcvzYJc+-,;\":,,-__--;\"                                               \n                                             \u003c :*>;___,   -twq08WB$@B&kqpeaaLLUoLxCoLYmmmd0O0OOQQQ0QQ88MW#M&0p%mCtxr//*-,___;;_;\"\"~~*rtCLv\u003c:,,_-,,::;__\"^                                               \n                                             . '~\u003c^:-_.  .)oXb&MB@#pYci/>+~:__~~\"~_;^~^\u003c)CwZepkQ&M&&Q8M#BBBQXazi\u003c~~_-,''' .','.'''.'-:>ivl?~' '---:\"^~;\"\"                                               \n                                                ,~*^;-.  >aedOMB$bc!+*\";:,','.  .'  -_  -\"\\cYmdQ&&88Q8MMMMMb%x|^;,  .''',-~^+?(i(r!+\":\"\\|)?\", .,,-;**^;;                                                \n                                             !_  ,;^^-  ,tmXb88#b|**\u003c??\\|)/!*~:-,,'', .',;+\\xamb8&88&MMWM0dZU|!~,..-~+\u003c\u003c>^\"^>\\lCoewUYt)|(|)!~' ',-;^^^\"                                                 \n                                                ' '_;_. \"YZqO&&W%)vCaemZeUc\\>*>?\u003c>++\u003c>!\":^\\ivJwqQ&&MWWW&OqwC|+_ '*r|iicti\\?*~\">)YwmmeeUztvvc\\,.-__;\"^>                                                  \n                                                 ;   .,.*CZd0&M&qpdddqZ%xr!/\\\\rr/\u003c>+\"^!)\\\"~!|xUZO8W$@B#OXac!;,,^(vxtxClli/+~:;^+/zoweewaJYYUz*,_:::~*>                                                  \n                                                  : . ,.>YZb0&M&M&Q0bXac)(\\\u003c++;^~:__,-:*ri!~*rtJmb&BBM8qo|*_._|YCtcv(!xc,:::^:'-^!|xJUaaUUU%L)^:;:::~^                                                  \n                                                        +YmqO8MWM&0bZY|\\?\"_*___i; '~\\*_;+)i!\"*\\ixwdQ&80Zz*__;\\xi)Jb#mrc\\:*+iwL/;''_*rcvzYLUoL)^:::_,:\"                                                  \n                                                       .*xeXb0&MMQbmC|*' ~CbZvr>~^?LOo(!?\\r/\u003c+!)lUZb0Obwc+__^!!!|oqOkoc?\u003c\u003c|xl\\!>_--_^?)lxYLaY/;__-'.-:                                                  \n                                                        ;lompkQQQkXozi!^\"!|z%eJYtlxCir?//?\\?\u003c+>ivopOQQkmz\\\",:^?)|lvCaJxc?>+\"^~^**!!!?/\\ivzYJz!;::;  .:^\u003c??+:                                            \n                                                      ''~lUwXdkkdXwLYCvliiczYUo%aJzti(r/\\\\?*^!(zaXk&MM0dwt\u003c:-'_^?(itCCzvlr!\u003c\u003c!?r(|li|()icxzzz\\~;;^+/cJw%C(\\?*                                           \n                                                     ^+~>xU%mXppXeaLLJJJLLa%mXpqZw%Uv(\\!>>>\u003crlYwpO&#B#80pL(^-,'-~>r|cxCCxci(((icvxxxvl||ltxxzc!>*+|CeXoc!*?(r                                           \n                                          ++\u003c?\\(itCYJJC(|YaowmmmeoJJJLUo%weemXpXmoLYti|()|ltzJwpk8W$@BM0ZYl!_'-:~>\\icxCYJYCCCzCYJJJYzciilctvzx|?\u003c>)xx)r|/caoi                                           \n                                          ;^rvL%Zpk0OdXeoo%wweee%aJYYJUowmmZmeew%ooooaULLLLLUomqkQMB$B&Oevr+;,_*!?)vCLo%%oaaaUULLLJYxliiictvzCv\\+*\\)>rJLrxZm)                                           \n                                          ':)Jed0&&WBWQpZmeeeewwoUJYYLa%emmZZZZZXpppZXpqpe%aaowepk8WB#8kwv)*:,,;?ivzJwXqqppZw%aULYCxti|iiltvxzx/:\">:^zLLilmw?                                           \n                                          -\\iaqQBBB#WM0pmewwweww%aULUa%wemmZZXXpqqdk08MM8qmoaaUaeqO8MW&0pUt?\"_,->cL%mpdbddqXeoUYzxvtl|||||ictvc!:__+(xCLc(oa*                                           \n                                          \"(|LpQ#@B88Qpwwoowwewww%%%wemXZZZZZZXXpqkQ&W#W&bXeaYJUwXbQ&W#QdeY|\u003c~_.~iLXdOOOkdqZwaLCvtcli|||i||ill(/*, ~iCUot\\JJ_                                           \n                                           \\ixpO&&Q&bLooaJawwwwwewemmZXpXXpXXXppqbOQM##W&OqmLCJUoZbQM#B&Oq%z(\u003c^,'rxeqO00ObqZwaLYxvcli|||||(|i|?*>\u003c'.rUwwC/Jc.                                           \n                                           *lc%qQ&MX|ca%aLUo%%owweemmZXXXXXXXXppbO08MWWM&0dm%o%wepO8#$@B&OXax(\u003c>:_iUXbOOkdqXm%UJzxtci()(|(((|?\";;(r'*CXpx/Y!                                            \n                                           :/iJX88qxcow%w%o%%oaowwemmZXXZZZmmZZpbOQMWWWM&OdZZZppqk8W$$$MQOp%Yir)!,*xamqddqpXZwaLCxtci)r))()r/\":\"?(\u003c.~cZZl(|                                             \n                                            *rvwObmxC%wmeeee%oaao%wwwmmmmmmeeemZqkQM#WMM8Oqme%LCLmqbOkbqpmLi!\u003c)r)_.(UXqpqpZme%UJCvc|\\/\\\\\\\\r/\",:>^'.~)Yem|i*                                             \n                                             +)LqXaJ%%aXbbqmoaUUUowemmZZZmmmemZXqkQMWWMM&0dmL|?!)zLLULYCl?_  ~>+\",+vekkddqZwoUJCvc|)////?//+,.~\u003c;^rilCwUc?'                                             \n                                              *cwUJoqpqdbObm%ULUao%emZXXXXXZZXpqbOQM#WWWM8OdoxtvxJooLztr^_---;^^>lL%ZO80Obp%LYzti|r\\//?/?r?_ '~!cYo%xxUzx+                                              \n                                               \u003cxoCYepmmpkde%UJLaa%eZpppqppppqdkOQ&W#WWWMM8QdmJi|xJJaoJvr>:'.:?lYaoeqdOQObX%LCvi()\\//?//\\)>  ;>rlJZeoJzY\\                                               \n                                                \u003cva%mbkkOQkXmaLUaowmXpqqqppqqdkO08&MWM&&8QQdmYi/\u003c?//|xx|*^-  .~(YawmmmZZXZmwUYxc(r\\????/r\\_.;!)c|awamaY)                                                \n                                                 +\\xwpOdpqbkdwaao%emXpppppppddkOQ8QQObXw%ee%z\\\",,~^;-\u003cv)^~;,'..:!((icvxvzLa%aLJxl(\\???//\\\\~-\"\\lxx8mvJc!                                                 \n                                                  +/cUo%LoqqeLLao%emZXXXXXXpqbk0Q0beYl?/\\?/!^-  ',_-;rxCi/+\"-.   '__;\"~;^!)tCYCvl|r///\\r)r^_-,~>ial>                                                    \n                                                     /!ic?tlYeYCLa%wmmZZZZXpdkOQQQo|\u003c;;!*.'     '~\\lY%wdZwx*_,       '-'.,;+)ttci|)\\\\rr)(!_--                                                           \n                                                      >*^.'\u003cCLYltYa%emmmmmZpdOQQkw)*\"::*; ',''-^>iJa%wZZeLYc>\"~^_'--.  '  ._+\\(i||)rr)(|)^-,                                                            \n                                                                 cYawmmmmZZpdk08dz/+\":-;***\"\"~\"\"\"^\"~+>\u003c+\"~^>*;;~:-_:,_\"*:,-:+/)()))r)(ii/;_                                                             \n                                                                 \\tLwmZZZZmZqdOQ0etvJvi)((\\\u003c+^+++>!??\u003c+^^+\u003c!\u003c+^^+>\u003critzCci|))il|r\\r)(|i|>:                                                              \n                                                                 >)xawmZXXZZpqbO0QkddbdbObpwoLxlllvvvti(i((ilcctxYJaeZmwwoUCtli(rr)(|||\\\"-                                                              \n                                                                  ^)CawZXXZZZpqbkOOkO0QQ&WM8QOdXZZZpqqZwe%o%oaaaaUo%emwoaUJvi|)rrr))|)?\u003c;                                                               \n                                                                   +iJwZXXXZZXpqddbkOOQQQQ00OkbddddppXmmeweeoLJJLaoooUJCzxti))rrrrr|(>+>:                                                               \n                                                                    rtaeZXXXZZZXpppqddddddqqpppXmZewaaaLzxxvvxzCYLLUYzvci|()rr)()(i(^~\u003c+:                                                               \n                                                                    >iComZXXZmmmZmZppXmmmew%o%wmmeeew%aYzcccctxzYYYJzvci)r)r\\)|iicr\";^!+_                                                               \n                                                                    ;rxUwmmZmmmmZZZZZmwa%w%aJJa%%w%aaaUUYxtttxzCYJYYzxci||i|(iltl/~_~+!+_                                                               \n                                                                    ;\u003ciCawemmmmmmmmmeww%%o%%%owe%o%aawewaLJJYYCLaUJYCxtcccttttvc?~::~>?+_                                                               \n                                                                     ^)xL%weeeeewww%%oUUaaawmpppeawZZXpppXmwoaULUULCzxttvxxxxt|?\":_:\">?+_                                                               \n                                                                      )vLowww%%oaaULJJYYLaawpdbbkkbbkOkkO0bpmaJYYJYxtcllilcti\\+;___:^\u003c/+_                                                               \n                                                                      )xU%wew%UJCzzzzzxxCLoepdbkO000Q80kO0bpmoYCCxvxci()))r!^~:--__;+?r>_                                                               \n                                                                      rxU%eme%aLCzxxvvtvCLowmZpqdbddkOOObdpZeUYCzxxtl|\\??+~__-. ,:~\">/r>_                                                               \n                                                                      !vLoemmew%aULJYCzzYLaao%wemewwee%ww%oaUCxxxti|(r?*_,'''..'-;^>?r)\u003c;                                                               \n                                                                      *iCawmZZmmeewwoaaULJJJJJYYJJYYzvccvtttvtiici)r?*:, ..'..',:^\u003c/r((!;                                                               \n                                                                      \")xLwmZZZXXXXZZmmew%aLCxvvtli|(r/?//\\rrrr!\u003c>^:-,....'''',:*>!/r)(!;                                                               \n                                                                      ~rvL%mZXXXpppZZXXpqqqXmaCvc(\\!>+~__---,--'....',,,,--__;~+!!?\\r))!:                                                               \n                                                                      ~\\tL%mZXXXpppZZXXpdbkOOkqeoLCc)\\\u003c^^\"\"~__-------__:;~\"*>!/\\))))))r>_                                                               \n                                                                      ;?cYoemZXXpXXXXZXppdbO08QQObdZwaJJCxxc)!+^~~~~\"^*+>!/r(|i||(()rr\\+_                                                               \n                                                                      ;!lYaemZXXpXXXZZXXXpqbk0QQ8Q0bbbbbpZ%Ux)?\u003c+**+\u003c?\\)(iltxxxtl|(r\\/\\+-                                                               \n                                                                      ^?cJoemZXXXXXZZZZZZZppdbkOO0QQ8&M8kXwLxi\\!*^^+?(ctxzCYYYYzti)r/!?>-                                                               \n                                                                     t!(xUwmZXXXXXXZmZmemmZXpqddqdOQ8&8OqeUzlr?>^\"+/ivCYYYYYYCCzci)\\/!!\u003c;                                                               \n                                                                   >rr)cCowmZXpXXXXmmmewwemZXXXXXpdkOOqm%Lzl(?>*^+/izYJJYYCCCCCxc|)\\/?!\u003c>:                                                              \n                                                             +?|( '^\"!ixJoemZZXXppZZZmeweemZZmmmmZXpqZ%UYxc|r!++>!(cYLUULJYYYCzvl(r/?!\u003c\u003c+;^;,                                                           \n                                                            !)cL!'+?\\|czUowmmZZXppmmXZmeeemmmewwwwwwwaJzxci)\\!>\u003c!rlzLaaaULJJYCxti)\\?!>>>*;?^\u003c\\^                                                         \n                                                      ::\"*\u003c\\lYoX\u003c>/?/)lxJa%emmZZXpqpXXXmeeeew%oaaUULLYCxti()\\!>!rlzLaaaaLYCCzxtl|r\\!\u003c+*^^;!~'\\a?-                                                       \n                                                     ^^*!r|vJ%mb(>!)\\\\ixCLa%wwemZpqddppXmmew%oULLJJJYYCCvl|)\\!\u003c\\ixLaooLCztcclli|r/!\u003c+*\";:;\\: :Yz(^'                                                     \n                                               ~^^^*>\u003c!\\itzLompkl>??!/|czYLUaaaoweZpqqXXZmew%aULJJLLLLLJCxl)\\?/(tYaooaYvc()rrrr\\/!>+^\";_,~;, +Jc(\\+\"\"~;.                                                \n                                     -____:;::;^*>>!\\rr(cvzJawXbY\u003c/!!\\(lvCJLLLJLUaowmmmmmww%oaULLLLUUaUULYt|r\\\\ixJUaaLzc|r//??!!!!\u003c+^~:,,;_,_xYtr/!>>>\u003c\"'    '.                                         \n                                    ::__-:\"*^^*>\u003c!?\\((r(ltvzJaedp!\u003c\\/\\(ltzYJJYYYJLaowwwww%%oaLLJJJJLLUULJCv|)\\\\|vCJLLYxl(\\??!!!!\u003c!\u003c*\"~;'.:-:vozc)r/\\\\/!>; ,:,                                           \n                             ;;;~^^~;::;~^>\u003c!!\u003c\u003c\u003c!?r((r)|lctxJoZdc\"!>?)|cxCYJYYYJLUaoo%oooaLYCCCCCCCYYCCzvl(r)r(ltxzxtl(r/!??!!\u003c\u003c\u003c>^~;:.:, c%Yzi(rr(i(/+; '\">+\"_,.  ''                                  \n                            ;~~\"\"*^~~~~^+>!!!!!!>>>?))\\\\)|||czLopw\"+(\\/(icvzCYYJJJLLLUaaaLJCxvtclllcctccl|(rr((|illcl()r\\?!?!!\u003c>>+*^~;_._ raCtl())(||)?*: '_:*??>~-   .                                 \n                    _::;;;::_:^+++^~~\"^*>\u003c????!\u003c>+*>/\\?/\\))r|tzLapl\"/\u003c!\\r(itxzCCCCYYYJJLJCzxc|()rr\\\\rr)r\\\\\\\\)ilccli|)r/?!!!!\u003c>>*^\"\"~;:, ')Lvci)))||()/>^_ -^~_^!\\/>;.      ',                           \n         ,,-_:~~;:_-,-__:;;~\"^+>>+~;;~^*>\u003c?///?\u003c>*\"*\u003c!!!?/\\\\)|cxJwZ!:+*\u003c/\\)icvxxvvvxxvvxvttci)\\//????????/\\\\(cvxtl|r/!\u003c>>>\u003c>+*^~~;:~;, ~lYc|)rr\\\\))r\\\u003c*~, '^+^^>?\\/+-  ,.   ....''                      \n        _-___:;~~;_____:;~~^+>>+*^;::~^*>\u003c??//?!>*\"^*+\u003c!!?//\\r)ivYwa;;>^!/r(icttttcli||iiii|)\\//////////\\\\r)itxxc|r/!>*^^^+*^^\";::^\"_-?zv()r\\\\\\\\\\///?>^;,  _*>>\u003c\u003c!?\u003c~' -:_,.     ..                     \n__:;;;:-'.',-:~^*^~;:__:;~~^^**+^~::;\"^*>\u003c??//!\u003c+^^\"\"^>>\u003c!!?//\\)|tzaL^ _*\\rr(ilcccliilli|()r\\/?/\\?!?/??!//r|cvvc|r!+^^\"~\"^***^\";:::\"\u003ccYirr/!/\\\\/??!?!>^;,  ,^>>\u003c!!!>~,  ,::_,,,''    ....               \n:_____-----_:;\"*+*~:__:;~~~\"\"^*+^:_:\"^^*+\u003c!??!!>*^\"\"\"\"^*+>>!???\\r(lxLo?,-^\\\\\\r)(iilccctl|(r\\//?//!!?/???/)iltxtl)?>^\"~~~\"+\u003c\u003c>>^_.,+cJt|(r/?!!!!\u003c\u003c!!!!\u003c*;,  '~^>\u003c!!!>\"-  .,___--__-,'                    \n_::_::_---__:~\"*+*~:_:;~~~;;~\"*>^:-~^^\"\"^+\u003c!?!\u003c+^\"\"~~~~~^**>\u003c!?//\\)icCUt~ ~>>!?/\\r(|illli(r//?!?!!!?/\\/\\)|ictvt(?>*\"~;\"*>!!>*:'_>ixvi)r/?!\u003c\u003c+^^^*\u003c!!!\u003c*~-  .:\"*\u003c!??>*;'  .,______:::-.                  \n::;;;;-''',-_;\"*+*\"::;~\"~;__:~*+^_,~^^^**>!!!!>+^\"\"\"~~~~~~\"*>!!????/(|lzC);._~\"^*+\u003c!/r(i|r\\/!!!!!?/\\\\r)(||ilcl|/>*\";:~\"\"^+\"~;~?ltl|)r/?!>+*^\"~:~^>\u003c!!\u003c+~_  ._~^>!?!>*~,   .,_:;~\"^^^~_,'.               \n_:;;~~_,' .,_:\"*>+\";:;\"\"~:,-_~^+^:,:*+>\u003c!??//!>+^^\"~~~~~~~\"^+\u003c\u003c?/?!\u003c\u003c?\\(lzC(\",',_:;\">!\\rr?!\u003c\u003c>\u003c!!/r(||li|)(ii(\\?+^~::____~*\\ltc(r\\\\/?!\u003c+*\"~:::,_\"+\u003c!!!>\"-  ._;^>!!!\u003c+\",    ',_:~\"^*++^~;_,'             \n"
+}
+
+// POST renderer. Measure the browser's actual typeface, not a nominal 1ch ratio.
+function mountIdentity(){
+ const cfg=ASCII_PORTRAIT_CONFIG
+ if(!cfg.enabled||reduced.matches)return
+ const panel=$('#post'),pair=$('#post .bootPair'),frame=$('#post .identityScan')
+ const pre=frame.querySelector('pre'),consoleEl=$('#post .bootConsole')
+ const source=ASCII_PORTRAITS[cfg.columns+'x'+cfg.rows]||ASCII_PORTRAITS['120x60']
+ const lines=source.replace(/\n$/,'').split('\n')
+ const cols=Math.max(...lines.map(row=>row.length))
+ const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x))
+ frame.style.opacity=clamp(cfg.opacity,0,1)
+ frame.style.setProperty('--size','clamp('+cfg.minWidth+'px,'+cfg.width+','+cfg.maxWidth+'px)')
+ pre.style.fontWeight=cfg.fontWeight
+ pre.style.letterSpacing=clamp(cfg.letterSpacing,-0.05,0.5)+'em'
+ pre.textContent=source
+ function layout(){
+  const stacked=getComputedStyle(pair).flexDirection==='column'
+  const hide=(!cfg.mobileEnabled&&innerWidth<=620)||cfg.scale<=0
+  frame.hidden=hide
+  panel.classList.toggle('withPortrait',!hide)
+  if(hide)return
+  frame.style.order=!stacked&&cfg.position==='right'?1:0
+  const gap=parseFloat(getComputedStyle(pair).gap)
+  const available=panel.clientHeight-2*parseFloat(getComputedStyle(panel).paddingTop)
+  const limit=stacked?available-consoleEl.offsetHeight-gap:pair.clientWidth-gap-300
+  if(limit<64){frame.hidden=true;panel.classList.remove('withPortrait');return}
+  const width=pair.clientWidth
+  const compact=stacked?innerWidth*0.368:innerWidth<=900?innerWidth*0.18:Infinity
+  frame.style.width='var(--size)'
+  const desired=Math.min(parseFloat(getComputedStyle(frame).width),compact)*cfg.scale
+  frame.style.width=Math.min(desired,limit,available)+'px'
+  const size=frame.getBoundingClientRect().width
+  if(!size)return
+  const margin=Math.max(0,(width-size-(stacked?0:gap+consoleEl.offsetWidth))/2)
+  const clearance=stacked?margin:Math.max(0,gap-10)
+  const right=frame.style.order==='1'
+  frame.style.setProperty('--shift',clamp(cfg.offsetX,-(right?clearance:margin),right?margin:clearance)+'px')
+  // Lay out at a large reference size to avoid rounding tiny individual glyphs.
+  // The measured advance includes tracking. Scale the complete grid as one unit.
+  pre.style.transform='none'
+  const advance=pre.getBoundingClientRect().width/cols
+  const zoom=size/(advance*cols)
+  const lineHeight=size/lines.length
+  pre.style.lineHeight=(lineHeight/zoom)+'px'
+  pre.style.textShadow=cfg.glow>0?'0 0 '+(cfg.glow/zoom)+'px rgb(169 236 255 / 35%)':'none'
+  pre.style.transform='scale('+zoom+','+size/pre.getBoundingClientRect().height+')'
+ }
+ layout()
+
+ window.addEventListener('resize',layout)
+ return ()=>{window.removeEventListener('resize',layout);frame.hidden=true;pre.textContent=''}
+}
+let releaseIdentity
+// POST story clock in milliseconds. All data comes from the Security demo.
+const BOOT = {duration:5000, fade:300, portraitAt:2750, readyAt:4000}
+const bootSample=records.slice(0,4)
+const evidenceBytes=new TextEncoder().encode(bootSample.map(r=>[r[1],r[2],r[3]].join(' ')).join('\n'))
+const bootStages=[
+ [0,'Device initialization',[
+  [40,'POST','Firmware online'],
+  [190,'AH-04','Forensic workstation'],
+  [340,'MEDIA','Write blocker enabled'],
+  [490,'MOUNT','Evidence set read-only']]],
+ [650,'Evidence integrity',[
+  [0,'LAB-07','Open event manifest'],
+  [160,'INPUT',evidenceBytes.length+' bytes / UTF-8'],
+  [380,'SHA-256','Compute digest'],
+  [720,'COMPARE','Check reference']]],
+ [1650,'Event reconstruction',[
+  [0,bootSample[0][1],'Sign-in on LAB-07'],
+  [200,bootSample[1][1],'Browser launch'],
+  [450,bootSample[2][1],'Cloud read / unlinked'],
+  [740,bootSample[3][1],'Process found in RAM']]],
+ [BOOT.portraitAt,'Analyst identification',[
+  [0,'PROFILE','Load operator record'],
+  [250,'RASTER','Decode character grid'],
+  [590,'NAME',profile.name],
+  [870,'ROLE',profile.role]]],
+ [BOOT.readyAt,'Workspace handoff',[
+  [0,'PROFILE','Operator profile loaded'],
+  [130,'VIEWER','Evidence viewer mounted'],
+  [260,'CASES','Case index ready'],
+  [390,'INPUT','Keyboard controls online']]]
+]
+const fraction=x=>Math.min(1,Math.max(0,x))
+const padBoot=(n,len=2)=>String(n).padStart(len,'0')
+
+// A sector reader becomes an elapsed-time plot. Angles after indexing
+// represent seconds from the first sign-in, not arbitrary activity.
+function makeReader(frame){
+ const seconds=row=>row[1].split(':').reduce((v,n)=>v*60+Number(n),0)
+ const timespan=bootSample.map(row=>seconds(row)-seconds(bootSample[0]))
+ const bearing=i=>timespan[i]*360/150
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('class','sectorScope')
+ svg.setAttribute('viewBox','-160 -160 320 320')
+ svg.innerHTML=`
+ <g fill="none" stroke="currentColor">
+  <circle r="138" opacity=".4" stroke-dasharray="1.5 7.17" stroke-width="9"/>
+  <circle r="125" opacity=".55"/><circle r="88" opacity=".5"/>
+  <path d="M-154 0h22M132 0h22M0 -154v22M0 132v22"/>
+  <g class="sectors">${times(4,i=>`<circle r="${94+i*8}" stroke-width="5" pathLength="100" stroke-dasharray="${[8,3,5,2][i]-.35} .35" transform="rotate(${i*40})" opacity="${.22+i*.12}"/>`)}</g>
+  <circle class="sweep" r="127" pathLength="1" transform="rotate(-90)" stroke-width="3" stroke="var(--amber)"/>
+  <path class="arm" d="M0 -72V-136" stroke="var(--amber)" stroke-width="2"/>
+  ${times(4,i=>`<g class="pin" transform="rotate(${bearing(i)})"><path d="M0 -88V-124"/><circle cy="-106" r="7" fill="${i===2?'var(--amber)':'var(--cyan)'}"/></g>`)}
+ </g>
+ <g fill="currentColor" text-anchor="middle"><text y="-9" font-size="18"></text>
+ <text y="23" fill="var(--amber)" font-size="28"></text></g>`
+ frame.append(svg)
+ const [top,bottom]=svg.querySelectorAll('text')
+ const sweep=svg.querySelector('.sweep'),arm=svg.querySelector('.arm')
+ const pins=svg.querySelectorAll('.pin'),bands=svg.querySelector('.sectors')
+ let last=-1
+ return (ms,stage,count)=>{
+  if(ms>BOOT.portraitAt+100){svg.style.opacity='0';return}
+  const t=fraction(ms/650),read=fraction((ms-650)/720)
+  const phase=stage===0?t:stage===1?read:0
+  const rotation=stage<2?phase*360:bearing(Math.max(count-1,0))
+  const opacity=fraction(ms/260)*fraction((BOOT.portraitAt+90-ms)/190)
+  svg.style.opacity=opacity
+  bands.style.opacity=stage===0?t:stage===1?1:.16
+  bands.setAttribute('transform','rotate('+(-phase*50)+')')
+  if(last!==stage){
+   arm.style.transition=stage===2?'transform .16s ease-out':'none'
+   last=stage
+  }
+  arm.style.transform='rotate('+rotation+'deg)'
+  sweep.setAttribute('stroke-dasharray',phase+' 1')
+  pins.forEach((pin,i)=>pin.style.opacity=stage===2&&i<count?1:0)
+  const heading=['DEVICE','SHA-256','ELAPSED',''][stage]
+  const value=stage===0?'LAB-07':stage===1?Math.floor(read*100)+'%':stage===2?'+'+timespan[count-1]+' s':''
+  if(top.textContent!==heading)top.textContent=heading
+  if(bottom.textContent!==value)bottom.textContent=value
+ }
+}
+
+function startPost(){
+ const panel=$('#post'),log=$('#post .bootLog'),title=$('#bootTitle')
+ const readout=$('#post .bootReadout'),meter=$('#meter'),counter=$('#bootTime')
+ const frame=$('#post .identityScan'),face=$('#post .facePass'),head=$('#post .scanHead')
+ const renderReader=makeReader(frame)
+ let readerActive=true
+ const duration=Math.min(BOOT.readyAt-BOOT.portraitAt-150,Math.max(0,ASCII_PORTRAIT_CONFIG.animationDuration))
+ let stage=-1,count=0,digest='',previous=-1
+ // Compare only the embedded sample. No visitor files or personal data are read.
+ const reference='b3d993a7fab9194f324feb43e50ddd820c3d6e9072b4986eb0886d950754f820'
+ const hex=byte=>byte.toString(16).padStart(2,'0').toUpperCase()
+ if(globalThis.crypto?.subtle){
+  crypto.subtle.digest('SHA-256',evidenceBytes).then(result=>{
+   digest=Array.from(new Uint8Array(result),hex).join('').toLowerCase()
+  }).catch(()=>{}) // In restricted contexts the display uses the sample reference.
+ }
+ let rows=0
+ function diagnostics(t){
+  if(stage===0)return 'Power-on self-test  /  '+padBoot(count)+' of 04'
+  if(stage===1){
+   if(t<420){
+    const offset=Math.floor(t/18)*8
+    return padBoot(offset.toString(16).toUpperCase(),4)+'  '+Array.from(evidenceBytes.slice(offset,offset+8),hex).join(' ')
+   }
+   const hash=digest||reference
+   const shown=Math.min(26,Math.floor((t-420)/11))
+   return (digest?'SHA  ':'REF  ')+hash.slice(0,shown)+'.'.repeat(26-shown)
+  }
+  if(stage===2)return count<2?'Indexing source records':count===2?'Sign-in to launch  /  +14 s':count===3?'Cloud session unconfirmed':'RAM corroborates browser launch'
+  if(stage===3){
+   return !rows?'Local operator profile':t>=duration?'Operator record ready':'Scan line  '+padBoot(Math.floor(rows*t/duration),3)+' / '+padBoot(rows,3)
+  }
+  return t<480?'Preparing workspace':'SYSTEM READY  /  '+profile.name
+ }
+ function paint(ms){
+  const k=bootStages.findLastIndex(([start])=>ms>=start)
+  const [start,name,entries]=bootStages[k],t=ms-start
+  if(stage!==k){
+   stage=k;count=0
+   title.textContent=name
+   $('#phaseNo').textContent=padBoot(k+1)+' / 05'
+   log.replaceChildren()
+  }
+  while(count<entries.length&&t>=entries[count][0]){
+   const [,field,value]=entries[count++]
+   log.lastElementChild?.classList.remove('current')
+   const row=document.createElement('div'),label=document.createElement('span')
+   label.textContent=field
+   row.className='phaseIn current'+(field==='ROLE'?' roleLine':'')
+   row.append(label,document.createTextNode(value))
+   log.append(row)
+  }
+  if(stage===1&&count===4){
+   const result=digest?(digest===reference?'Digest matched':'Digest changed'):'Reference only'
+   if(log.lastChild.lastChild.data!==result)log.lastChild.lastChild.data=result
+  }
+  if(stage===4&&t>=480){
+   log.lastChild.classList.remove('current')
+   readout.classList.add('verified')
+  }
+  if(readerActive){
+   renderReader(ms,stage,count)
+   if(ms>BOOT.portraitAt+100)readerActive=false
+  }
+  if(ms>=BOOT.portraitAt){
+   const progress=duration?fraction((ms-BOOT.portraitAt)/duration):1
+   face.style.clipPath='inset(0 0 '+((1-progress)*100)+'% 0)'
+   head.style.top=progress*100+'%'
+   head.style.opacity=Math.min(1,progress*8,(1-progress)*8)
+  }
+  const message=diagnostics(t)
+  if(readout.textContent!==message)readout.textContent=message
+  const pct=fraction(ms/(BOOT.duration-BOOT.fade-220))
+  meter.style.clipPath='inset(0 '+(100-pct*100)+'% 0 0)'
+  counter.textContent='T+'+(ms/1000).toFixed(1).padStart(4,'0')+'s  /  '+padBoot(Math.floor(pct*100),3)+'%'
+  const exit=fraction((ms-BOOT.duration+BOOT.fade)/BOOT.fade)
+  if(exit)panel.style.opacity=1-exit*exit*(3-2*exit)
+ }
+ paint(0)
+ releaseIdentity=mountIdentity()
+ rows=(frame.querySelector('pre').textContent.match(/\n/g)||[]).length
+ const start=performance.now()
+ function advance(now){
+  if(!post)return
+  const elapsed=Math.max(0,now-start)
+  if(elapsed>=BOOT.duration||reduced.matches){finish();return}
+  if(elapsed-previous>=32){previous=elapsed;paint(elapsed)}
+  timer=requestAnimationFrame(advance)
+ }
+ timer=requestAnimationFrame(advance)
+}
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'UTC'})
 function tick(){if(!document.hidden)$('time').textContent=clock.format(new Date())+' UTC'}
 tick();setInterval(tick,1000)
 function finish(focus=false){
- clearInterval(timer);post=false
+ cancelAnimationFrame(timer);post=false
+ releaseIdentity?.();releaseIdentity=null
  $('#post').hidden=true
  for(const el of all('header,nav,main,footer,#trace,#consolePane'))el.inert=false
  try{localStorage.setItem('ah-boot-v2','1')}catch{}
@@ -1723,19 +2065,14 @@ function finish(focus=false){
 show('Main')
 let visited=false
 try{visited=!!localStorage.getItem('ah-boot-v2')}catch{}
-if(visited||reduced.matches)finish()
+// Open index.html#boot to preview the sequence again without clearing site data.
+if((visited&&location.hash!=='#boot')||reduced.matches)finish()
 else{
  for(const el of all('header,nav,main,footer,#trace'))el.inert=true
  $('#post').hidden=false
  $('#post button').onclick=()=>finish(true)
- const logs=['[ OK ]  Operator profile loaded','[ RO ]  Evidence viewer mounted','[ OK ]  Case index ready','[ OK ]  Keyboard controls online']
- let n=0
- function step(){
- if(n===logs.length){finish();return}
- $('#post p').textContent+=logs[n++]+'\n'
- $('#meter').style.width=n*25+'%'
- }
- step();timer=setInterval(step,300)
+ startPost()
+
 }
 </script>
 </body>
