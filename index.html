@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Arthur Henrique — incident response, digital forensics, threat hunting and security automation. Explore projects, experience and technical skills in an interactive forensic BIOS.">
 <title>Arthur Henrique — Forensic BIOS</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.0xtzn.dev/">
+<meta property="og:title" content="0xTZN | Arthur Henrique Dias">
+<meta property="og:description" content="Cybersecurity | DFIR | Incident Response | Security Automation">
+<meta property="og:image" content="https://www.0xtzn.dev/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Forensic BIOS identifying Arthur Henrique (0xTZN), with his ASCII portrait and startup log.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="0xTZN | Arthur Henrique Dias">
+<meta name="twitter:description" content="Cybersecurity | DFIR | Incident Response | Security Automation">
+<meta name="twitter:image" content="https://www.0xtzn.dev/og-preview.png">
+<meta name="twitter:image:alt" content="Forensic BIOS identifying Arthur Henrique (0xTZN), with his ASCII portrait and startup log.">
 <style>
 :root{color-scheme:dark;--bg:#091321;--ink:#f1f4f0;--cyan:#8fdcde;--muted:#a4b7c9;--line:#344b60;--amber:#ffbd70;--panel:#0e1c2c;--mono:Consolas,'SFMono-Regular','Liberation Mono',monospace}
 *{box-sizing:border-box}
@@ -571,6 +585,8 @@ main .detail, main .caseGrid>div+div{border-left:4px double var(--base)}
 main :is(.intro,.pane,.detail,.caseGrid>div){padding:clamp(14px,3vmin,42px)}
 main :is(h1,h2,h3),main .detail h2,main .intro h1,main .caseGrid h2{font:400 1.5rem/1.18 var(--mono);letter-spacing:0;color:var(--base)}
 main .intro h1{font-size:2rem}
+main .intro .codename{order:1;color:var(--cyan);text-transform:none;white-space:nowrap}
+@media(max-width:360px){main .intro .tag{gap:.5ch}main .intro .tag:before{display:none}}
 main .intro #role{font:400 var(--char)/1.18 var(--mono);color:#16368c;letter-spacing:0}
 main .body,main .detail .body,main .case .body,main .scope .body,main .inspector p,main .caseGrid p{color:#1b2d48;font:400 1rem/1.4 var(--copy);max-width:61ch;letter-spacing:normal}
 main .tag, main .tagline,main .sectionLabel,main .scope .tagline,main .scope .meta, main .inspector b,main .caseGrid h3,main .example,main .crumb{font:400 var(--small)/1.22 var(--mono);color:var(--base);text-transform:uppercase;letter-spacing:0}
@@ -798,6 +814,51 @@ main .instrument[data-id="4"] .dial button{padding-inline:3px}
 main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Operator console */
+#consolePane{padding:0 4%;align-content:start}
+#consolePane>div{padding-top:clamp(5px,3dvh,32px)}
+#consolePane>div{max-width:78ch;margin:auto}
+#consolePane form{border-bottom:1px solid var(--line);padding-block:.45em}
+#consolePane label{white-space:nowrap;color:var(--cyan)}
+#cmd{border:0;background:transparent;caret-color:var(--amber);color:white}
+#cmd::placeholder{color:#b5c9ef}
+#consolePane form button{color:var(--amber);font:inherit;padding:.35em;border:0}
+#consolePane form button::before{content:"["}
+#consolePane form button::after{content:"]"}
+#feedback{font:inherit;line-height:1.3;margin:.85em 0;color:var(--muted);white-space:pre-line}
+#consoleTitle{display:flex;align-items:center;gap:1ch;color:var(--cyan)}
+#consoleTitle:not(:empty):after{content:"";flex:1;border-bottom:1px solid var(--line)}
+#choices>*{display:flex;align-items:baseline;gap:2ch;padding:.32em 1ch;width:100%;font:inherit;color:white;line-height:1.2;overflow-wrap:anywhere}
+#choices button{min-height:41px}
+#choices button span:first-child{color:var(--amber);white-space:pre-wrap;min-width:min(12ch,30%)}
+#choices button span+span{color:var(--muted)}
+#choices button span:first-child:has(+span){max-width:66%;flex-shrink:0}
+#choices button span+span{min-width:0}
+#choices button.cmdExample span:first-child{max-width:none;flex-shrink:1}
+#choices button.cmdExample span+span{margin-left:auto;flex:none}
+#choices button:is(:hover,:focus-visible),#consolePane form button:hover,#trace #consoleKey[aria-expanded=true]{background:var(--paper,#c7ced8);color:#0c2264}
+#choices button:is(:hover,:focus-visible) span{color:inherit}
+#consoleNav{display:flex;align-items:center;gap:1ch;font-size:var(--small)}
+#consoleNav button:disabled{opacity:.5}
+#consoleNav button:focus-visible{outline-offset:-2px}
+@media(max-width:620px) and (orientation:portrait){
+ #consolePane{padding:0 3%}
+ #consolePane form{display:grid;grid-template-columns:1fr auto auto;gap:4px}
+ #consolePane form label{grid-column:1/-1;font-size:1rem}
+ #consolePane #cmd{width:100%}
+ #consolePane form button{padding:4px}
+ #choices>*{gap:1ch;padding-inline:0}
+ #choices button span:first-child{min-width:8ch}
+ #choices button.match{display:block}
+ #choices button.match span{display:block;max-width:none}
+ #consoleNav{gap:3px}
+}
+@media(max-height:440px){
+ #consolePane>div{padding-top:1px}
+ #consolePane form{padding:0}
+ #feedback{margin:.35em 0;line-height:1.1}
+ #choices>*{min-height:30px;padding-block:.18em}
+}
 /* POST / simulated forensic workstation. The console reserves four lines. */
 #post{align-items:center;padding:clamp(10px,3.5vmin,54px);isolation:isolate;--post-gap:clamp(22px,4vw,74px)}
 #post::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#020d3308 2px 3px)}
@@ -874,8 +935,15 @@ main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
 <header><div class="brand"><svg viewBox="0 0 56 36" aria-hidden="true"><path fill="currentColor" d="M0 33 16 3h10L10 33zm15 0L31 3h9l-6 11h6l6-11h10L40 33H30l6-12h-6l-6 12z"/></svg>FORENSIC BIOS <span class="ver">Setup Utility &nbsp; v2.50</span></div><div class="status"><span class="ready">System ready</span><time aria-label="Current UTC time"></time></div></header>
 <nav aria-label="Portfolio sections"></nav>
 <main id="screen"></main>
-<div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
-<section id="consolePane" hidden aria-label="Portfolio command line"><form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="40" placeholder="Type help"><button class="smallkey" type="submit">Run</button><button class="smallkey" type="button" id="closeConsole">Close</button></form><output id="feedback">Type help for commands.</output></section><footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; AH-DFIR-04</span></footer>
+<div id="trace"><span id="readoutID"></span><div class="meter" aria-hidden="true"></div><output></output><div id="pager" hidden><button id="earlier" aria-label="Previous page" title="Previous page (Page Up)">Prev</button><span id="position" aria-live="polite"></span><button id="later" aria-label="Next page" title="Next page (Page Down)">Next</button></div><button id="return" hidden></button><div id="consoleNav" hidden><button id="cmdPrev" aria-label="Previous results">Prev</button><span id="cmdPage" aria-live="polite"></span><button id="cmdNext" aria-label="Next results">Next</button></div><button id="consoleKey" aria-controls="consolePane" aria-expanded="false">Console</button></div>
+<section id="consolePane" hidden aria-label="Portfolio command line">
+ <div>
+  <form id="commands"><label for="cmd">AH:\&gt;</label><input id="cmd" aria-label="Portfolio command" aria-describedby="feedback" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="128" placeholder="Type help" enterkeyhint="go"><button type="submit">Run</button><button type="button" id="cmdHelp">Help</button></form>
+  <output id="feedback"><span id="consoleTitle"></span><span id="consoleText"></span></output>
+  <div id="choices" role="group" aria-label="Console choices"></div>
+ </div>
+</section>
+<footer><div class="hints"></div><span id="sys" class="meta">SYS ID &nbsp; <span id="stationID">AH-DFIR-04</span></span></footer>
 <section id="post" hidden aria-label="Initialization">
  <div class="bootPair">
   <div class="identityScan" hidden aria-hidden="true">
@@ -895,7 +963,7 @@ main .instrument.splitBay>*{background-color:#081b32;width:100%;color:#d8eaf5}
 <script>
 // EDIT CONTENT HERE. Add full HTTPS URLs to enable the two lab profiles.
 const profile={
- name:'Arthur Henrique',role:'Senior Incident Response Analyst',
+ name:'Arthur Henrique',codename:'0xTZN',role:'Senior Incident Response Analyst',
  summary:'Endpoint, cloud and identity investigations. Digital forensics and SOC automation.',
  github:'https://github.com/Arthu133', linkedin:'https://www.linkedin.com/in/tzndias/',
  tryhackme:'https://tryhackme.com/p/arthutreze',
@@ -1734,7 +1802,7 @@ function show(name,i=0,focus=false){
  page=name;inside=false;index=i;sheet=0
  tabs.forEach((b,k)=>{const active=names[k]===name;b.setAttribute('aria-pressed',active);b.tabIndex=active?0:-1})
  const [title,intro,items,caption]=pages[name]
- screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator identification</div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
+ screenEl.innerHTML=name==='Main'?`<div class="split enter"><section class="intro"><div class="tag">Operator identification <span class="codename" aria-label="Codename ${profile.codename}">[${profile.codename}]</span></div><h1>${profile.name}</h1><p id="role">${profile.role}</p><p class="body">${profile.summary}</p><div class="sectionLabel meta">System overview</div>${rows(overview)}</section>${assembly()}</div>`:
  `<div class="split explorer enter"><section class="pane ${name==='Boot'?'history':''}"><div class="tag">${caption}</div><h2>${title}</h2>${rows(items)}<div id="workbench"></div></section><section class="detail" tabindex="-1" aria-label="Selected item"></section></div>`
  if(name==='Main')setupArt()
  all('.row').forEach((b,n)=>{
@@ -1750,26 +1818,259 @@ function reveal(el){
  el.focus({preventScroll:true})
 }
 const commands=new Map([['about','Main'],['main','Main'],['skills','Advanced'],['advanced','Advanced'],['security','Security'],['boot','Boot'],['projects','Projects'],['network','Network']])
-function toggleConsole(open){
- screenEl.hidden=open;$('#pager').hidden=open||total<2;$('#return').hidden=open||page==='Main';$('#consolePane').hidden=!open
- $('#consoleKey').setAttribute('aria-expanded',open)
- if(open)$('#cmd').focus()
- else {fit();$('#consoleKey').focus()}
+// Read-only portfolio shell. Paths, files and commands exist only in this page.
+const shell=$('#consolePane'),cmdInput=$('#cmd'),choices=$('#choices')
+const historyLines=[],entries=new Map(),home='/home/'+profile.codename
+let cwd='',historyPos=0,draft='',savedTrace,outputPages=[],outputPage=0
+const fileName=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'.txt'
+function register(path,dest,i,lines){
+ entries.set(path,{dest,i,lines,dir:!lines})
 }
-$('#consoleKey').onclick=()=>toggleConsole($('#consolePane').hidden)
-$('#closeConsole').onclick=()=>toggleConsole(false)
-$('#commands').onsubmit=e=>{
- e.preventDefault()
- const input=$('#cmd'),cmd=input.value.trim().toLowerCase()
- input.value=''
- if(commands.has(cmd)){
- const dest=commands.get(cmd)
- trail.length=0;toggleConsole(false);show(dest,0,true)
- $('#feedback').textContent='Opened '+dest+'. Type help for commands.'
+register('','Main')
+register('profile.txt','Main',0,[profile.name+' / '+profile.codename,profile.role,profile.summary])
+for(const [dir,dest] of Object.entries({projects:'Projects',skills:'Advanced',logs:'Security',experience:'Boot',network:'Network'})){
+ register(dir,dest)
+ pages[dest][2].forEach(([name,tag,title,summary,tools,parts,url],i)=>{
+  let file=fileName(name),lines
+  if(dest==='Projects')lines=[caseIds[i]+' / '+name,summary,'Tools: '+tools.join(', '),...parts.map(([k,v])=>k+': '+v)]
+  if(dest==='Advanced')lines=[title,summary,tools,...parts.map((t,k)=>t+': '+toolNotes[i][k])]
+  if(dest==='Network')lines=[name,summary,url||'Unlinked']
+  if(dest==='Boot'){file=(i+1)+'-'+file;lines=[name+' / '+title,summary,tools]}
+  if(dest==='Security'){
+   const [source,time,id,note,question]=records[i]
+   file=source.toLowerCase().replaceAll(' ','-')+'.log'
+   lines=['LAB-07 / Simulation / '+id,time+' UTC  '+note,question,'Response: '+name,summary]
+  }
+  register(dir+'/'+file,dest,i,lines)
+ })
+}
+register('logs/timeline-utc.log','Security',4,['LAB-07 / Simulated events (UTC)',...records.map(([,t,id,note])=>t+' '+id+' '+note)])
+const childrenOf=path=>Array.from(entries.keys()).filter(p=>p&&p.split('/').slice(0,-1).join('/')===path)
+function resolvePath(raw){
+ const path=raw===home||raw.startsWith(home+'/')?'~'+raw.slice(home.length):raw
+ const parts=path.startsWith('/')||path==='~'||path.startsWith('~/')?[]:cwd.split('/').filter(Boolean)
+ for(const part of path.replace(/^~(?=\/|$)/,'').split('/')){
+  if(!part||part==='.')continue
+  if(part==='..')parts.pop()
+  else parts.push(part.toLowerCase())
+ }
+ return parts.join('/')
+}
+const leaf=path=>path.split('/').at(-1)
+const shortPath=()=>cwd?'~/'+cwd:'~'
+const promptLabel=$('#commands label')
+function promptPath(){
+ promptLabel.textContent=profile.codename+'@AH:'+shortPath()+'$'
+}
+const manual=[
+ ['ls','List files and directories','ls -la ~/projects'],
+ ['cd','Change directory. Use cd .. to go up','cd ~/skills'],
+ ['pwd','Print the current path','pwd'],
+ ['tree','Show the directory tree','tree ~/projects'],
+ ['cat','Read a text file','cat ~/profile.txt'],
+ ['head','Read the first lines','head -n 3 ~/logs/timeline-utc.log'],
+ ['tail','Read the last lines','tail -n 2 ~/logs/timeline-utc.log'],
+ ['grep','Find text in files. Use -i to ignore case','grep -i browser ~/logs/timeline-utc.log'],
+ ['open','Open a file or folder in the BIOS','open ~/projects/btforensic.txt'],
+ ['whoami','Show the operator record','whoami'],
+ ['uname','Identify this simulated system','uname -a'],
+ ['date','Show the current UTC time','date -u'],
+ ['history','Show commands from this visit','history'],
+ ['clear','Clear the display and keep your path','clear'],
+ ['help','List commands and shortcuts','help'],
+ ['man','Show usage and an example','man grep'],
+ ['exit','Close the console','exit']
+]
+const usage={ls:'[-la] [path]',cd:'[directory]',cat:'file',open:'[path]',head:'[-n count] file',tail:'[-n count] file',grep:'[-i] "text" [file or directory]',tree:'[directory]',uname:'[-a]',date:'[-u]',man:'command'}
+const shortcuts=[...commands].map(([key,dest])=>[key,'Go to '+dest,key])
+const glossary=[...manual,['version','Show BIOS version and section','version'],...shortcuts]
+const line=(label,detail='',action=null,style='')=>({label,detail,action,style})
+function result(title,rows=[],note=''){
+ $('#consoleTitle').textContent=title
+ $('#consoleText').textContent=note
+ choices.replaceChildren(...rows.map(item=>{
+  const {label,detail,action,style}=typeof item==='string'?line(item):item
+  const row=document.createElement(action?'button':'div')
+  row.className=style
+  for(const text of [label,detail]){
+   if(!text)continue
+   const span=document.createElement('span')
+   span.textContent=text;row.append(span)
+  }
+  if(action)row.onclick=()=>runCommand(action)
+  return row
+ }))
+ outputPage=0
+ fitConsole()
+ statusLine('Console / '+shortPath()+' / '+rows.length+' lines')
+ if(!reduced.matches&&choices.animate)choices.animate([{opacity:.55},{opacity:1}],{duration:140})
+}
+function fitConsole(){
+ if(shell.hidden)return
+ const rows=Array.from(choices.children)
+ rows.forEach(row=>row.hidden=false)
+ const room=shell.clientHeight-(choices.parentElement.offsetHeight-choices.offsetHeight)-5
+ outputPages=[0]
+ let used=0
+ rows.forEach((row,i)=>{
+  const height=row.offsetHeight
+  if(used&&used+height>room){outputPages.push(i);used=0}
+  used+=height
+ })
+ turnOutput(0)
+}
+function turnOutput(delta){
+ outputPage=Math.max(0,Math.min(outputPages.length-1,outputPage+delta))
+ const start=outputPages[outputPage],end=outputPages[outputPage+1]??choices.children.length
+ Array.from(choices.children).forEach((row,i)=>row.hidden=i<start||i>=end)
+ $('#consoleNav').hidden=outputPages.length<2
+ $('#cmdPage').textContent=(outputPage+1)+' / '+outputPages.length
+ $('#cmdPrev').disabled=outputPage===0
+ $('#cmdNext').disabled=outputPage===outputPages.length-1
+}
+$('#cmdPrev').onclick=()=>turnOutput(-1)
+$('#cmdNext').onclick=()=>turnOutput(1)
+if(typeof ResizeObserver==='function')new ResizeObserver(fitConsole).observe(shell)
+else window.addEventListener('resize',fitConsole)
+function toggleConsole(open){
+ screenEl.hidden=open;$('#pager').hidden=open||total<2;$('#return').hidden=open||page==='Main';shell.hidden=!open
+ $('#consoleKey').setAttribute('aria-expanded',open)
+ $('#consoleKey').textContent=open?'Close':'Console'
+ if(open){
+  savedTrace=$('#trace output').textContent
+  $('.hints').innerHTML='<span><kbd>↑ ↓</kbd> History</span><span><kbd>Tab</kbd> Complete</span><span><kbd>PgUp/Dn</kbd> Pages</span><span><kbd>Esc</kbd> Close</span>'
+  promptPath()
+  if(!outputPages.length)listDirectory('',false,'Read-only shell / Choose a path or type help.')
+  else {fitConsole();statusLine('Console / '+shortPath()+' / '+choices.children.length+' lines')}
+  if(matchMedia('(pointer:coarse)').matches)$('#cmdHelp').focus({preventScroll:true})
+  else cmdInput.focus()
  }else{
- $('#feedback').textContent=cmd==='version'?'AH-DFIR-04 / Forensic BIOS v2.50 / '+page:
- (cmd==='help'?'Commands':'Unknown command. Try')+' · about / skills / security / boot / projects / network / version / help'
- input.focus()
+  $('#consoleNav').hidden=true
+  hints();statusLine(savedTrace);fit();$('#consoleKey').focus()
+ }
+}
+$('#consoleKey').onclick=()=>toggleConsole(shell.hidden)
+$('#cmdHelp').onclick=()=>runCommand('help')
+function listDirectory(path,long=false,note=''){
+ const items=childrenOf(path).map(p=>{
+  const {dir,lines}=entries.get(p)
+  const prefix=long?(dir?'dr-xr-xr-x  ':'-r--r--r--  '):''
+  return line(prefix+leaf(p)+(dir?'/':''),dir?'cd':long?lines.length+' lines':'cat',(dir?'cd ':'cat ')+'~/'+p)
+ })
+ if(path)items.unshift(line('../','Parent','cd ~/'+path.split('/').slice(0,-1).join('/')))
+ result('ls  '+(path?'~/'+path:'~'),items,note)
+}
+function manualPage(key){
+ if(!key)return result('Command reference',glossary.map(([name,desc])=>line(name,desc,'man '+name)),'Select a command to see an example.')
+ const entry=glossary.find(([name])=>name===key)
+ if(!entry)return shellError('No manual entry for '+key)
+ result('man / '+key,[entry[1],line('$ '+entry[2],'Run',entry[2],'cmdExample'),line('help','All commands','help')],'Usage: '+key+' '+(usage[key]||''))
+}
+function shellError(message){
+ result('Command error',[message,line('help','Command reference','help'),line('ls','List this directory','ls')])
+}
+function openEntry(entry){
+ toggleConsole(false)
+ const {dest,i}=entry
+ if(entry.dir||dest==='Main'){trail.length=0;show(dest,0,true);return}
+ jump(dest,i)
+ if(dest==='Security')reveal(all('.event')[i])
+}
+function execute(raw){
+ const [word,...args]=raw.match(/"[^"]*"|'[^']*'|\S+/g).map(s=>s.replace(/^(['"])(.*)\1$/,'$2'))
+ const cmd=word.toLowerCase()
+ if(commands.has(cmd)){trail.length=0;toggleConsole(false);show(commands.get(cmd),0,true);return}
+ if(cmd==='exit')return toggleConsole(false)
+ if(cmd==='help'||cmd==='man')return manualPage(args[0]?.toLowerCase())
+ if(cmd==='clear')return result('')
+ if(cmd==='whoami')return result('Operator record',[profile.codename,profile.name,profile.role,$('#stationID').textContent])
+ if(cmd==='version'||cmd==='uname')return result(cmd,[cmd==='uname'&&!args.length?'Forensic BIOS':$('#stationID').textContent+' / Forensic BIOS v2.50 / '+page])
+ if(cmd==='date')return result('UTC',[new Date().toUTCString()])
+ if(cmd==='pwd')return result('pwd',[home+(cwd?'/'+cwd:'')])
+ if(cmd==='history')return result('Command history',historyLines.map((v,i)=>line(String(i+1),v,v)).reverse(),'Newest first. Select a command to run it again.')
+ if(!Object.hasOwn(usage,cmd))return shellError('Command not found: '+word)
+ const syntax=()=>shellError('Usage: '+cmd+' '+usage[cmd])
+ let count=10,pattern='',ignoreCase=false,long=false
+ if(cmd==='ls'&&/^-[al]+$/.test(args[0]))long=args.shift().includes('l')
+ if(cmd==='grep'){
+  if(args[0]==='-i'){ignoreCase=true;args.shift()}
+  pattern=args.shift()
+  if(!pattern)return syntax()
+ }
+ if(cmd==='tail'||cmd==='head'){
+  if(args[0]==='-n'){args.shift();count=Number(args.shift())}
+  else if(/^-[0-9]+$/.test(args[0]))count=Number(args.shift().slice(1))
+  if(!Number.isInteger(count)||count<1)return syntax()
+ }
+ if(args.length>1||(!args.length&&['head','tail','cat'].includes(cmd))||args[0]?.startsWith('-'))return syntax()
+ const path=resolvePath(args[0]??(cmd==='cd'?'~':'.'))
+ const entry=entries.get(path)
+ if(!entry)return shellError('No such file or directory: '+args[0])
+ if(cmd==='open')return openEntry(entry)
+ if(cmd==='cd'){
+  if(!entry.dir)return shellError('Not a directory: '+args[0])
+  cwd=path;promptPath()
+  return listDirectory(path)
+ }
+ if(cmd==='ls'&&entry.dir)return listDirectory(path,long)
+ if(cmd==='tree'){
+  const branches=[]
+  function walk(p,prefix){
+   const children=childrenOf(p)
+   children.forEach((child,i)=>{
+    const last=i===children.length-1,dir=entries.get(child).dir
+    branches.push(line(prefix+(last?'└── ':'├── ')+leaf(child)+(dir?'/':''),'',(dir?'cd ':'cat ')+'~/'+child))
+    if(dir)walk(child,prefix+(last?'    ':'│   '))
+   })
+  }
+  walk(path,'')
+  return result('tree / ~/'+path,branches.length?branches:[leaf(path)])
+ }
+ if(cmd==='grep'){
+  const found=[],normalize=s=>ignoreCase?s.toLowerCase():s
+  for(const [p,item] of entries){
+   if(item.dir||(entry.dir?path&&!p.startsWith(path+'/'):p!==path))continue
+   item.lines.forEach((s,i)=>{
+    if(normalize(s).includes(normalize(pattern)))found.push(line(leaf(p)+':'+(i+1),s,'cat ~/'+p,'match'))
+   })
+  }
+  return result('grep / '+pattern,found.length?found:['No matching lines.'],found.some(r=>r.action.startsWith('cat ~/logs/'))?'LAB-07 logs are simulated.':'')
+ }
+ if(entry.dir)return shellError('Is a directory. Try ls '+args[0])
+ if(cmd==='ls')return result('ls',[line(leaf(path),'cat','cat ~/'+path)])
+ const body=cmd==='head'?entry.lines.slice(0,count):cmd==='tail'?entry.lines.slice(-count):entry.lines
+ result(leaf(path),[...body,line('open','View in '+entry.dest,'open ~/'+path)])
+}
+function runCommand(value){
+ const raw=value.trim()
+ if(!raw)return
+ cmdInput.value='';draft=''
+ if(historyLines.at(-1)!==raw)historyLines.push(raw)
+ if(historyLines.length>40)historyLines.shift()
+ historyPos=historyLines.length
+ execute(raw)
+ if(shell.hidden)return
+ if(matchMedia('(pointer:coarse)').matches)cmdInput.blur()
+ else cmdInput.focus({preventScroll:true})
+}
+$('#commands').onsubmit=e=>{e.preventDefault();runCommand(cmdInput.value)}
+cmdInput.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+  e.preventDefault()
+  if(historyPos===historyLines.length)draft=cmdInput.value
+  historyPos=Math.max(0,Math.min(historyLines.length,historyPos+(e.key==='ArrowUp'?-1:1)))
+  cmdInput.value=historyLines[historyPos]??draft
+ }else if(e.key==='Tab'&&cmdInput.value.trim()&&cmdInput.selectionStart===cmdInput.value.length){
+  const value=cmdInput.value,start=value.lastIndexOf(' ')+1,part=value.slice(start)
+  const dir=part.slice(0,part.lastIndexOf('/')+1)
+  const matches=(!start||/^(man|help) /.test(value)?glossary.map(t=>t[0]):childrenOf(resolvePath(dir))
+   .filter(p=>!/^cd /i.test(value)||entries.get(p).dir)
+   .map(p=>dir+leaf(p)+(entries.get(p).dir?'/':'')))
+   .filter(s=>s.toLowerCase().startsWith(part.toLowerCase()))
+  if(matches.length===1&&matches[0]!==part){
+   e.preventDefault();cmdInput.value=value.slice(0,start)+matches[0]
+  }
  }
 }
 
@@ -1779,8 +2080,10 @@ document.addEventListener('keydown',e=>{
  if(post){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish(true)}return}
  const target=e.target
  if(!$('#consolePane').hidden&&e.key==='Escape'){e.preventDefault();toggleConsole(false);return}
- if(target===$('#cmd')||target===$('#closeConsole')||target.closest('form')?.tagName==='FORM')return
- if(!$('#consolePane').hidden)return
+ if(!shell.hidden){
+  if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();turnOutput(e.key==='PageDown'?1:-1)}
+  return
+ }
  if(e.key==='PageUp'||e.key==='PageDown'){e.preventDefault();displaySheet(sheet+(e.key==='PageDown'?1:-1),true);return}
  if(e.key==='/'){e.preventDefault();toggleConsole(true);return}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
@@ -1898,7 +2201,7 @@ const bootStages=[
   [450,bootSample[2][1],'Cloud read / unlinked'],
   [740,bootSample[3][1],'Process found in RAM']]],
  [BOOT.portraitAt,'Analyst identification',[
-  [0,'PROFILE','Load operator record'],
+  [0,'PROFILE','Load record ['+profile.codename+']'],
   [250,'RASTER','Decode character grid'],
   [590,'NAME',profile.name],
   [870,'ROLE',profile.role]]],
